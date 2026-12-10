@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const makeMessage = (name: string, praise: string) =>
-  `Ho ho ho! Merry Christmas, ${name}! A little note arrived at my workshop about something wonderful you did. It says, “${praise}” That kindness deserves a place in my big book. Merry Christmas, my dear friend!`;
+import { makeMessage } from "../lib/message";
 
 export default function Home() {
   const [name, setName] = useState("");
@@ -53,6 +52,25 @@ export default function Home() {
 
   const sample = makeMessage("Mia", "You read bedtime stories to your little sister.");
   const [showSample, setShowSample] = useState(false);
+  const [previewId, setPreviewId] = useState("");
+  const [buying, setBuying] = useState(false);
+
+  async function buy() {
+    setBuying(true);
+    setNotice("Opening test checkout…");
+    try {
+      const response = await fetch("/api/checkout", {
+        method: "POST", headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ id: previewId, name: name.trim(), praise: praise.trim() })
+      });
+      if (!response.ok) throw new Error();
+      const {url} = await response.json();
+      window.location.assign(url);
+    } catch {
+      setNotice("Could not open test checkout. Please try again.");
+      setBuying(false);
+    }
+  }
   function edit() { stop(); setDraft(""); }
   return <main>
     <header><a className="brand" href="#" aria-label="Wonderpost home"><b aria-hidden="true">✧</b> Wonderpost</a>
@@ -74,14 +92,14 @@ export default function Home() {
     <section id="keepsake" className="includes"><div><p className="eyebrow">The $4.99 keepsake</p><h2>A Christmas memory to keep.</h2></div>
       <div className="detail"><i aria-hidden="true">▸</i><div><h3>A personal Santa video</h3><p>45–60 seconds in full HD, with your child’s name and a moment worth celebrating.</p></div></div>
       <div className="detail"><i aria-hidden="true">✧</i><div><h3>A Nice List certificate</h3><p>A printable certificate with their name, ready to tuck under the tree.</p></div></div></section>
-    <section className="studio" id="studio"><div><p className="eyebrow">Your free preview</p><h2>Tell Santa a little<br/>about your child.</h2><p>Start with a nickname and one kind thing they did. The more specific the moment, the more personal the message.</p><p className="note">Local demo · Preview only. Checkout and downloads are coming later.</p></div>
-      <form onSubmit={e => {e.preventDefault();stop();setDraft(makeMessage(name.trim(),praise.trim()));requestAnimationFrame(() => result.current?.focus());}}>
+    <section className="studio" id="studio"><div><p className="eyebrow">Your free preview</p><h2>Tell Santa a little<br/>about your child.</h2><p>Start with a nickname and one kind thing they did. The more specific the moment, the more personal the message.</p><p className="note">Local test checkout · Use fictional details. Download links go to the test inbox.</p></div>
+      <form onSubmit={e => {e.preventDefault();stop();setPreviewId(crypto.randomUUID());setDraft(makeMessage(name.trim(),praise.trim()));requestAnimationFrame(() => result.current?.focus());}}>
         <label htmlFor="name">Child’s first name or nickname</label>
-        <input id="name" required maxLength={40} pattern=".*\S.*" value={name} onChange={e => {edit();setName(e.target.value);}} placeholder="e.g. Mia"/>
+        <input id="name" disabled={buying} required maxLength={40} pattern=".*\S.*" value={name} onChange={e => {edit();setName(e.target.value);}} placeholder="e.g. Mia"/>
         <label htmlFor="praise">What would you like Santa to praise?</label>
-        <textarea id="praise" required maxLength={180} value={praise} onChange={e => {edit();e.target.setCustomValidity(e.target.value.trim() ? "" : "Please describe one kind moment.");setPraise(e.target.value);}} placeholder="You read bedtime stories to your little sister."/>
-        <button className="button" type="submit">Preview my message</button>
-        {draft && <div ref={result} tabIndex={-1} className="result"><h3>Santa’s message for {name.trim()}</h3><p>{draft}</p><button type="button" className="secondary" onClick={() => listen(draft,"draft")}>{playing === "draft" ? "Stop audio" : "Listen in a device voice"}</button><p role="status">{notice}</p></div>}
+        <textarea id="praise" disabled={buying} required maxLength={180} value={praise} onChange={e => {edit();e.target.setCustomValidity(e.target.value.trim() ? "" : "Please describe one kind moment.");setPraise(e.target.value);}} placeholder="You read bedtime stories to your little sister."/>
+        <button className="button" disabled={buying} type="submit">Preview my message</button>
+        {draft && <div ref={result} tabIndex={-1} className="result"><h3>Santa’s message for {name.trim()}</h3><p>{draft}</p><button type="button" className="secondary" onClick={() => listen(draft,"draft")}>{playing === "draft" ? "Stop audio" : "Listen in a device voice"}</button><button type="button" className="button" disabled={buying} onClick={buy}>Buy keepsake · $4.99 (test)</button><p role="status">{notice}</p></div>}
       </form></section>
     <footer><span className="brand">✧ Wonderpost</span><span>Independent, AI-assisted Christmas keepsakes</span></footer>
   </main>;
