@@ -1,0 +1,55 @@
+# Wonderpost 圣诞季项目交接 · 2026-12-11
+
+给下一段聊天：从仓库 `wangqingyi98/holiday-video` 的最新 `main` 继续即可。本文记录本轮已完成的代码、验证范围和创意决定。原有 `BLUEPRINT.md` 是较早的产品规划；核对当前功能时以代码和下面的提交为准。
+
+## 当前产品与范围
+
+目标用户是为孩子准备圣诞惊喜的英语家庭，购买决定由家长做。首页当前主推 personalized video from Santa。家长填写孩子的昵称和一件值得表扬的小事，可免费阅读个性化祝福；设备具备本地英语语音时也能朗读。页面展示的 $4.99 纪念品包含个性化视频和可打印的 Nice List 证书。已有 Creem 测试结账和本地交付代码，下载链接发往测试收件箱。生产收款、线上交付和公开站点效果尚未验证。
+
+## 本轮已合入 main
+
+| 提交 | 内容 |
+| --- | --- |
+| [a1cef02](https://github.com/wangqingyi98/holiday-video/commit/a1cef02fdb3c67f3cda43044c58a2da416e34445) | 首页专属搜索标题和摘要；H1 改为 “A personalized video from Santa for your child”，保留 “A little note from Santa” 作品牌文案。表单旁直接回答能定制什么、免费预览包含什么、试听用谁的声音。文字示例按钮改为 “Read Mia’s message”。 |
+| [52552fe](https://github.com/wangqingyi98/holiday-video/commit/52552fe72dc5d41c5412cab3a846cbb2068642a9) | 手机预览入口直接定位到表单，测试环境提示随表单显示。示例和个人预览分别展示试听反馈；打开个人预览后再试听示例，错误信息仍出现在示例旁。 |
+
+代码入口：`app/page.tsx` 定义首页 metadata，`app/home.tsx` 负责首页内容和交互，`app/globals.css` 负责布局，`lib/message.ts` 拼接祝福文本。Next.js 生产构建和类型检查通过，构建产物的首页 HTML 已确认包含标题、摘要和三个问答。线上收录、排名及 AI 引用情况未测。
+
+## 免费预览的手机回归记录
+
+环境为本机生产构建、Chrome 移动视口与触摸模拟。测试资料均为虚构。
+
+| 视口 | 首屏免费预览按钮下沿 | 点击入口后姓名框距屏幕顶部，修复前 → 后 |
+| --- | --- | --- |
+| 320 × 568 | 490 px | 766 → 136 px |
+| 390 × 844 | 464 px | 688 → 415 px |
+
+- 两种尺寸首屏都能看到免费预览按钮，页面无横向溢出。
+- 填入 Mia 和 “You read a bedtime story to your little sister.”，生成后把 Mia 改为 Maya。旧预览收起，新预览使用 Maya，保留读故事的内容，焦点移到新结果。
+- 浏览器原生环境验证了缺少本地英语语音时仍可阅读、提示位置正确。播放、停止、改名取消播放、自然结束及播放出错的状态使用模拟语音接口验证。真实手机的音色、发音和扬声器听感仍待试听。
+
+## Muse 样片的创意决定
+
+观众是家长。全片采用家长在旁边拍摄的视角，保留来电、接听和孩子反应。Santa 的单手自拍只在 Mia 手里的手机屏幕中出现。最重要的反应发生在 Santa 提到“给妹妹读睡前故事”之后：Mia 看一眼拍摄的家长，像是想问“是你告诉他的吗？”最后用 “Merry Christmas to you both” 把妹妹也带进祝福。
+
+下面是根据最后一轮讨论整合的英文提示词草案，可复制给 Muse。它是预录的模拟来电概念演示。目前仅完成文字策划，尚未生成视频；是否出片由用户决定。若未来放到首页，建议标明 “Santa call concept preview”，避免家长把概念演示理解为当前付费包包含的来电功能。
+
+```text
+Create a realistic vertical 9:16 home video, about 20 seconds long. A parent films Mia on Christmas Eve. Sit just in front of her and a little to one side, close enough to see her eyes in three-quarter profile and the screen of the phone she is holding. A closed picture book rests on her lap.
+
+In the first three seconds, the phone rings softly. Its screen reads “Santa calling.” Mia tips it slightly toward her parent and taps the green answer button. Stay with the parent’s camera in one continuous shot.
+
+On Mia’s screen, Santa is holding his own phone at arm’s length in a quiet workshop. A small Christmas tree glows behind him beside a half-wrapped present. As he settles his grip, only the image inside Mia’s phone tilts slightly. His voice comes clearly through its speaker. He speaks softly, as though her little sister might already be asleep.
+
+Santa says exactly: “Hi, Mia! I heard you read your little sister a bedtime story. That was kind of you, Mia. Sleep tight, and Merry Christmas to you both.” Pronounce Mia “MEE-uh.”
+
+At her name, Mia keeps watching Santa. Give her a beat just after “bedtime story.” Stay on her face as she glances up at the parent filming, with a small smile that seems to ask, “Did you tell him?” She looks back at the screen as Santa finishes. He waves with his free hand and she waves back. End on that shared moment.
+
+Use warm lamplight, quiet room sound and natural speech. Only Santa speaks. Keep his workshop inside the phone screen throughout. No background music, captions or logos.
+```
+
+## 换电脑后从哪里接手
+
+1. 在个人电脑打开此仓库并同步最新 `main`。已有本地改动时先查看 `git status`，保留自己的工作。
+2. 想继续样片讨论时，从上面的家长视角草案开始。若要做发布前验证，可用真实手机复查 Mia → Maya 和英语朗读。
+3. 正式域名、canonical、sitemap、Search Console、转化统计和正式支付属于后续阶段。本轮按用户安排暂缓。临时测试脚本和设备模拟环境没有作为项目依赖提交。
