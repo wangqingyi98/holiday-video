@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wonderpost-santa.pebblyimage65.chatgpt.site/sitemap.xml
