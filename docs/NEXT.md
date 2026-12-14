@@ -1,6 +1,6 @@
 # Wonderpost · 换电脑从这里继续
 
-**任务 2 进行中。** call from santa 截图前五条对应的四个产品已看过，第五条 FreeConferenceCall 已在 call santa 下拆过。下一步先用一条家长评论提出可验证的假设，再看 free call from santa 第一条自然结果，核对免费能完成哪一步。无需注册或购买。网站、支付、视频保持原状。见 [SEO 日志](SEO-LOG.md)。
+**12 月 15 日先结束逐站问答。** [选词依据和首屏草案](SEO-LOG.md#2026-12-15-来电页取舍)已整理。下一步只做任务 4 的五秒自查，判断家长能否看懂固定名字。改站前保留任务 6 的独立 GEO 对照。下文为练习清单，缺失的排名样本按需补，不阻塞自查。未部署，正式收款暂停。
 
 ## JEPA 选词练习（已初答，可选复盘）
 
@@ -29,7 +29,7 @@
 
 尽量用美国地区、英文环境，记下实际地区和设备。每个词看前五条自然结果，跳过广告。打开页面确认免费范围，遇到付费门槛就停下，不必注册或消费。
 
-- [ ] [call from santa](https://www.google.com/search?q=call+from+santa&hl=en&gl=us)
+- [x] [call from santa](https://www.google.com/search?q=call+from+santa&hl=en&gl=us)
 - [ ] [free call from santa](https://www.google.com/search?q=free+call+from+santa&hl=en&gl=us)
 - [ ] [personalized video from santa free](https://www.google.com/search?q=personalized+video+from+santa+free&hl=en&gl=us)
 

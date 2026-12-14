@@ -53,3 +53,29 @@
 [Google Play 英文页](https://play.google.com/store/apps/details?hl=en_US&id=org.retropixel.CallSanta)列有广告和内购，明确免费无限次接听模拟来电。电话和短信为模拟，部分由 AI 驱动。平安夜家庭视频标注 Premium，最多提及八人。普通视频、姓名定制、语音信箱与短信的具体免费边界未亲测。
 - 公开评论个例：2022-11-21 家长肯定姓名、兴趣和具体行为选项。2026-11-09 家长反馈孩子不喜欢换声，开发者次日称已支持切回。2026-11-03 订阅者称填完资料仍卡在来电界面，随后退订。未核实重复回复的原评，不能估计发生率。
 - 候选假设：用具体行为选项也可能产生专属感，需进一步验证。第 5 条热线已在前面分析。
+
+## 2026-12-15 来电页取舍
+
+**建议保留现有标题，先验证首屏能否让家长看懂固定名字。** 以下为截图观察、公开产品说明和代码自查，未购买或安装。地区未确认，顺序仅代表截图中的普通网页结果。未取得美国月搜索量、KD 或 CPC，不能据此判断排名难度。
+
+| 词 | 家长想做什么 | 已看到的证据 | 对 /call/ 的判断 |
+|---|---|---|---|
+| call santa | 找号码给 Santa 打过去、留言 | 首条为[免费热线](https://www.freeconferencecall.com/en/us/santa-hotline)，4 条相关问题都在问号码或拨打方法 | 留作 GSC 观察词，单次展示不足以决定改标题 |
+| call from santa | 让孩子接到来电 | 截图前五依次为 [Apple](https://apps.apple.com/us/app/personalized-call-from-santa/id914022423)、[Santa Mail](https://santamail.com/product/call/)、[PNP](https://www.portablenorthpole.com/en/premium)、[Message From Santa](https://play.google.com/store/apps/details?hl=en_US&id=org.retropixel.CallSanta)、免费热线。前四条摘要都提到定制 | 方向吻合，无法满足指定姓名或真实拨号 |
+| free call from santa | 免费完成一次来电 | 截图可见 Apple、[Package From Santa](https://packagefromsanta.com/products/free-personalized-phone-call-from-santa)、[PNP 应用](https://play.google.com/store/search?q=Portable%20North%20Pole&c=apps)、[LiveAvatar](https://www.liveavatar.com/santa)。前两条同一开发商，四条对应三个品牌。第五条未见 | 三组目标词中最接近。需写清浏览器模拟、预录、名字固定 |
+| personalized video from santa free | 免费拿到念自己孩子名字的成片 | 补充样本，未核对 Google 前五。[Moveframe](https://moveframe.app/free-santa-video/) 宣称每人一次免费带水印成片，去水印 $4.99。[iZee](https://izee.ai/christmas) 单人视频 $19 | 暂不主攻。证书可保存，视频无法任意换名 |
+
+### 免费到哪一步
+
+[Apple 商品说明](https://apps.apple.com/us/app/personalized-call-from-santa/id914022423)显示限时含一次免费来电，可选时间、留言、照片，额外来电可购买。官网与应用是同品牌的两个入口。Message From Santa 列明免费无限次模拟来电。PNP 与 LiveAvatar 的免费次数未核实。竞品有标价不能证明家长会为本站付费。
+
+截图中的三条原文分别是 “Personalized Call from Santa”、“Free Personalized Phone Call From Santa (iOS & Android)” 和 “Talk to Santa Online Free”。它们分别暗示定制、电话、对话，均比现有样片承诺更多。候选词 free simulated video call from Santa 来自本站现标题，未验证该长尾搜索量或前五结果。反证是免费词下依然有竞品能提供定制，家长可能不接受固定姓名。
+
+### 首屏草案，未实施
+
+- Title 保留 Free simulated video call from Santa | Wonderpost
+- H1 保留 Santa’s calling for Avery，随选择切换 Mia
+- 只把 A little surprise from the North Pole 换成 “Choose Mia or Avery to hear Santa say that name in a 20-second prerecorded video. The call rings right here in your browser.”
+- 主按钮保留 Start the surprise，保留直接预览入口。
+
+验证问题为「我想让 Santa 喊 Oliver，在这个页面能做到吗？」先看现页五秒再对照草案，记录哪句话让人知道只能选两个名字。已知答案的本人只能自查。后续请首次使用者独立复述，记录答对人数和总人数。GSC 展示与点击无法衡量是否看懂或接听。改动前先做 [GEO 对照](GEO-LOG.md)。截图中的 AI 概览提到热线，无法证明外链或排名导致引用。
