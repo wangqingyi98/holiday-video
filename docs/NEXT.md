@@ -1,6 +1,6 @@
 # Wonderpost · 换电脑从这里继续
 
-**任务 2 进行中。下一家是 [Santa Mail 的 Phone Call from Santa](https://santamail.com/product/call/)。** 上轮对照见 [SEO 日志](SEO-LOG.md)。先让学习者观察家长买到什么、价格、可以定制的内容和交付方式。每个判断找一句页面证据，未知就留空。最后挑一点值得 Wonderpost 学习的做法。无需购买或填真实资料。网站、支付、视频仍保持原状。
+**任务 2 进行中。已拆解 Santa Mail，下一家是截图中第三条 Portable North Pole。** 从 call from santa 的结果进入对应页面，先看家长能选哪些内容、能否让 Santa 说出自填的一件小事，找一句页面证据。区分电话与视频产品，未看到的功能标待核实。无需购买或填真实资料。网站、支付、视频仍保持原状。见 [SEO 日志](SEO-LOG.md)。
 
 ## JEPA 选词练习（已初答，可选复盘）
 
