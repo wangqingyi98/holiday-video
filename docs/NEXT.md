@@ -2,7 +2,15 @@
 
 **2026-12-14 上海时间 · 任务 1 首次观察完成，下一步是任务 2。** 先读 [项目现状](PROJECT.md)、[进度与讨论记录](PROGRESS.md) 和 [SEO 日志](SEO-LOG.md)。[GEO 日志](GEO-LOG.md) 保留任务 6 的原题。当前只学习、调查和记录。网站、部署、视频生成和支付仍暂停操作。
 
-## 下一轮先问这一题
+## 最新停点 · JEPA 选词练习（可选）
+
+如果继续上一轮话题，先问下面这道题，等学习者独立作答后再核对理由。无需提前展示候选方向的排序。
+
+> 假设明天多模态 JEPA 项目正式发布，并在 X 上被广泛讨论。时间和预算只够做一个站，你会选 JEPA Explained、JEPA Directory、JEPA Playground、JEPA Calculator 还是 JEPA News？为什么？从用户行为、流量来源、竞争程度、商业价值四方面考虑。
+
+这是假设情境。答完先选出最需要验证的一条假设，结合 [进度末尾的检索线索](PROGRESS.md) 寻找支持和反对证据。练习独立于圣诞站六项任务。
+
+## 继续 Wonderpost 时先问这一题
 
 已读过 [Sunday 的分享](https://github.com/wangqingyi98/gefei-2026-winter-notes/blob/main/03-topic-sunday.md) 一遍。先做下面的口头练习，暂时无需打开 Google。请把题目交给学习者，等他回答后再追问依据，保留独立判断空间。
 

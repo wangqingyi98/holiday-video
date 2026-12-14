@@ -33,3 +33,15 @@ Creem 客服机器人初步归类为受限生成式 AI，已转人工。交接�
 用熟悉的 3D 打印做推演：从 filament storage box 延伸到 filament dry box，找产品站，查看其他品类和同类品牌，再寻找耗材余量或打印成本计算需求。这个例子用于解释如何迭代，尚未调查实际搜索结果。
 
 **延伸思路**　尝试从十类原因观察需求：政策变化、技术进步、节日或事件、成本过高、重复劳动、功能缺失、信息分散、情绪需要、规避风险、新手涌入。这是讨论中补充的思考角度。多个原因可以同时存在。把用户的触发场景、搜索用语、期待结果、愿意付费或放弃的条件串起来，再逐一查证。选词时分别看需求规模、竞争机会和付费证据。GSC 的一次展示只提供了查询词，无法确认搜索者身份或动机。
+
+## 2026-12-14 · JEPA 新词练习｜收工记录
+
+把 Sunday 的追源头、看新增、从词找站再从站找词用于 JEPA（Joint Embedding Predictive Architecture）。从 X 动态找线索，再到项目和开发者提问中核对具体需求。
+
+- **事件线索**　12 月 13 日 Junhan Sun 在 X 预告多模态 JEPA 将开源。原帖未能直接读取，文字与时间来自[公开镜像](https://teapawt.org/DavidSunok47/status/2132123317746499813)及[相关报道](https://www.toolai.io/info/5784)。12 月 14 日查看[作者公开项目](https://github.com/DavidSunok)时，未确认对应的新发布。继续前复核[原帖](https://x.com/DavidSunok47/status/2132123317746499813)和项目状态。技术突破及热度持续性均待验证。
+- **事件候选词**　JEPA solved、multimodal JEPA、JEPA open source、JEPA GitHub、JEPA Junhan Sun、JEPA release date、JEPA paper。
+- **认知与比较**　what is JEPA、JEPA explained、JEPA vs LLM、JEPA vs transformer、JEPA vs diffusion、JEPA world model、JEPA architecture visualization。
+- **体验与工具**　JEPA demo、JEPA playground、JEPA online、JEPA simulator、JEPA visualizer、JEPA GPU requirements、JEPA VRAM calculator、JEPA API。
+- **有公开案例的任务**　[V-JEPA 2.1 特征提取](https://github.com/facebookresearch/vjepa2/issues/146)、[推理速度反馈](https://github.com/facebookresearch/vjepa2/issues/175)、[微调讨论](https://github.com/facebookresearch/vjepa2/issues)、[LeJEPA 实现](https://github.com/galilai-group/lejepa)和[实验项目](https://github.com/ssenthilnathan3/lejepa-playground)。这些案例只证明存在相关问题或项目。
+
+以上英文词为调研候选。搜索量、KD、结果页竞争和真实付费需求均待核实。工具营收设想包括教育内容、广告赞助、云计算联盟佣金、按次或 API 收费，尚未验证。五选一问题留在 [NEXT](NEXT.md)，学习者尚未作答。Wonderpost 仍在任务 2 前，Mia 题也保留。
