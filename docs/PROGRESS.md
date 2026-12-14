@@ -45,3 +45,7 @@ Creem 客服机器人初步归类为受限生成式 AI，已转人工。交接�
 - **有公开案例的任务**　[V-JEPA 2.1 特征提取](https://github.com/facebookresearch/vjepa2/issues/146)、[推理速度反馈](https://github.com/facebookresearch/vjepa2/issues/175)、[微调讨论](https://github.com/facebookresearch/vjepa2/issues)、[LeJEPA 实现](https://github.com/galilai-group/lejepa)和[实验项目](https://github.com/ssenthilnathan3/lejepa-playground)。这些案例只证明存在相关问题或项目。
 
 以上英文词为调研候选。搜索量、KD、结果页竞争和真实付费需求均待核实。工具营收设想包括教育内容、广告赞助、云计算联盟佣金、按次或 API 收费，尚未验证。五选一问题留在 [NEXT](NEXT.md)，学习者尚未作答。Wonderpost 仍在任务 2 前，Mia 题也保留。
+
+## 任务 2 进行中 · 搜索意图对照
+
+已讨论 Mia、JEPA 和修饰词。先按真实用户行为理解英文短语，再验证付费假设。已拆解 FreeConferenceCall 并比较两组搜索截图。原定三组各五条的调查仍未完成。接下来只看 Santa Mail 的商品页，避免延伸到无关练习。

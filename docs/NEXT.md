@@ -1,8 +1,8 @@
 # Wonderpost · 换电脑从这里继续
 
-**2026-12-14 上海时间 · 任务 1 首次观察完成，下一步是任务 2。** 先读 [项目现状](PROJECT.md)、[进度与讨论记录](PROGRESS.md) 和 [SEO 日志](SEO-LOG.md)。[GEO 日志](GEO-LOG.md) 保留任务 6 的原题。当前只学习、调查和记录。网站、部署、视频生成和支付仍暂停操作。
+**任务 2 进行中。下一家是 [Santa Mail 的 Phone Call from Santa](https://santamail.com/product/call/)。** 上轮对照见 [SEO 日志](SEO-LOG.md)。先让学习者观察家长买到什么、价格、可以定制的内容和交付方式。每个判断找一句页面证据，未知就留空。最后挑一点值得 Wonderpost 学习的做法。无需购买或填真实资料。网站、支付、视频仍保持原状。
 
-## 最新停点 · JEPA 选词练习（可选）
+## JEPA 选词练习（已初答，可选复盘）
 
 如果继续上一轮话题，先问下面这道题，等学习者独立作答后再核对理由。无需提前展示候选方向的排序。
 
@@ -10,7 +10,7 @@
 
 这是假设情境。答完先选出最需要验证的一条假设，结合 [进度末尾的检索线索](PROGRESS.md) 寻找支持和反对证据。练习独立于圣诞站六项任务。
 
-## 继续 Wonderpost 时先问这一题
+## Mia 情境题（已初答，留作复盘）
 
 已读过 [Sunday 的分享](https://github.com/wangqingyi98/gefei-2026-winter-notes/blob/main/03-topic-sunday.md) 一遍。先做下面的口头练习，暂时无需打开 Google。请把题目交给学习者，等他回答后再追问依据，保留独立判断空间。
 
