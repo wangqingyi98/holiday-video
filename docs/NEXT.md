@@ -1,6 +1,6 @@
 # Wonderpost · 换电脑从这里继续
 
-**任务 2 进行中。已拆解 Santa Mail，下一家是截图中第三条 Portable North Pole。** 从 call from santa 的结果进入对应页面，先看家长能选哪些内容、能否让 Santa 说出自填的一件小事，找一句页面证据。区分电话与视频产品，未看到的功能标待核实。无需购买或填真实资料。网站、支付、视频仍保持原状。见 [SEO 日志](SEO-LOG.md)。
+**任务 2 进行中。已拆解 Portable North Pole（PNP）。** 下一行看 call from santa 截图第 4 条 Google Play 的 Message From Santa。只看商店页，找一句证据说明免费能完成什么、哪些需内购；不明确就记待核实。无需安装或付费。若有 PNP 价格截图，另核对数字单位和续费周期。见 [SEO 日志](SEO-LOG.md)。网站、支付、视频保持原状。
 
 ## JEPA 选词练习（已初答，可选复盘）
 
