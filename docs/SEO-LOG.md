@@ -47,3 +47,9 @@
 - 学习者观察到姓名试听、生日、照片和近期亮点，生日输入报错，选择未知后显示不足一岁。仅为本次体验，受众年龄上限未知。跨节日、生日、返校等场景可供同一家庭反复使用，留存效果待证。
 - [制作说明](https://www.portablenorthpole.com/en/about)描述真人故事加家长选择的细节，未公开具体成本，未验证任意事件能否在视频中逐字说出。[来电页](https://www.portablenorthpole.com/en/call-from-santa)区分预约录音、自填话题和实时对话。
 - [价格页](https://www.portablenorthpole.com/en/premium)说明自动续费年订阅与单项购买。[点数说明](https://www.portablenorthpole.com/en/faq/32234453960724)另列故事、实时聊天和自填话题的消耗。用户看到的 14.99、29.99 及 24、21、60 的周期和单位待原界面核实。未试购。
+
+## call from santa · 第 4 条 Message From Santa
+
+[Google Play 英文页](https://play.google.com/store/apps/details?hl=en_US&id=org.retropixel.CallSanta)列有广告和内购，明确免费无限次接听模拟来电。电话和短信为模拟，部分由 AI 驱动。平安夜家庭视频标注 Premium，最多提及八人。普通视频、姓名定制、语音信箱与短信的具体免费边界未亲测。
+- 公开评论个例：2022-11-21 家长肯定姓名、兴趣和具体行为选项。2026-11-09 家长反馈孩子不喜欢换声，开发者次日称已支持切回。2026-11-03 订阅者称填完资料仍卡在来电界面，随后退订。未核实重复回复的原评，不能估计发生率。
+- 候选假设：用具体行为选项也可能产生专属感，需进一步验证。第 5 条热线已在前面分析。
