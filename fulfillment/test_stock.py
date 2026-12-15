@@ -6,10 +6,27 @@ class StockTest(unittest.TestCase):
     def test_selection(self):
         combinations = {tuple(plan(n,m)) for n in NAMES for m in MOMENTS}
         self.assertEqual(len(combinations),42)
-        self.assertEqual(len(set().union(*combinations)),14)
+        self.assertEqual(len(set().union(*combinations)),19)
+        self.assertEqual(plan("Mia", "turns")[-1], "closing")
+        self.assertEqual(len({c[-1] for c in combinations}), 6)
+        for name, scene, ending in combinations:
+            if scene != "turns":
+                self.assertEqual(ending, "closing-" + scene)
         for bad in [('Avery','unknown'),('unknown','help')]:
             with self.assertRaises(ValueError):
                 plan(*bad)
+
+    def test_refuse_shared_farewell(self):
+        from batch_stock import run
+        BASE.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=BASE) as tmp:
+            folder = Path(tmp)
+            for sub in ("raw", "matched"):
+                (folder / sub).mkdir()
+                for key in ("help", "closing"):
+                    (folder / sub / (key + ".mp4")).touch()
+            with self.assertRaisesRegex(FileNotFoundError, "Missing farewell for help"):
+                run(folder)
 
     def test_pipeline(self):
         BASE.mkdir(parents=True,exist_ok=True)

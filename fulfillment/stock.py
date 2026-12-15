@@ -27,10 +27,15 @@ TITLES = {
 BASE = root / ".wonderpost" / "stock"
 
 
+def farewell(moment):
+    # Only the original turn-taking scene ends in the pose used for closing.mp4.
+    return "closing" if moment == "turns" else "closing-" + moment
+
+
 def plan(name, moment):
     if name not in NAMES or moment not in MOMENTS:
         raise ValueError("No matching script")
-    return [name.lower(), moment, "closing"]
+    return [name.lower(), moment, farewell(moment)]
 
 
 def probe(path, frames):
@@ -63,13 +68,9 @@ def render(name, moment, source, destination):
         graph = []
         for i, clip in enumerate(inputs):
             cmd.extend(["-i", str(clip)])
-            # The toy cleanup shot moves in close. Dip to black on the cut back out.
-            transition = ""
-            if moment == "tidy" and i in (1, 2):
-                transition = ",fade=out:st=9.75:d=0.25" if i == 1 else ",fade=in:d=0.25"
             audio = ",volume=0:enable='lt(t,0.56)',afade=in:st=0.56:d=0.12" if moment == "brave" and i == 1 else ""
             graph.extend([
-                f"[{i}:v]setsar=1,format=yuv420p,setpts=N/24/TB{transition}[v{i}]",
+                f"[{i}:v]setsar=1,format=yuv420p,setpts=N/24/TB[v{i}]",
                 f"[{i}:a]aresample=48000,aformat=channel_layouts=stereo,apad,"
                 f"atrim=duration=10,asetpts=N/SR/TB,afade=in:d=0.02{audio},afade=out:st=9.96:d=0.04[a{i}]"
             ])
