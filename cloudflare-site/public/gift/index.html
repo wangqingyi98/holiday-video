@@ -16,13 +16,16 @@ small{display:block;margin:12px 0}blockquote{margin:10px 0;font:23px/1.4 Georgia
 <a href="/call/" class="btn">Watch a free Santa call</a>
 <small>The free calls are fixed samples. Your choices below only change the script preview.</small>
 <section id="picker" hidden>
+<!-- start-choice -->
 <h2>Preview Santa’s words</h2>
-<label for="first">First name</label><select id="first"></select>
+<label for="first">First name</label><select id="first" name="name" required></select>
 <small>Can’t find your child’s name? <a href="#custom">Ask about a custom video</a></small>
-<label for="topic">What would you like Santa to say?</label><select id="topic"></select>
+<label for="topic">What would you like Santa to say?</label><select id="topic" name="moment" required></select>
 <small>For praise, pick something your child has done. Save the Christmas Eve message for December 24.</small>
-<aside aria-live="polite"><b>From the script</b><blockquote id="quote"></blockquote><small>Every video ends with Santa inviting your child to tell Mom and Dad their Christmas wish.</small></aside>
-<p>These choices stay in your browser. The standard gift uses prerecorded lines.</p>
+<aside aria-live="polite"><b id="summary"></b><blockquote id="quote"></blockquote><small>Every video ends with Santa inviting your child to tell Mom and Dad their Christmas wish.</small></aside>
+<p>35-second video + printable card · $4.99 USD once</p>
+<!-- end-choice -->
+<small>Preview only. Your choices stay in this browser. Orders are closed.</small>
 </section>
 <section id="custom">
 <h2>Have a special moment in mind?</h2>
@@ -41,15 +44,4 @@ small{display:block;margin:12px 0}blockquote{margin:10px 0;font:23px/1.4 Georgia
 <a href="/use/">Acceptable use</a><a href="/refunds/">Refunds</a>
 <a href="mailto:support@trywonderpost.com">support@trywonderpost.com</a></footer>
 <script src="catalog.js"></script>
-<script>
-const firstName=document.querySelector('#first'), topic=document.querySelector('#topic');
-for(const name of giftNames) firstName.add(new Option(name,name));
-for(const {label,id} of giftMessages) topic.add(new Option(label,id));
-function preview(){
-  const message=giftMessages[topic.selectedIndex];
-  document.querySelector('#quote').textContent='“Ho ho ho! Hello, '+firstName.value+'! It’s Santa. The elves are wrapping presents, and I’ve got a special message just for you! '+message.line+'”';
-}
-firstName.onchange=topic.onchange=preview;
-preview();
-document.querySelector('#picker').hidden=false;
-</script></body></html>
+<script src="preview.js"></script></body></html>

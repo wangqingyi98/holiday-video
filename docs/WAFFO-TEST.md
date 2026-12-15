@@ -18,7 +18,7 @@
 
 1. 运行 npm.cmd install --prefix .wonderpost/waffo-tools --ignore-scripts @waffo/pancake-cli@0.0.1-rc.8 @waffo/pancake-ts@0.30.0 。使用 .wonderpost/waffo-tools/node_modules/.bin/pancake.cmd login 登录测试环境。
 2. 在本机 .wonderpost/waffo-test.json 填写 JSON 对象，store、product、title 分别使用测试店铺 ID、一次性商品 ID 和商品原名。不要提交数据库、密钥、收银台链接或邮件。
-3. 运行 node lib/waffo-local.mjs，等提示 ready 后打开 http://127.0.0.1:3196/ 。每个进程复用一笔测试会话。重启后可在命令末尾附上未付款的预览 UUID 恢复未过期会话。
+3. 运行 node lib/waffo-local.mjs，等提示 ready 后打开 http://127.0.0.1:3196/ 。V2 仅对相同名字和场景在五分钟内复用本机未付会话。请先看 [V2 测试记录](WAFFO-V2.md)，下文旧版 Mia 操作仅供历史参考。
 4. 仅用测试卡，测试订单必须为 USD 4.99。仅接受签名有效且匹配本机预览的 test 模式 order.completed。金额、商品、店铺或状态不符会拒绝，含税差额、折扣和其他币种暂不支持。不要因通知缺失重复付款。
 5. 运行 python fulfillment/waffo_local.py 查看待审订单。人工检查 .wonderpost/gift31/Mia 下的 video.mp4 和 certificate.pdf 后，运行 python fulfillment/waffo_local.py --approve ORDER_ID，替换为本机列表的订单号。
 6. 在 .wonderpost/waffo/outbox 中打开本地邮件，检查两个下载链接。sent 只表示本地邮件已保存。链接七天有效，要求本机服务运行。未接入真实邮件发送、生产 Webhook 或公网下载。
