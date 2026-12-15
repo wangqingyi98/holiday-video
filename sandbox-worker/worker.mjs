@@ -1,0 +1,57 @@
+import { DurableObject } from 'cloudflare:workers';
+import { verifyWebhook } from '@waffo/pancake-ts';
+import { timingSafeEqual, createHash } from 'node:crypto';
+import { receipt } from '../lib/sandbox-receipt.mjs';
+
+export class Inbox extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx,env);
+    this.sql=ctx.storage.sql;
+    this.sql.exec('CREATE TABLE IF NOT EXISTS receipts (preview TEXT PRIMARY KEY, ord TEXT UNIQUE, payment TEXT UNIQUE, event TEXT UNIQUE, received INTEGER)');
+  }
+  save(r){
+    this.sql.exec('INSERT OR IGNORE INTO receipts VALUES(?,?,?,?,unixepoch())',r.preview,r.order,r.payment,r.event);
+    const row=this.find(r.preview);
+    return row?.ord===r.order && row.payment===r.payment;
+  }
+  find(id){
+    return this.sql.exec('SELECT * FROM receipts WHERE preview=?',id).toArray()[0]??null;
+  }
+}
+
+const respond=(status,body=null)=>new Response(body,{status,headers:{'Cache-Control':'no-store','Content-Type':'application/json'}});
+export default {
+  async fetch(req,env) {
+    const path=new URL(req.url).pathname;
+    if(req.method==='GET' && path==='/health')return respond(200,'{"mode":"test"}');
+    if(req.method!=='POST')return respond(404);
+    const inbox=()=>env.INBOX.get(env.INBOX.idFromName('test-v1'));
+    if(path==='/receipt'){
+      const hash=createHash('sha256').update(req.headers.get('Authorization')||'').digest();
+      if(!env.ACCESS_HASH || !timingSafeEqual(hash,Buffer.from(env.ACCESS_HASH,'hex')))return respond(403);
+      const id=req.headers.get('X-Preview');
+      if(!/^[0-9a-f-]{36}$/.test(id))return respond(400);
+      const row=await inbox().find(id);
+      return row?respond(200,JSON.stringify(row)):respond(404);
+    }
+    if(path!=='/waffo')return respond(404);
+    const sig=req.headers.get('X-Waffo-Signature');
+    if(!sig || sig.length>2048 || !req.body)return respond(400);
+    const chunks=[];
+    let size=0;
+    for await(const chunk of req.body){
+      size+=chunk.length;
+      if(size>262144)return respond(413);
+      chunks.push(chunk);
+    }
+    const raw=await new Blob(chunks).text();
+    let event;
+    try{
+      verifyWebhook(raw,sig,{environment:'test'});
+      event=JSON.parse(raw);
+    }catch{return respond(400)}
+    const r=receipt(event,env.STORE,env.PRODUCT,env.TITLE);
+    if(!r)return respond(422);
+    return respond(await inbox().save(r)?204:409);
+  }
+};
