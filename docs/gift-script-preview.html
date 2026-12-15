@@ -19,7 +19,7 @@ const moments=[
 ["Even my elves want the same toy sometimes! Here’s a little mission. Next time, try saying, ‘Your turn, then mine!’","我的小精灵有时也想玩同一个玩具！给你一个小任务。下次试着说，‘你先玩，然后轮到我！’","turns"]]
 function render(){
 const name=document.querySelector('input[name=n]:checked').value, moment=moments[document.querySelector('input[name=m]:checked').value]
-const parts=[['00–10 秒 · '+name.toLowerCase()+'.mp4','Ho ho ho! Hello, '+name+'! It’s Santa. The elves are wrapping presents, and I’ve got a special message just for you!',name+'，你好！我是圣诞老人。小精灵们正在包礼物，我有几句话想单独说给你听！'],['10–20 秒 · '+moment?.[2]+'.mp4',...(moment||[])],['20–30 秒 · closing.mp4','Oh, I hear the sleigh bells! I’m sending you a big hug from the North Pole. Merry Christmas!','哦，我听到雪橇铃响了！从北极送你一个大大的拥抱。圣诞快乐！']]
+const parts=[['00–10 秒 · '+name.toLowerCase()+'.mp4','Ho ho ho! Hello, '+name+'! It’s Santa. The elves are wrapping presents, and I’ve got a special message just for you!',name+'，你好！我是圣诞老人。小精灵们正在包礼物，我有几句话想单独说给你听！'],['10–20 秒 · '+moment?.[2]+'.mp4',...(moment||[])],['20–30 秒 · closing.mp4','I’ve got more presents to deliver! Tell Mom and Dad your Christmas wish. Listen to them, too. Merry Christmas!','我还得去给其他小朋友送礼物啦！把你的圣诞愿望告诉爸爸妈妈，也要好好听他们说话哦。圣诞快乐！']]
 document.querySelector('article').innerHTML=moment?parts.map(([label,en,zh])=>'<section><small>'+label+'</small><p lang="en">'+en+'</p>'+zh+'</section>').join('')+'<p>30–35 秒 · '+name+(moment[2]==='turns'?' 的圣诞任务卡 · Santa’s Mission<br>Try taking turns with a toy.':' 的好孩子证书 · The Nice List')+'</p><small>同时生成 PDF</small>':'没有匹配的内容，停止组合。请返回免费样片。'
 }
 document.onchange=render
