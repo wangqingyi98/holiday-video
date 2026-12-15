@@ -5,8 +5,8 @@ from stock import BASE, MOMENTS, NAMES, ff, plan, render, sp, tempfile, Path, js
 class StockTest(unittest.TestCase):
     def test_selection(self):
         combinations = {tuple(plan(n,m)) for n in NAMES for m in MOMENTS}
-        self.assertEqual(len(combinations),6)
-        self.assertEqual(len(set().union(*combinations)),6)
+        self.assertEqual(len(combinations),8)
+        self.assertEqual(len(set().union(*combinations)),7)
         for bad in [('Avery','unknown'),('unknown','story')]:
             with self.assertRaises(ValueError):
                 plan(*bad)
@@ -16,12 +16,12 @@ class StockTest(unittest.TestCase):
         with tempfile.TemporaryDirectory(dir=BASE) as tmp:
             folder = Path(tmp)
             with self.assertRaises(sp.CalledProcessError):
-                render("Mia","toy",folder,folder)
-            for key,color in zip(plan("Mia","toy"),("red","green","blue")):
+                render("Mia","turns",folder,folder)
+            for key,color in zip(plan("Mia","turns"),("red","green","blue")):
                 sp.run([ff,"-v","error","-f","lavfi","-i",f"color={color}:s=704x1232:r=24:d=10",
                         "-f","lavfi","-i","sine=d=10","-c:v","libx264","-preset","ultrafast",
                         "-c:a","aac",str(folder/(key+".mp4"))],check=True)
-            out = render("Mia","toy",folder,folder)
+            out = render("Mia","turns",folder,folder)
             self.assertFalse(json.loads((out/"review.json").read_text())["approved"])
             for i in range(3):
                 frame = sp.check_output([ff,"-v","error","-ss",str(i*10+5),"-i",str(out/"video.mp4"),

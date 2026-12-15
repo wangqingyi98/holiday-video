@@ -10,6 +10,7 @@ from gift31 import root, ff, panel, fingerprint
 NAMES = ("Mia", "Avery")
 MOMENTS = {
     "story": ["For reading your little sister", "a bedtime story."],
+    "turns": ["Try taking turns with a toy."],
     "toy": ["For sharing a favorite toy."],
     "table": ["For helping set the table."],
 }
@@ -44,7 +45,8 @@ def render(name, moment, source, destination):
         work = Path(temp)
         out = work / "review"
         out.mkdir()
-        art = panel(name, True, MOMENTS[moment])
+        title = "Santa’s Mission" if moment == "turns" else "The Nice List"
+        art = panel(name, True, MOMENTS[moment], title)
         art.save(out / "certificate.pdf", resolution=130, quality=98)
         art.save(work / "end.png")
         cmd = [ff, "-v", "error", "-nostdin"]

@@ -11,7 +11,7 @@ gold='#edc880'
 ink='#123e36'
 red='#932339'
 paper='#fff5dd'
-def panel(name,end,lines):
+def panel(name,end,lines,title='The Nice List'):
  im=Image.new('RGB',(W,H),ink if end else '#71182c')
  d=ImageDraw.Draw(im)
  for i in [32,39]:
@@ -29,7 +29,7 @@ def panel(name,end,lines):
  label('N O R T H   P O L E',270,23,gold,'arialbd')
  if end:
   d.rounded_rectangle((70,333,634,959),18,paper)
-  label('The Nice List',414,56,ink)
+  label(title,414,56,ink)
   label(name,553,100,red,'georgiai')
   d.line((165,641,539,641),'#ba8b42',2)
   for i,line in enumerate(lines):label(line,705+i*45,31,ink)
