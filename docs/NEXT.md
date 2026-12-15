@@ -126,3 +126,11 @@
 ## 收工前给家里留一句话
 
 今天实际完成了 ___，最有用的证据是 ___，我决定 ___，仍不确定 ___，下次从 ___ 开始。将观察与猜测分开，更新相关日志与 NEXT，未做的项目保留未勾选状态。不要把个人资料、浏览器账号或客户信息提交到仓库。
+
+## 12 月 15 日 · 暂停视频制作，先验证选项
+
+打开本地 [口播文字预览](gift-script-preview.html)。仅脚本示意，未发布。参考 [Santa Mail](https://santamail.com/product/call/) 的名字试听及留言选择和 [Package From Santa](https://packagefromsanta.com/products/free-personalized-phone-call-from-santa) 的预设留言。公开介绍未证实制作方式。
+
+设想为 2 个名字和 1 个通用开头、3 段具体小事、1 个共用结尾。7 段可组合 9 种脚本。中段保留具体动作和感受，不再念名字。没有符合的小事就退出，通用称呼须明确说明。目标 30–45 秒，后续先验一条的音色、视线、姿势和停顿。旧样片不能直接假定可拆用。采用后再同步 gift 页面和订单说明，避免承诺任意定制。
+
+收款保持暂停。先核实无历史交易的新店资格、固定预录片段组合是否适用生成式 AI 规则及儿童相关限制。若适用，按 [审核说明](https://docs.creem.io/merchant-of-record/account-reviews/account-reviews.md)、[审核前清单](https://docs.creem.io/merchant-of-record/account-reviews/ai-wrapper-compliance.md) 和 [生成式 AI 要求](https://docs.creem.io/merchant-of-record/account-reviews/gen-ai-requirements.md) 核对生产内容审核和付费生成积分扣减。身份验证不能确定产品资格。未提交 KYC。
