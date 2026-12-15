@@ -22,3 +22,12 @@
 4. 仅用测试卡，测试订单必须为 USD 4.99。仅接受签名有效且匹配本机预览的 test 模式 order.completed。金额、商品、店铺或状态不符会拒绝，含税差额、折扣和其他币种暂不支持。不要因通知缺失重复付款。
 5. 运行 python fulfillment/waffo_local.py 查看待审订单。人工检查 .wonderpost/gift31/Mia 下的 video.mp4 和 certificate.pdf 后，运行 python fulfillment/waffo_local.py --approve ORDER_ID，替换为本机列表的订单号。
 6. 在 .wonderpost/waffo/outbox 中打开本地邮件，检查两个下载链接。sent 只表示本地邮件已保存。链接七天有效，要求本机服务运行。未接入真实邮件发送、生产 Webhook 或公网下载。
+
+## 域名发信与手机交付测试
+
+第一轮用邮件附件交付已审核的 Mia 文件，手机可直接保存，不依赖本机监听。附件保存后无法撤回，没有链接有效期。公网限时下载需另验。
+
+- 保留 Cloudflare 根域收信 MX 和 SPF。按 Resend Domains 显示的实际值核对 DKIM 和发送子域的 MX、TXT。只启用发信，确认状态 Verified。
+- 本机 .wonderpost/resend.key 为受限密钥。域名列表请求返回 restricted_api_key 无法判断发信权限，勿为此扩大权限。使用 .env.local 中配置的本人测试 Gmail，不读取订单邮箱。
+- python fulfillment/test_waffo_email.py 只用模拟请求。python fulfillment/waffo_email.py ORDER_ID 默认只组装邮件和检查审核指纹。确认发信域名及收件人后，追加 --send-to-owner 才会调用 Resend。
+- 查看 Resend 投递状态并用手机打开两个附件。sandbox_mail.receipt 仅代表 API 接受请求。遇到未知结果先核对 Resend 记录，禁止改订单号绕过防重。
