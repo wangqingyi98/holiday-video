@@ -6,20 +6,20 @@ body{background:#faf6ed;color:#183e35;font:16px/1.65 system-ui;margin:5vh auto;p
 </style>
 <header>WONDERPOST / 内部文字预览</header>
 <h1>让圣诞老人夸一件孩子做过的事</h1>
-只用虚构示例。切换选项查看英文台词和中文意思，不生成视频、不保存信息。
-<fieldset><legend>1　开头叫谁的名字？</legend><label><input name="n" type="radio" value="Mia" checked> Mia</label><label><input name="n" type="radio" value="Avery"> Avery</label><label><input name="n" type="radio" value="my friend"> 通用称呼（不念名字）</label></fieldset>
+预计 35 秒 · 三段口播各 10 秒，最后 5 秒展示同名证书。只用虚构示例。切换选项查看英文台词和中文意思，不生成视频、不保存信息。
+<fieldset><legend>1　开头叫谁的名字？</legend><label><input name="n" type="radio" value="Mia" checked> Mia</label><label><input name="n" type="radio" value="Avery"> Avery</label></fieldset>
 <fieldset><legend>2　哪件事真的发生过？</legend><label><input name="m" type="radio" value="0" checked> 给妹妹读睡前故事</label><label><input name="m" type="radio" value="1"> 分享喜欢的玩具</label><label><input name="m" type="radio" value="2"> 帮忙摆餐具</label><label><input name="m" type="radio" value="3"> 都不符合</label></fieldset>
 <article aria-live="polite"></article>
 <footer>仅为脚本草案，尚未核对现有素材。实际时长、发音和接缝需另行试听。</footer>
 <script>
 const moments=[
-["I heard you read your little sister a bedtime story. You know, I bet her favorite part wasn’t the story. It was hearing you read it to her.","听说你给妹妹读了睡前故事。我猜她最喜欢的，是听到你给她读故事的声音。"],
-["I heard you shared a favorite toy. It’s easy to share something you’re done playing with. But a favorite? Now that takes a big heart.","听说你分享了心爱的玩具。玩够了再分享很容易，舍得分享最喜欢的那个，真大方！"],
-["I heard you helped set the table. Every time you put a fork beside a plate, it’s a little way of saying, ‘There’s a spot here for you.’","听说你帮忙摆了餐具。每放好一副餐具，就像在说，这里给你留了个位置。"]]
+["I heard you read your little sister a bedtime story. I bet she loved hearing your voice.","听说你给妹妹读了睡前故事。我猜她特别喜欢听你读故事的声音。","story"],
+["I heard you shared a favorite toy. Even my elves find that tricky sometimes. That was kind of you!","听说你分享了心爱的玩具。连我的小精灵有时都舍不得呢。你真大方！","toy"],
+["I heard you helped set the table. Every little fork says, ‘There’s a place here for you.’","听说你帮忙摆了餐具。每把小叉子都像在说，这里给你留了位置。","table"]]
 function render(){
 const name=document.querySelector('input[name=n]:checked').value, moment=moments[document.querySelector('input[name=m]:checked').value]
-const parts=[['开头 · 随称呼变化','Ho ho ho! Hello, '+name+'! It’s Santa. I’ve got a little break here at the North Pole, and I wanted to talk to you.',(name==='my friend'?'小朋友':name)+'，你好！我是圣诞老人。我在北极忙里偷闲，想和你说说话。'],['中段 · 整段替换',...(moment||['','没有匹配的小事，停止组合。家长可以返回免费样片，避免编造经历。'])],['结尾 · 共用','Keep spreading that kindness. Oh, I can hear the sleigh bells already! Merry Christmas, and a big hug from the North Pole!','继续把这份善意传下去。哦，雪橇铃响了！圣诞快乐，从北极送你一个大大的拥抱！']]
-document.querySelector('article').innerHTML=moment?parts.map(([label,en,zh])=>'<section><small>'+label+'</small><p lang="en">'+en+'</p>'+zh+'</section>').join(''):parts[1][2]
+const parts=[['00–10 秒 · '+name.toLowerCase()+'.mp4','Ho ho ho! Hello, '+name+'! It’s Santa. I’ve got my Nice List right here. I found your name!',name+'，你好！我是圣诞老人。好孩子名单就在我手里，我找到了你的名字！'],['10–20 秒 · '+moment?.[2]+'.mp4',...(moment||[])],['20–30 秒 · closing.mp4','You’re on my Nice List! Keep sharing that kindness. Merry Christmas, and a big hug from the North Pole!','你上了我的好孩子名单！继续把善意传下去吧。圣诞快乐，从北极送你一个大大的拥抱！']]
+document.querySelector('article').innerHTML=moment?parts.map(([label,en,zh])=>'<section><small>'+label+'</small><p lang="en">'+en+'</p>'+zh+'</section>').join('')+'<p>30–35 秒 · '+name+' 的证书，同时生成 PDF。</p>':'没有匹配的小事，停止组合。请返回免费样片。'
 }
 document.onchange=render
 render()
