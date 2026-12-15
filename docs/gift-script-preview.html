@@ -7,21 +7,24 @@ body{background:#faf6ed;color:#183e35;font:16px/1.65 system-ui;margin:5vh auto;p
 <header>WONDERPOST / 内部文字预览</header>
 <h1>想让圣诞老人对孩子说什么？</h1>
 预计 35 秒 · 三段口播各 10 秒，最后 5 秒展示证书或任务卡。只用虚构示例。切换选项查看英文台词和中文意思，不生成视频、不保存信息。
-<fieldset><legend>1　开头叫谁的名字？</legend><label><input name="n" type="radio" value="Mia" checked> Mia</label><label><input name="n" type="radio" value="Avery"> Avery</label></fieldset>
-<fieldset><legend>2　想鼓励孩子试一试，还是表扬已经做过的事？</legend><label><input name="m" type="radio" value="4" checked> 鼓励 · 试试轮流玩</label><label><input name="m" type="radio" value="1"> 表扬 · 分享了玩具</label><br><label><input name="m" type="radio" value="0"> 表扬 · 给妹妹读了睡前故事</label><label><input name="m" type="radio" value="2"> 表扬 · 帮忙摆了餐具</label><label><input name="m" type="radio" value="3"> 都不符合</label></fieldset>
-<article aria-live="polite"></article>
-<footer>仅为脚本草案，尚未核对现有素材。实际时长、发音和接缝需另行试听。</footer>
+<fieldset><legend>1　开头叫谁的名字？</legend><label><input name="n" type="radio" value="Mia" checked> Mia</label><label><input name="n" type="radio" value="Avery" > Avery</label><label><input name="n" type="radio" value="Oliver" > Oliver</label><label><input name="n" type="radio" value="Emma" > Emma</label><label><input name="n" type="radio" value="Noah" > Noah</label><label><input name="n" type="radio" value="Olivia" > Olivia</label><label><input name="n" type="radio" value="Liam" > Liam</label></fieldset>
+<fieldset><legend>2　选择场景</legend><label><input name="m" type="radio" value="0" checked> 帮助家人</label><label><input name="m" type="radio" value="1" > 整理玩具</label><label><input name="m" type="radio" value="2" > 勇敢尝试</label><label><input name="m" type="radio" value="3" > 坚持努力</label><label><input name="m" type="radio" value="4" > 平安夜入睡</label><label><input name="m" type="radio" value="5" > 轮流分享</label></fieldset>
+<article></article>
+<script src="../cloudflare-site/public/gift/catalog.js"></script>
 <script>
-const moments=[
-["I heard you read your little sister a bedtime story. I bet she loved hearing your voice.","听说你给妹妹读了睡前故事。我猜她特别喜欢听你读故事的声音。","story"],
-["I heard you shared a favorite toy. Even my elves find that tricky sometimes. That was kind of you!","听说你分享了心爱的玩具。连我的小精灵有时都舍不得呢。你真大方！","toy"],
-["I heard you helped set the table. Every little fork says, ‘There’s a place here for you.’","听说你帮忙摆了餐具。每把小叉子都像在说，这里给你留了位置。","table"],null,
-["Even my elves want the same toy sometimes! Here’s a little mission. Next time, try saying, ‘Your turn, then mine!’","我的小精灵有时也想玩同一个玩具！给你一个小任务。下次试着说，‘你先玩，然后轮到我！’","turns"]]
+const translations=["听说你最近在家里帮忙啦。你知道吗？小小的手也能帮上大忙！","听说你已经会自己收拾玩具了！我的小精灵正需要你这样的小帮手。","听说你虽然有点紧张，还是尝试了新鲜事。这就叫勇敢！","就连我的小精灵也会犯错。你一步一步地坚持尝试，这让我很骄傲。","平安夜到啦！驯鹿的铃铛叮当响。今晚钻进被窝，梦里坐着雪橇穿过雪地吧。","就连我的小精灵有时也想玩同一个玩具！给你一个小任务。下次试着说，‘你先玩，然后换我！’"];
+const cards=["Santa’s Helper · For helping out at home.","Santa’s Helper · For putting your toys away · all by yourself.","A Brave Step · For trying something new.","Keep Trying · One little step at a time.","Christmas Eve · Sweet dreams of sleigh rides · in the snow.","Santa’s Mission · Try taking turns with a toy."];
 function render(){
-const name=document.querySelector('input[name=n]:checked').value, moment=moments[document.querySelector('input[name=m]:checked').value]
-const parts=[['00–10 秒 · '+name.toLowerCase()+'.mp4','Ho ho ho! Hello, '+name+'! It’s Santa. The elves are wrapping presents, and I’ve got a special message just for you!',name+'，你好！我是圣诞老人。小精灵们正在包礼物，我有几句话想单独说给你听！'],['10–20 秒 · '+moment?.[2]+'.mp4',...(moment||[])],['20–30 秒 · closing.mp4','I’ve got more presents to deliver! Tell Mom and Dad your Christmas wish. Listen to them, too. Merry Christmas!','我还得去给其他小朋友送礼物啦！把你的圣诞愿望告诉爸爸妈妈，也要好好听他们说话哦。圣诞快乐！']]
-document.querySelector('article').innerHTML=moment?parts.map(([label,en,zh])=>'<section><small>'+label+'</small><p lang="en">'+en+'</p>'+zh+'</section>').join('')+'<p>30–35 秒 · '+name+(moment[2]==='turns'?' 的圣诞任务卡 · Santa’s Mission<br>Try taking turns with a toy.':' 的好孩子证书 · The Nice List')+'</p><small>同时生成 PDF</small>':'没有匹配的内容，停止组合。请返回免费样片。'
+ const name=document.querySelector('input[name=n]:checked').value;
+ const idx=document.querySelector('input[name=m]:checked').value;
+ const parts=[
+ ['00–10 秒','Ho ho ho! Hello, '+name+'! It’s Santa. The elves are wrapping presents, and I’ve got a special message just for you!',name+'，你好！我是圣诞老人。小精灵们在包礼物，我有几句话想单独说给你听！'],
+ ['10–20 秒',giftMessages[idx].line,translations[idx]],
+ ['20–30 秒','I’ve got more presents to deliver! Tell Mom and Dad your Christmas wish. Listen to them, too. Merry Christmas!','我还得去送礼物啦！把圣诞愿望告诉爸爸妈妈，也要听听他们说的话哦。圣诞快乐！'],
+ ['30–35 秒 · PDF',name+' · '+cards[idx],'']
+ ];
+ document.querySelector('article').innerHTML=parts.map(([label,en,zh])=>'<section><small>'+label+'</small><p lang="en">'+en+'</p>'+zh+'</section>').join('');
 }
-document.onchange=render
-render()
+document.onchange=render;
+render();
 </script></html>

@@ -7,12 +7,22 @@ import tempfile
 from pathlib import Path
 from gift31 import root, ff, panel, fingerprint
 
-NAMES = ("Mia", "Avery")
+NAMES = ("Mia", "Avery", "Oliver", "Emma", "Noah", "Olivia", "Liam")
 MOMENTS = {
-    "story": ["For reading your little sister", "a bedtime story."],
+    "help": ["For helping out at home."],
+    "tidy": ["For putting your toys away","all by yourself."],
+    "brave": ["For trying something new."],
+    "effort": ["One little step at a time."],
+    "eve": ["Sweet dreams of sleigh rides","in the snow."],
     "turns": ["Try taking turns with a toy."],
-    "toy": ["For sharing a favorite toy."],
-    "table": ["For helping set the table."],
+}
+TITLES = {
+    "help": "Santa’s Helper",
+    "tidy": "Santa’s Helper",
+    "brave": "A Brave Step",
+    "effort": "Keep Trying",
+    "eve": "Christmas Eve",
+    "turns": "Santa’s Mission",
 }
 BASE = root / ".wonderpost" / "stock"
 
@@ -45,7 +55,7 @@ def render(name, moment, source, destination):
         work = Path(temp)
         out = work / "review"
         out.mkdir()
-        title = "Santa’s Mission" if moment == "turns" else "The Nice List"
+        title = TITLES[moment]
         art = panel(name, True, MOMENTS[moment], title)
         art.save(out / "certificate.pdf", resolution=130, quality=98)
         art.save(work / "end.png")
@@ -53,10 +63,15 @@ def render(name, moment, source, destination):
         graph = []
         for i, clip in enumerate(inputs):
             cmd.extend(["-i", str(clip)])
+            # The toy cleanup shot moves in close. Dip to black on the cut back out.
+            transition = ""
+            if moment == "tidy" and i in (1, 2):
+                transition = ",fade=out:st=9.75:d=0.25" if i == 1 else ",fade=in:d=0.25"
+            audio = ",volume=0:enable='lt(t,0.56)',afade=in:st=0.56:d=0.12" if moment == "brave" and i == 1 else ""
             graph.extend([
-                f"[{i}:v]setsar=1,format=yuv420p,setpts=N/24/TB[v{i}]",
+                f"[{i}:v]setsar=1,format=yuv420p,setpts=N/24/TB{transition}[v{i}]",
                 f"[{i}:a]aresample=48000,aformat=channel_layouts=stereo,apad,"
-                f"atrim=duration=10,asetpts=N/SR/TB,afade=in:d=0.02,afade=out:st=9.96:d=0.04[a{i}]"
+                f"atrim=duration=10,asetpts=N/SR/TB,afade=in:d=0.02{audio},afade=out:st=9.96:d=0.04[a{i}]"
             ])
         graph.extend(["[3:v]setsar=1,format=yuv420p,fade=in:d=0.35,fade=out:st=4.6:d=0.4[v3]",
                       "anullsrc=r=48000:cl=stereo:d=5[a3]",

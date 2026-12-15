@@ -5,9 +5,9 @@ from stock import BASE, MOMENTS, NAMES, ff, plan, render, sp, tempfile, Path, js
 class StockTest(unittest.TestCase):
     def test_selection(self):
         combinations = {tuple(plan(n,m)) for n in NAMES for m in MOMENTS}
-        self.assertEqual(len(combinations),8)
-        self.assertEqual(len(set().union(*combinations)),7)
-        for bad in [('Avery','unknown'),('unknown','story')]:
+        self.assertEqual(len(combinations),42)
+        self.assertEqual(len(set().union(*combinations)),14)
+        for bad in [('Avery','unknown'),('unknown','help')]:
             with self.assertRaises(ValueError):
                 plan(*bad)
 

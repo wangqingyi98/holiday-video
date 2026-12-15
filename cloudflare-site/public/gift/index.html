@@ -1,24 +1,55 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Personalized Santa video gift | Wonderpost</title><link rel="canonical" href="https://trywonderpost.com/gift/">
-<link rel="stylesheet" href="/pages.css"></head><body>
+<link rel="stylesheet" href="../pages.css">
+<style>
+select{width:100%;padding:12px;border-radius:10px;border:1px solid #99856b;background:#fff;color:inherit;font:inherit}
+label{display:block;font-weight:600;margin:20px 0 6px}
+#custom{background:#103b32;color:#fffbf2;border-radius:18px;padding:clamp(20px,4vw,36px);margin-top:36px}
+#custom h2{margin-top:0}#custom .btn{background:#ffda98;color:#113831}
+small{display:block;margin:12px 0}blockquote{margin:10px 0;font:23px/1.4 Georgia}
+</style></head><body>
 <header><div><a href="/"><span>✦</span> Wonderpost</a><a href="/call/">Free Santa call</a></div></header>
-<main><b>Coming soon</b><h1>Personalized Santa video gift</h1>
-<p>Santa remembers a small moment that mattered. Here’s an example of what a parent might hear in a finished video.</p>
-<aside>“Mia, I heard you read your little sister a bedtime story. You made her feel safe and loved. Merry Christmas to you both!”</aside>
-<h2>What the gift will include</h2>
-<p>One downloadable, prerecorded AI-generated Santa video (MP4) and one printable Nice List certificate (PDF). The video will play on demand. Santa cannot hear or respond to your child.</p>
+<main><b>Coming soon · $4.99 USD per standard gift</b>
+<h1>A message from Santa, just for them</h1>
+<p>Santa says your child’s first name and shares a message you choose. The planned gift includes a 35-second MP4 and a matching printable PDF card.</p>
+<a href="/call/" class="btn">Watch a free Santa call</a>
+<small>The free calls are fixed samples. Your choices below only change the script preview.</small>
+<section id="picker" hidden>
+<h2>Preview Santa’s words</h2>
+<label for="first">First name</label><select id="first"></select>
+<small>Can’t find your child’s name? <a href="#custom">Ask about a custom video</a></small>
+<label for="topic">What would you like Santa to say?</label><select id="topic"></select>
+<small>For praise, pick something your child has done. Save the Christmas Eve message for December 24.</small>
+<aside aria-live="polite"><b>From the script</b><blockquote id="quote"></blockquote><small>Every video ends with Santa inviting your child to tell Mom and Dad their Christmas wish.</small></aside>
+<p>These choices stay in your browser. The standard gift uses prerecorded lines.</p>
+</section>
+<section id="custom">
+<h2>Have a special moment in mind?</h2>
+<p>Maybe it was that first bike ride without training wheels. If you’d like Santa to mention a specific moment or say a different name, ask us what’s possible.</p>
+<p>Parents and guardians, please describe the idea in general terms. Leave out names, photos, recordings, schools, addresses and payment details.</p>
+<a class="btn" href="mailto:support@trywonderpost.com?subject=Custom%20Santa%20video%20inquiry&amp;body=Hello%20Wonderpost%2C%0D%0A%0D%0ACould%20Santa%20mention%20a%20moment%20like%20this%3F%0D%0A%0D%0A%5BGeneral%20idea%20only%2C%20without%20personal%20details%5D">Email about a custom video</a>
+<small>Or write to <a href="mailto:support@trywonderpost.com">support@trywonderpost.com</a>. An inquiry places no order. Custom pricing and delivery dates are unconfirmed.</small>
+</section>
+<h2>How the standard gift will work</h2>
+<p>A parent or guardian will choose a name and message, review the details and pay once. We’ll check the video and card before emailing them to the adult who ordered. No subscription or shipping fees.</p>
+<p><strong>Orders are closed.</strong> We’re not taking payments. We’ll show delivery timing and refund terms before checkout opens.</p>
 <h2>How we make our videos</h2>
-<p>We used <a href="https://ai.meta.com/blog/introducing-muse-image-muse-video-msl">Meta’s Muse Video</a> AI model to create the prerecorded Santa clips for the Mia and Avery samples. We edited the clips before publishing them. Santa cannot see, hear or respond to your child.</p>
-<h2>How it will work</h2>
-<ol><li>A parent or guardian chooses a name and a message about a kind act from a list. We plan to combine prerecorded clips to match those choices. No photo, recording or full name is needed.</li>
-<li>The parent reviews the details and pays once. There is no subscription or shipping fee.</li>
-<li>We review the finished video and certificate before sending them to the parent’s email address.</li></ol>
-<aside><b>Planned price · $4.99 USD per gift</b><p>Orders are closed. We aren’t accepting payments or collecting order details. Delivery timing and refund terms will be shown before checkout opens.</p></aside>
-<p>For now, play the free Mia or Avery sample. Your entries in the <a href="/#certificate">free certificate maker</a> stay in your browser and won’t change the sample.</p>
-<a class="btn" href="/call/">Play a free sample</a>
-<h2>Contact Wonderpost</h2><a href="mailto:support@trywonderpost.com">support@trywonderpost.com</a>
+<p>We use <a href="https://ai.meta.com/blog/introducing-muse-image-muse-video-msl">Meta’s Muse Video</a> to generate AI Santa clips and edit them into prerecorded videos. Santa can’t see, hear or respond to your child. No camera, photo or voice recording is needed.</p>
 </main><footer><a href="/">© 2026 Wonderpost</a>
 <a href="/gift/">Video gift</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>
 <a href="/use/">Acceptable use</a><a href="/refunds/">Refunds</a>
-<a href="mailto:support@trywonderpost.com">support@trywonderpost.com</a></footer></body></html>
+<a href="mailto:support@trywonderpost.com">support@trywonderpost.com</a></footer>
+<script src="catalog.js"></script>
+<script>
+const firstName=document.querySelector('#first'), topic=document.querySelector('#topic');
+for(const name of giftNames) firstName.add(new Option(name,name));
+for(const {label,id} of giftMessages) topic.add(new Option(label,id));
+function preview(){
+  const message=giftMessages[topic.selectedIndex];
+  document.querySelector('#quote').textContent='“Ho ho ho! Hello, '+firstName.value+'! It’s Santa. The elves are wrapping presents, and I’ve got a special message just for you! '+message.line+'”';
+}
+firstName.onchange=topic.onchange=preview;
+preview();
+document.querySelector('#picker').hidden=false;
+</script></body></html>
