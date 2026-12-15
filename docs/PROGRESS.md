@@ -77,3 +77,15 @@ Creem 客服机器人初步归类为受限生成式 AI，已转人工。交接�
 ### 2026-12-15 · 后续优先做站内优化并核对数据
 
 已记录[首次优化与复测](SEO-LOG.md#首次优化与复测)。停止逐站问答。下次先做一处可验证的页面改动，后续单独记录外链。尚未改站，暂无增长证据。
+
+
+<a id="call-preview"></a>
+
+### 2026-12-15 · 来电页首屏本地预览
+
+基于 0b2b733 的公开站点源码。用户反馈排名下滑，尚未取得新数据确认具体趋势。后续优先展示实际优化，省去重复答题。
+
+- 原副标题 A little surprise from the North Pole 在部分矮屏隐藏。候选句为 “Choose a free prerecorded Santa video call for Mia or Avery.” 放在名字选择器上方，调整小屏样式。标题及来电流程沿用原版。
+- 在独立副本根目录执行 git apply --check docs/call-preview.patch，再执行 git apply docs/call-preview.patch 即可重现。以 cloudflare-site/public 为静态站根目录，打开 /call/。
+- Chrome 模拟 390×844、320×568、375×667、360×740。四种视口说明可见，切换 Mia 和 Avery 后视频时长均为 20 秒，切回 Mia 后用 Now 响铃、接听并验证播放进度前进。静音测试，未确认念名、延时响铃或真机效果。
+- 访问线上版本时 TLS 握手失败。晚间复核线上差异，补录单页完全匹配的 GSC 数据。补丁仅作预览，未部署、未改支付、未对外投稿。

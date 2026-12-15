@@ -1,0 +1,14 @@
+--- a/cloudflare-site/public/call/index.html
++++ b/cloudflare-site/public/call/index.html
+@@ -16,4 +16,5 @@
+ 
++.sample-info{font-size:15px;line-height:1.3;max-width:30ch;margin:8px auto;color:#fff4d9}@media(max-height:650px){.sample-info{font-size:13px;margin:4px auto}#home .portrait{height:60px;width:60px}#home{overflow:auto;gap:6px}}
+ #samples{display:inline-flex;border:1px solid #ecd8ac60;border-radius:30px;padding:3px;margin-top:7px;background:#05232370}
+ #samples button{padding:7px 22px;font-size:15px;min-width:95px}
+ #samples [aria-pressed=true]{background:#ffeac3;color:#163731}
+@@ -23,4 +24,4 @@
+ <svg style="position:absolute;width:0"><symbol id="phone" viewBox="0 0 24 24"><path d="M6.6 10.8a15.4 15.4 0 006.6 6.6l2.2-2.2a1 1 0 011-.24 11.4 11.4 0 003.6.58 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.3.2 2.5.58 3.6a1 1 0 01-.24 1z"/></symbol></svg>
+-<section id="home"><a style="color:#ffeac3;text-decoration:none" href="/">Wonderpost home</a><header><img class="portrait" alt="Santa"><h1>Santa’s calling<br>for Avery</h1><p>A little surprise from the North Pole</p><div id="samples" role="group" aria-label="Choose a sample"><button aria-pressed="true" id="avery">Avery · 20s</button><button aria-pressed="false" id="mia">Mia · 20s</button></div></header>
++<section id="home"><a style="color:#ffeac3;text-decoration:none" href="/">Wonderpost home</a><header><img class="portrait" alt="Santa"><h1>Santa’s calling<br>for Avery</h1><div class="sample-info">Choose a free prerecorded Santa video call for Mia or Avery.</div><div id="samples" role="group" aria-label="Choose a sample"><button aria-pressed="true" id="avery">Avery · 20s</button><button aria-pressed="false" id="mia">Mia · 20s</button></div></header>
+ <footer><p>When should the phone ring?</p><div class="options"><button aria-pressed="false" data-s="0">Now</button><button aria-pressed="true" data-s="10">10 sec</button><button aria-pressed="false" data-s="30">30 sec</button></div><button class="primary" id="start">Start the surprise</button><button id="preview">▷　Preview video only</button><br><small>20-second prerecorded demo · No camera or mic<br>Keep this page open with sound on.</small></footer></section>
+ <section id="wait" hidden><b>✦　NORTH POLE　✦</b><div><h1 id="count" aria-live="off"></h1><p>Pass the phone to Avery</p></div><button class="back">Cancel</button></section>
