@@ -27,7 +27,13 @@
 
 第一轮用邮件附件交付已审核的 Mia 文件，手机可直接保存，不依赖本机监听。附件保存后无法撤回，没有链接有效期。公网限时下载需另验。
 
-- 保留 Cloudflare 根域收信 MX 和 SPF。按 Resend Domains 显示的实际值核对 DKIM 和发送子域的 MX、TXT。只启用发信，确认状态 Verified。
+- 保留 Cloudflare 根域收信 MX 和 SPF。按 Resend Domains 为当前账号生成的实际记录核对。此次 Cloudflare 授权预览为 send 和 rsend 两条 CNAME、resend._domainkey 一条 TXT。不要另加同名 MX 或 TXT。只启用发信，确认状态 Verified。
 - 本机 .wonderpost/resend.key 为受限密钥。域名列表请求返回 restricted_api_key 无法判断发信权限，勿为此扩大权限。使用 .env.local 中配置的本人测试 Gmail，不读取订单邮箱。
 - python fulfillment/test_waffo_email.py 只用模拟请求。python fulfillment/waffo_email.py ORDER_ID 默认只组装邮件和检查审核指纹。确认发信域名及收件人后，追加 --send-to-owner 才会调用 Resend。
 - 查看 Resend 投递状态并用手机打开两个附件。sandbox_mail.receipt 仅代表 API 接受请求。遇到未知结果先核对 Resend 记录，禁止改订单号绕过防重。
+
+## 12 月 15 日 22:47 · 正式域名发信测试通过
+
+Cloudflare 已一次性添加上面的 3 条记录，公网 DNS 已查到，根域收信 MX 与原 SPF 保留。Resend 控制台显示域名已验证并可发送。用 support@trywonderpost.com 向本人测试 Gmail 发送了 1 封 Mia 样片测试邮件，Resend 显示 Delivered，Gmail 收件箱可见这封新邮件及 MP4、PDF 两个附件。不要重复发送。
+
+待本人用手机实测新邮件附件能播放和打开。本次直接用附件交付，没有部署公网限时链接。Waffo 仍为测试订单，人工审核后单独执行发信，不代表正式订单自动交付。
