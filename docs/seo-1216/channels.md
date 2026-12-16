@@ -2,7 +2,7 @@
 
 [回到执行摘要](README.md) · [复制英文文案](copy.md) · [下载筛选表](Wonderpost-SEO-GEO.xlsx)
 
-2026 年 12 月 16 日按公开页面核验。费用以页面币种及当时促销为准，未进入付费结算。价格只列与选择有关的档位，未标价的入口不能认定为免费。英文 follow 类表述记录平台宣传。实际链接由对方决定，所有渠道均未替 Wonderpost 提交。
+2026 年 12 月 16 日按公开页面核验。费用以页面币种及当时促销为准，未进入付费结算。价格只列与选择有关的档位，未标价的入口不能认定为免费。英文 follow 类表述记录平台宣传。实际链接由对方决定。店主提供的 [Cyrene 投递记录](README.md) 确认前两项各执行一次，均待核实公开链接。
 
 ## 先看家长和节日资源
 
@@ -10,8 +10,8 @@
 
 | 渠道与原页 | 建议 | 费用 | 依据 | 落点和行动 |
 |---|---|---|---|---|
-| [Free-Printables](https://free-printables.com/submit-a-printable/) · [补充](https://free-printables.com/faq/) | 先试 | 表单未列费用 | 原创免费素材，需要资源网址、标题、简介、标签和图片。 | 现有证书区。先核对锚点能否保留，否则等新页。 |
-| [Kids Search](https://www.kidssearch.com/suggest-a-website-for-kids.php) · [补充](https://www.kidssearch.com/frequently-asked-questions.php) | 先试 | 常规未列费用 | 接受站主自荐，邮件需完整网址。加急费用待核。 | 来电页。明确由家长设置及陪同，常规评审即可。 |
+| [Free-Printables](https://free-printables.com/submit-a-printable/) · [补充](https://free-printables.com/faq/) | 已提交 | 表单未列费用 | 原创免费素材，需要资源网址、标题、简介、标签和图片。 | 16:11 已提交，等公开作品页后核对证书区锚点。不重投。 |
+| [Kids Search](https://www.kidssearch.com/suggest-a-website-for-kids.php) · [补充](https://www.kidssearch.com/frequently-asked-questions.php) | 已发送 | 常规未列费用 | 接受站主自荐，邮件需完整网址。加急费用待核。 | 16:16 已发一封，等回复或公开条目后核对来电页。不重发。 |
 | [Find a Free Printable](https://findafreeprintable.com/submit-your-printable-here/) | 等新页 | 表单未列费用 | 要求具体作品页，排除首页。投稿授权复用一张图，最大 800 × 800。 | 独立证书页。独立页上线后确认图片授权，选圣诞分类。 |
 | [Homeschool Printables for Free](https://www.homeschoolprintablesforfree.com/submit-your-freebie-2/) | 等新页 | 规则未列费用 | 接受简介和对应文章链接，禁止联盟链接。 | 独立证书页。仅介绍家庭使用，不承诺课堂授权。 |
 | [Mommy Poppins](https://mommypoppins.com/christmashanukkah/call-santa-how-to-call-santa-claus-for-free) · [补充](https://mommypoppins.com/content/contact) | 备选 | 编辑未报价格 | 已有热线、应用及网站链接。联系页接受建议，不收客稿，商业推广另走入口。 | 来电页。仅做诚实选题建议，不作为活动或客稿提交。 |

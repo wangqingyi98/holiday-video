@@ -2,13 +2,13 @@
 
 [回到执行摘要](README.md) · [渠道依据和收费](channels.md)
 
-按 2026 年 12 月 16 日公开功能写成。所有稿件均未发送、发布或提交。发出前先看对方是否已收录。正式站的来电和证书免费，付费礼物尚未开放。以下稿件不涉及沙盒、下单或七个名字。
+按 2026 年 12 月 16 日公开功能写成。**前两项已由 Cyrene 各投一次，仅供存档，请勿重复投递。** 下文保留原稿，实际状态见[投递记录](README.md)。其余为备选草稿。正式站的来电和证书免费，付费礼物尚未开放。以下稿件不涉及沙盒、下单或七个名字。
 
-## 1. Free-Printables 表单
+## 1. Free-Printables 表单（16:11 已提交）
 
 [打开投稿页](https://free-printables.com/submit-a-printable/) · [下载 Mia 样图](Mia-Nice-List.png) · [家长看到的制作区](https://trywonderpost.com/#certificate)
 
-现有表单需要以下五项。投稿说明接受作品所在页面，未规定能否保留页内定位。若网址检查去掉 `#certificate` 或对方要求直接的作品页，等独立页公开后再投。
+现有表单需要以下五项。投稿说明接受作品所在页面，未规定能否保留页内定位。刊登后核对 `#certificate` 能否直达制作区。若编辑要求独立作品页，沿用原记录处理。
 
 **Title**
 
@@ -30,7 +30,7 @@
 
 使用 [Mia-Nice-List.png](Mia-Nice-List.png)。样图由现有网页功能使用虚构示例生成。原图为 1500 × 2100，投稿图经过浏览器小尺寸渲染。无需提供孩子照片、真实全名或学校。
 
-## 2. Kids Search 普通自荐
+## 2. Kids Search 普通自荐（16:16 已发信）
 
 [官方投稿说明](https://www.kidssearch.com/suggest-a-website-for-kids.php) · [常见问题](https://www.kidssearch.com/frequently-asked-questions.php) · 公开收件地址 `contact@kidssearch.com`。只用普通评审，不要求具体链接属性。署名使用店主实际身份或团队名。
 

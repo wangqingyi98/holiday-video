@@ -1,24 +1,29 @@
 # Wonderpost 圣诞季 SEO、GEO 和外链
 
-2026 年 12 月 16 日，北京时间。**当前建议外链预算为 0 美元。** 正式站仍可免费体验，礼物订单关闭。到现在为止没有对外发信、发帖、提交目录、花钱、接入第三方账号或部署改动。
+2026 年 12 月 16 日，北京时间。**已投两项，各一次，均待确认刊登。** 当前建议外链预算为 0 美元。正式站仍可免费体验，礼物订单关闭，本轮未部署网站改动。
 
-[复制英文稿与表单字段](copy.md) · [Mia 证书投稿图](Mia-Nice-List.png) · [查看全部渠道与报价](channels.md) · [下载可筛选 Excel](Wonderpost-SEO-GEO.xlsx) · [离线改稿](search-preview.patch)
+[英文稿与表单字段存档](copy.md) · [Mia 证书投稿图](Mia-Nice-List.png) · [查看全部渠道与报价](channels.md) · [下载可筛选 Excel](Wonderpost-SEO-GEO.xlsx) · [离线改稿](search-preview.patch)
 
-## 今天只做一件事
+## 已投两项，不再重复提交
 
-先准备 [Free-Printables 的作品提交](https://free-printables.com/submit-a-printable/)。它接受创作者自己的免费打印资源，要求网址、介绍、标签和图片，说明会链接到资源所在页。家长从这个页面进来，有明确的制作和下载目的。[第一份英文稿](copy.md) 已按字段写好。
+店主已让 Grok 主 Bot Cyrene 执行。下表据店主提供的回执整理，未独立查看发件箱。链接指向原计划的目标页，实际刊登地址待核。两项目前合计 **0 条已验证外链**。
 
-先用 [现有证书入口](https://trywonderpost.com/#certificate)。如果投稿端去掉锚点、不能直达制作区，或编辑要求独立文章，等新作品页公开后再投。另一个站 [Find a Free Printable](https://findafreeprintable.com/submit-your-printable-here/) 明确排除首页，现阶段先跳过。投稿图仅使用虚构示例 Mia。
+| 时间 | 渠道 | 投递状态 | 下次只核对结果 |
+|---|---|---|---|
+| 16:11 | [Free-Printables](https://free-printables.com/submit-a-printable/) | 表单已提交一次，尚未确认刊登 | 有公开作品页后，检查能否直达[证书制作区](https://trywonderpost.com/#certificate) |
+| 16:16 | [Kids Search](https://www.kidssearch.com/suggest-a-website-for-kids.php) | 自荐邮件已发送一封，回执时未见回复 | 有回复或公开条目后，核对是否指向[免费来电页](https://trywonderpost.com/call/) |
+
+两家普通入口均未见明码收费或保证时效。无需换邮箱重发，也无需在独立证书页上线后重新投稿。若编辑要求补充信息，沿用原记录处理。
+
+## 其他候选，暂未执行
 
 | 顺序 | 渠道 | 给谁看 | 页面和验证方式 |
 |---|---|---|---|
-| 1 | [Free-Printables](https://free-printables.com/submit-a-printable/) | 想找免费打印材料的家庭 | 直接进入证书制作区。查看是否有公开推荐页、链接能否用、有没有来源访问 |
-| 2 | [Kids Search](https://www.kidssearch.com/suggest-a-website-for-kids.php) | 找儿童活动的家长 | 站主可发一封普通自荐邮件。给 [免费来电页](https://trywonderpost.com/call/)，写清成人陪同和固定姓名 |
-| 3 | [X 网站栏与置顶帖](https://help.x.com/en/managing-your-account/how-to-customize-your-profile) | 已有关注者 | 主页放官网，用 Mia 睡前故事引向来电页。单列为自有渠道 |
+| 自有渠道 | [X 网站栏与置顶帖](https://help.x.com/en/managing-your-account/how-to-customize-your-profile) | 已有关注者 | 主页放官网，用 Mia 睡前故事引向来电页。单列为自有渠道 |
 | 可选 | [SiteLike](https://www.sitelike.org/add-site) | 从 X 原清单里选一个低投入实验 | 只填主域名。表单未写收费，有验证码。收录后取回条目网址，另查实际跳转和 rel |
 | 具备条件再做 | [YouTube](https://support.google.com/youtube/answer/13748639?hl=en) | 想先听名字发音的人 | 已有频道和适合公开的素材再用。Shorts 说明及评论中的网址不能点击。频道资料或具备权限的长视频简介可放站点链接 |
 
-前两项的普通入口均未见明码收费或保证时效。公司电脑阶段已把需要的文案和图准备好。外发、发布版本及账号由店主决定。
+另一个站 [Find a Free Printable](https://findafreeprintable.com/submit-your-printable-here/) 明确排除首页，现阶段先跳过。它和上面已投的 Free-Printables 是两家网站。
 
 ## WorkBuddy 这份清单怎么用
 
@@ -77,4 +82,4 @@ python -m http.server 8787 --bind 127.0.0.1 --directory cloudflare-site/public
 3. **上线后 24–48 小时**。先检查页面返回、抓取、规范链接和报错。若尚未重抓，暂不推断排名。按相同完整天数比较，并记录圣诞临近的影响。GSC 只反映搜索表现，外链访问可查 [Cloudflare Referer 与 Path](https://developers.cloudflare.com/web-analytics/data-metrics/dimensions/)。页面有统计脚本，未读取后台数据。浏览器可能省略来源，不能把来源缺失记成没有流量。
 4. **GEO**。复用 [英文原题与新检索记录](../GEO-LOG.md)，单列是否触发、出现品牌、链接是否正确、是否准确描述固定姓名。未发布改稿前不记录“优化后”结果。
 
-本次没有新增已验证外链，也没有新 GSC 读数。实际投递获准后，在 [Excel](Wonderpost-SEO-GEO.xlsx) 的「首批动作」最后两列更新进度和公开 URL。
+本次没有新 GSC 读数。两次投递时间已记入 [SEO 日志](../SEO-LOG.md)。确认刊登后，在 [Excel](Wonderpost-SEO-GEO.xlsx) 的「首批动作」最后两列更新进度和公开 URL。

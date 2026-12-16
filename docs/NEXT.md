@@ -2,9 +2,11 @@
 
 ## 最新 · 12 月 16 日 [圣诞季 SEO、GEO 和外链](seo-1216/README.md)
 
-重点转到搜索和真实引荐。先看 [按字段写好的英文稿](seo-1216/copy.md) 和 [Mia 样图](seo-1216/Mia-Nice-List.png)。优先 Free-Printables、Kids Search 和自有 X。只从 X 原清单选一个目录时，试 SiteLike 主域名。建议暂不花钱。已完成 [51 个渠道和 12 个专题来源核验](seo-1216/channels.md)，[Excel](seo-1216/Wonderpost-SEO-GEO.xlsx) 可按门槛筛选。
+**两项已投，各一次，不要重发。** 店主提供的 Cyrene 回执显示，北京时间 16:11 已提交 Free-Printables 表单，16:16 已向 Kids Search 发出普通自荐邮件。两项均待确认刊登。收到回复或找到公开页面后，更新 [SEO 日志](SEO-LOG.md) 和 [Excel](seo-1216/Wonderpost-SEO-GEO.xlsx)。仅有投递记录时不计入已验证外链。
 
-首页、来电和新证书页已做成 [独立补丁](seo-1216/search-preview.patch)，9 个视口与打印验证通过。正式站未部署，新证书网址暂不能投递。未发信、发帖、填外部表单或开放收款。回家先核实际 GSC 和线上版本。新版补丁与旧 call-preview.patch 二选一。原有 42 组库存验收仍在下方。
+自有 X 和 SiteLike 仍是备选，未执行。建议暂不花钱。[51 个渠道和 12 个专题来源核验](seo-1216/channels.md) · [英文稿存档](seo-1216/copy.md) · [Mia 样图](seo-1216/Mia-Nice-List.png)
+
+首页、来电和新证书页已做成 [独立补丁](seo-1216/search-preview.patch)，9 个视口与打印验证通过。正式站未部署，新证书网址暂不能投递，正式收款仍关闭。回家先核实际 GSC 和线上版本。新版补丁与旧 call-preview.patch 二选一。原有 42 组库存验收仍在下方。
 
 ## 此前 · 12 月 16 日下午 [订单工作台与自动交付](ORDER-DESK-1216.md)
 
