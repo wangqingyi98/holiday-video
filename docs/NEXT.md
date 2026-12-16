@@ -2,9 +2,9 @@
 
 ## 最新 · 12 月 16 日下午 [订单工作台与自动交付](ORDER-DESK-1216.md)
 
-[私有后台](https://wonderpost-order-desk.pebblyimage65.chatgpt.site/)与[新版测试购买页](https://wonderpost-order-desk.pebblyimage65.chatgpt.site/shop/)共用店主沙盒订单库。先点「创建四笔样例」测放行、家庭单、缺片拦截、定制报价。已做 FAQ、教程与读音确认。[正式站差距与外联草案](STORE-GAPS-1216.md) 已整理。当前不联系媒体、不做自动群发，正式站和支付未变。
+店主对[私有后台](https://wonderpost-order-desk.pebblyimage65.chatgpt.site/)与[新版测试购买页](https://wonderpost-order-desk.pebblyimage65.chatgpt.site/shop/)的本轮反馈为「OK，没什么问题」。本轮体验验收通过，无需重复演示四笔样例。已做 FAQ、教程与读音确认。[正式站差距与外联草案](STORE-GAPS-1216.md) 已整理。当前不联系媒体、不做自动群发，正式站和支付未变。
 
-回家先核对 OPENING_DIR 与 REVIEW_DIR，运行 node sandbox-flow/desk/verify-stock.mjs。真实成片、Waffo 联网测试、实际投递、正式定制与正式站部署仍待完成。私有站是模拟支付和测试收件箱，不能作为上线证明。
+**回家先验真实素材。** 按[本机联调步骤](ORDER-DESK-1216.md#回家联调)设置 OPENING_DIR 与 REVIEW_DIR，运行 `node sandbox-flow/desk/verify-stock.mjs`。确认没有出现 `FIXTURES ONLY`，再逐个听七个名字、核对 42 组真实成片与下载。之后进行 Waffo 联网沙盒测试。实际投递、正式定制与正式站部署仍待完成，保持正式收款关闭。
 
 ## 此前 · [P0-3 与 P0-4 本机联调](FLOW-1216.md) 已跑通签名模拟、按单 PDF 和测试收件箱。Muse 调查暂搁置，未切正式支付、未发信。
 
