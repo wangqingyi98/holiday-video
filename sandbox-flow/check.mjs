@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import {createRequire} from 'node:module'
 import {once} from 'node:events'
+import {randomBytes} from 'node:crypto'
 import {execFileSync} from 'node:child_process'
 import {fileURLToPath} from 'node:url'
 import {mkdtempSync,rmSync,writeFileSync} from 'node:fs'
@@ -17,7 +18,8 @@ execFileSync(process.execPath,[fileURLToPath(new URL('../sandbox-store/build.mjs
 const output=await printer()
 const gateway=simulator()
 const book=ledger({...gateway.config,render:output.render,stock:stockFor()})
-const server=localServer({book,gateway,root:temp}).listen(0,'127.0.0.1')
+const deskCode=randomBytes(16).toString('hex')
+const server=localServer({book,gateway,root:temp,deskCode}).listen(0,'127.0.0.1')
 await once(server,'listening')
 const base='http://127.0.0.1:'+server.address().port
 const browser=await chromium.launch({executablePath:process.env.CHROME,headless:true})
@@ -41,7 +43,14 @@ try{
  const snap=async name=>{if(process.env.SHOTS)await p.screenshot({path:join(process.env.SHOTS,'flow-'+name+'.png')})}
  await p.goto(base)
  await click('[data-plan="family"]')
+ const confirmSound=async()=>{
+   await click('#hear')
+   await p.waitForSelector('#confirmSound:enabled')
+   await click('#confirmSound')
+ }
+ await confirmSound()
  await click('#review')
+ await confirmSound()
  await submit()
  await title('Test checkout')
  const pending=book.list()[0]
@@ -89,8 +98,26 @@ try{
  await title('Waiting for review')
  assert.equal(await p.locator('#body a').count(),0)
  const held=book.list().find(o=>o.state==='review')
- book.approve(held.id)
- await book.drain()
+ const ops=(action,extra={})=>fetch(base+'/ops',{method:'POST',headers:{'Content-Type':'application/json',Origin:base},body:JSON.stringify({action,...extra})})
+ assert.equal((await ops('list')).status,401)
+ assert.equal((await ops('login',{code:'incorrect'})).status,403)
+ assert.equal((await ops('approve',{id:held.id})).status,401)
+ const admin=await browser.newPage({viewport:{width:375,height:812},isMobile:true,hasTouch:true})
+ admin.setDefaultTimeout(7000)
+ await admin.goto(base+'/desk')
+ await admin.fill('#pass',deskCode)
+ await admin.click('#login button')
+ await admin.locator('button.row').filter({hasText:'待审核'}).click()
+ const decide=async label=>{
+   await admin.getByRole('button',{name:label,exact:true}).click()
+   await admin.click('#yes')
+   await admin.waitForSelector('#ask',{state:'hidden'})
+ }
+ await decide('暂缓')
+ assert.equal(book.status(held.id).state,'held')
+ await decide('重新审核')
+ await decide('审核通过并交付')
+ assert.equal(book.status(held.id).state,'ready')
  await click('#refresh')
  await title('Your test inbox')
  const g=await ctx.newPage()
@@ -113,6 +140,19 @@ try{
  assert.equal(await p.locator('#simulate').count(),0)
  assert.equal(gateway.sessions.size,3)
  assert.equal(book.list().length,4)
+ await admin.click('#close')
+ await admin.click('#reload')
+ await admin.locator('button.row').filter({hasText:'Sophia'}).click()
+ await admin.fill('#amount','12.99')
+ await decide('保存报价')
+ await click('#refresh')
+ await title('Your test quote is ready')
+ assert.match(await p.textContent('#body'),/12.99/)
+ await admin.click('#close')
+ await admin.locator('button.row').filter({hasText:'已备好'}).click()
+ await decide('模拟退款')
+ assert.equal(book.status(held.id).state,'refunded')
+ await admin.close()
  assert.deepEqual(errors,[])
  console.log('Personalized note released only after approval; no Emma fallback; custom quote without payment')
 }finally{

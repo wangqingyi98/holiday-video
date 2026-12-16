@@ -1,41 +1,14 @@
 import {DatabaseSync} from 'node:sqlite'
 import {createHash,randomBytes,randomUUID} from 'node:crypto'
 import {verifyWebhook} from '@waffo/pancake-ts'
-import {compose,composeCustom} from '../sandbox-call/personalize.mjs'
+import {compose} from '../sandbox-call/personalize.mjs'
 import {letter} from '../sandbox-call/letter.mjs'
-import inventory from '../fulfillment/v2-manifest.json' with {type:'json'}
+import {priceOrder,ref,needsReview,day,decision,publicSummary,describe} from './desk/policy.mjs'
+export {priceOrder}
 
 export const digest=data=>createHash('sha256').update(data).digest('hex')
 const token=()=>randomBytes(32).toString('hex')
 const requireOk=(ok,message='Invalid request')=>{if(!ok)throw Error(message)}
-const codes={single:499,family:799,custom:null}
-const ref=x=>typeof x==='string'&&/^[a-zA-Z0-9_-]{1,128}$/.test(x)
-const hasOnly=(obj,keys)=>obj&&Object.keys(obj).every(x=>keys.includes(x))
-export function priceOrder(input){
-  requireOk(hasOnly(input,['plan','items','email','key']))
-  const {plan,items,key}=input
-  requireOk(typeof key==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(key))
-  requireOk(Object.hasOwn(codes,plan)&&typeof plan==='string'&&Array.isArray(items))
-  requireOk(items.length===(plan==='family'?2:1))
-  requireOk(typeof input.email==='string'&&/^[a-z0-9_+-]{1,48}@example[.]com$/i.test(input.email))
-  const clean=items.map(k=>{
-    requireOk(hasOnly(k,['name','moment','christmasEve','note','script']))
-    const {name,moment,christmasEve=false,note='',script=''}=k
-    requireOk(typeof christmasEve==='boolean'&&typeof note==='string'&&typeof script==='string'&&note.length<=80)
-    const item={name,moment,christmasEve,note:note.trim(),script:script.trim()}
-    if(plan==='custom'){
-      requireOk(script.length<=140&&!/[@<>]|https?:|www\.|\d{3}/i.test(script))
-      composeCustom(item)
-    }else{
-      requireOk(!script&&Object.hasOwn(inventory,name+'-'+moment))
-      compose(item)
-    }
-    return item
-  })
-  requireOk(new Set(clean.map(k=>k.name)).size===items.length)
-  return {key,plan,items:clean,email:input.email.toLowerCase(),cents:codes[plan]}
-}
-
 // One SQLite ledger for the isolated rehearsal. No mail transport or production credentials.
 export function ledger({file=':memory:',products,store,publicKey,stock,render,clock=()=>Date.now()}){
   const db=new DatabaseSync(file)
@@ -49,10 +22,18 @@ export function ledger({file=':memory:',products,store,publicKey,stock,render,cl
     CREATE TABLE IF NOT EXISTS assets(
       ticket TEXT PRIMARY KEY, id TEXT REFERENCES orders, pos INTEGER, videoHash TEXT, pdfHash TEXT,
       pdf BLOB, expires INTEGER, UNIQUE(id,pos));
-    CREATE TABLE IF NOT EXISTS outbox(id TEXT PRIMARY KEY REFERENCES orders, recipient TEXT, message TEXT);`)
+    CREATE TABLE IF NOT EXISTS outbox(id TEXT PRIMARY KEY REFERENCES orders, recipient TEXT, message TEXT);
+    CREATE TABLE IF NOT EXISTS offers(id TEXT PRIMARY KEY REFERENCES orders, amount INTEGER NOT NULL);
+    CREATE TABLE IF NOT EXISTS history(seq INTEGER PRIMARY KEY AUTOINCREMENT,id TEXT REFERENCES orders,event TEXT,at INTEGER);
+    CREATE INDEX IF NOT EXISTS history_order ON history(id,seq);
+    CREATE TRIGGER IF NOT EXISTS desk_insert AFTER INSERT ON orders BEGIN
+      INSERT INTO history(id,event,at) VALUES(new.id,new.state,CAST(unixepoch('subsec')*1000 AS INTEGER)); END;
+    CREATE TRIGGER IF NOT EXISTS desk_change AFTER UPDATE OF state ON orders WHEN old.state<>new.state BEGIN
+      INSERT INTO history(id,event,at) VALUES(new.id,new.state,CAST(unixepoch('subsec')*1000 AS INTEGER)); END;`)
   const query=(q,...a)=>db.prepare(q).get(...a)
   const exec=(q,...a)=>db.prepare(q).run(...a)
   function atomic(fn){
+    if(db.isTransaction)return fn()
     db.exec('BEGIN IMMEDIATE')
     try{const result=fn();db.exec('COMMIT');return result}
     catch(e){db.exec('ROLLBACK');throw e}
@@ -105,7 +86,7 @@ export function ledger({file=':memory:',products,store,publicKey,stock,render,cl
         return
       }
       const reversed=query('SELECT 1 FROM reversals WHERE id=? AND ord=?',o.id,d.orderId)
-      const state=reversed?'refunded':o.items.some(k=>k.note)?'review':'queued'
+      const state=reversed?'refunded':needsReview(o.items)?'review':'queued'
       exec('UPDATE orders SET ord=?,payment=?,event=?,state=? WHERE id=?',d.orderId,d.paymentId,event.eventId,state,o.id)
     })
   }
@@ -137,13 +118,13 @@ export function ledger({file=':memory:',products,store,publicKey,stock,render,cl
       atomic(()=>{
         const latest=get(id)
         if(latest.state!=='working'||latest.lease!==lease)return
-        requireOk(!o.items.some(k=>k.note)||latest.approved===1)
+        requireOk(!needsReview(o.items)||latest.approved===1)
         const expires=clock()+7*86400000
         const gifts=parts.map(({item,hash,pdf,code,sample},i)=>{
           exec('INSERT INTO assets VALUES(?,?,?,?,?,?,?)',digest(code),id,i,hash,digest(pdf),pdf,expires)
           return {name:item.name,sample,path:'/gift/'+code+'/'}
         })
-        exec('INSERT INTO outbox VALUES(?,?,?)',id,o.email,JSON.stringify({gifts,expires}))
+        exec('INSERT INTO outbox VALUES(?,?,?)',id,o.email,JSON.stringify({gifts,expires,received:clock()}))
         exec("UPDATE orders SET state='ready',lease=NULL,fault=NULL WHERE id=?",id)
       })
     }catch{
@@ -161,7 +142,8 @@ export function ledger({file=':memory:',products,store,publicKey,stock,render,cl
     const msg=query('SELECT * FROM outbox WHERE id=?',id)
     const delivery=o.state==='ready'&&msg?.recipient===o.email?JSON.parse(msg.message):null
     const expired=delivery&&delivery.expires<=clock()
-    return {id,plan:o.plan,cents:o.cents,state:expired?'expired':o.state,fault:o.fault,
+    return {id,plan:o.plan,cents:o.cents,offer:query('SELECT amount FROM offers WHERE id=?',id)?.amount,
+      state:expired?'expired':o.state,fault:o.fault,
       delivery:expired?null:delivery}
   }
   function download(code){
@@ -175,7 +157,45 @@ export function ledger({file=':memory:',products,store,publicKey,stock,render,cl
   function retry(id){
     requireOk(exec("UPDATE orders SET state='queued',next=0,attempts=0 WHERE id=? AND state='blocked' AND ord IS NOT NULL",id).changes===1)
   }
-  return {get,reserve,webhook,approve,retry,processOne,drain,status,download,
+  function profile(id){
+    const o=get(id)
+    const events=db.prepare('SELECT seq,event,at FROM history WHERE id=? ORDER BY seq DESC LIMIT 40').all(id).reverse()
+    return {...o,...status(id),events,version:events.at(-1)?.seq??0,paid:!!o.ord,due:o.next}
+  }
+  function act(id,action,version,amount,signedRefund){
+    return atomic(()=>{
+      const o=profile(id)
+      requireOk(o.version===version)
+      if(action==='refund'){
+        requireOk(o.paid&&!['expired','refunded'].includes(o.state))
+        return webhook(...signedRefund(o))
+      }
+      const next=decision(o,action,amount)
+      if(action==='approve')return approve(id)
+      if(action==='retry')return retry(id)
+      if(action==='quote')exec('INSERT INTO offers VALUES(?,?)',id,next.offer)
+      if(action==='reopen')exec('DELETE FROM offers WHERE id=?',id)
+      exec('UPDATE orders SET state=? WHERE id=?',next.state,id)
+    })
+  }
+  function prune(){
+    atomic(()=>{
+      const now=clock()
+      const cutoff=now-14*day
+      const stale=db.prepare(`SELECT id FROM orders WHERE created<=? AND state NOT IN ('queued','working','retry')
+        AND NOT EXISTS (SELECT 1 FROM assets WHERE assets.id=orders.id AND expires>?) LIMIT 100`).all(cutoff,now)
+      for(const {id} of stale){
+        for(const table of ['assets','offers','outbox','history','reversals','orders'])exec('DELETE FROM '+table+' WHERE id=?',id)
+      }
+      exec(`UPDATE orders SET state='expired' WHERE state='ready' AND EXISTS
+        (SELECT 1 FROM assets WHERE id=orders.id AND expires<=?)`,now)
+      exec("DELETE FROM outbox WHERE id IN (SELECT id FROM orders WHERE state='expired')")
+      exec('DELETE FROM assets WHERE expires<=?',now)
+    })
+  }
+  return {get,reserve,webhook,approve,retry,processOne,drain,status,download,act,prune,
+    detail:id=>describe(profile(id)),
+    summaries:()=>db.prepare('SELECT id FROM orders ORDER BY created DESC,rowid DESC LIMIT 500').all().map(({id})=>publicSummary(profile(id))),
     list:()=>db.prepare('SELECT id,state,fault,attempts FROM orders ORDER BY created DESC LIMIT 50').all(),
     close:()=>db.close()}
 }

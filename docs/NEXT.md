@@ -1,6 +1,12 @@
 # Wonderpost · 换电脑从这里继续
 
-## 最新 · [P0-3 与 P0-4 本机联调](FLOW-1216.md) 已跑通签名模拟、按单 PDF 和测试收件箱。回家先验 42 组与七个开场，再联调 Waffo 测试环境。Muse 调查暂搁置，未切正式支付、未发信、未改网站。
+## 最新 · 12 月 16 日下午 [订单工作台与自动交付](ORDER-DESK-1216.md)
+
+[私有后台](https://wonderpost-order-desk.pebblyimage65.chatgpt.site/)与[新版测试购买页](https://wonderpost-order-desk.pebblyimage65.chatgpt.site/shop/)共用店主沙盒订单库。先点「创建四笔样例」测放行、家庭单、缺片拦截、定制报价。已做 FAQ、教程与读音确认。[正式站差距与外联草案](STORE-GAPS-1216.md) 已整理。当前不联系媒体、不做自动群发，正式站和支付未变。
+
+回家先核对 OPENING_DIR 与 REVIEW_DIR，运行 node sandbox-flow/desk/verify-stock.mjs。真实成片、Waffo 联网测试、实际投递、正式定制与正式站部署仍待完成。私有站是模拟支付和测试收件箱，不能作为上线证明。
+
+## 此前 · [P0-3 与 P0-4 本机联调](FLOW-1216.md) 已跑通签名模拟、按单 PDF 和测试收件箱。Muse 调查暂搁置，未切正式支付、未发信。
 
 ## 此前 · [美国名字补录优先级与开卖验收](LAUNCH-1216.md)。先验现有库存，暂不切正式支付。
 

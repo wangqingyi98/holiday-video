@@ -1,4 +1,4 @@
-// Served by the loopback rehearsal only. No recipient or child data in URLs.
+// Only for the loopback and owner-private rehearsals, never a payment client.
 window.localFlow=async function localFlow(order){
   const body=document.getElementById('body')
   const dialog=document.getElementById('panel')
@@ -7,15 +7,18 @@ window.localFlow=async function localFlow(order){
   const email='parent-'+order.key.slice(0,8)+'@example.com'
   const headings={pending:'Test checkout',review:'Waiting for review',quote:'Quote request saved',
     blocked:'Delivery on hold',ready:'Your test inbox',working:'Preparing your gift',queued:'In the queue',
+    held:'Your gift is on hold',quoted:'Your test quote is ready',
     retry:'Preparing another attempt',refunded:'Test refund recorded',expired:'Gift links expired'}
   const details={
     pending:'Simulate a successful payment. No card or money is involved.',
     quote:'A custom script or name needs a separate quote. No checkout was created.',
     ready:'Your gift links are ready. No email was sent. Links expire in seven days.',
-    review:'A note from home needs approval before either gift can be delivered.',
+    review:'We need to check your note or pronunciation before preparing this order.',
+    held:'This gift is waiting for a manual check. No files have been released.',
+    quoted:'The proposed test price is available below. No video was recorded and no payment was taken.',
     blocked:'An item is missing or could not be verified. No partial delivery was released.',
-    working:'The PDF and video are being checked together.',queued:'Waiting for the local delivery process.',
-    retry:'The local renderer will retry. No duplicate message will be sent.',
+    working:'The PDF and video are being checked together.',queued:'Waiting to prepare your gift.',
+    retry:'We will try again. No duplicate message will be sent.',
     refunded:'Access to every gift in this order has been revoked.',
     expired:'These links are no longer active.'}
   function element(tag,text,cls,fn){
@@ -43,6 +46,7 @@ window.localFlow=async function localFlow(order){
       element('h2',headings[row.state]).id='title'
       element('small','Test only · '+(row.cents?'USD $'+(row.cents/100).toFixed(2):'No charge'))
       element('p',details[row.state])
+      if(row.state==='quoted'&&row.offer)element('h3','Your quote · $'+(row.offer/100).toFixed(2))
       const label=element('p',email+' · '+id)
       label.style.fontSize='14px'
       label.style.overflowWrap='anywhere'
@@ -58,15 +62,15 @@ window.localFlow=async function localFlow(order){
           else {a.target='_blank';a.rel='noopener'}
         }
       }
-      if(['review','blocked','working','retry','queued'].includes(row.state))
+      if(['review','held','quote','quoted','blocked','working','retry','queued'].includes(row.state))
         element('button','Refresh status','cta',()=>submit('status')).id='refresh'
-      if(['ready','review','blocked','retry','queued','working'].includes(row.state))
+      if(['ready','review','held','blocked','retry','queued','working'].includes(row.state))
         element('button','Simulate refund','link',()=>submit('refund')).id='refund'
       element('button','Back to gift builder','cta',()=>dialog.close())
       dialog.scrollTop=0
     }catch{
       current.replaceChildren()
-      element('p','The local test could not finish. Retry the same order.')
+      element('p','The test could not finish. Retry the same order.')
       element('button','Retry','cta',()=>submit(action))
     }
   }

@@ -25,6 +25,30 @@
   ],
   [
     "When will my gift arrive?",
-    "This test shows a simulated inbox immediately. It does not send email, make a custom recording or charge a card. Actual delivery timing will be confirmed before orders open."
+    "This is a private test. No email is sent and no card is charged. A matching sample can be prepared automatically. A note from home or an unconfirmed pronunciation may need review. Custom requests get a quote first."
+  ],
+  [
+    "What if Santa pronounces the name differently?",
+    "Listen before you continue. If the sound is wrong, choose a custom pronunciation and spell out the sounds, such as so-FEE-uh. The letter keeps the original spelling. A request does not create new audio in this test."
+  ],
+  [
+    "Can Santa say a name that is missing from the list?",
+    "Request a custom name and a short script for review. You can preview the letter right away. We never substitute a different child’s recording."
+  ],
+  [
+    "Will the downloaded video ring like a phone call?",
+    "Open the gift page for the ringing screen, Answer button and envelope. The MP4 is the video alone. Save the PDF separately if you want to print the letter."
+  ],
+  [
+    "Do I need a phone number, photo or app?",
+    "No. Use a browser with sound on. This is a simulated call with a recorded video. It cannot dial a real number. Please use only fictional details in this test and leave out school names, addresses and contact details."
+  ],
+  [
+    "What can I do if I cannot hear Santa?",
+    "Turn up media volume, check Bluetooth headphones and tap Play or Resume. Keep the browser in front. Use the video preview before handing over the phone."
+  ],
+  [
+    "How long do the gift links last?",
+    "In the connected sandbox, the gift page, MP4 and PDF links are valid for seven days after preparation. A simulated refund disables the whole set. Files already downloaded stay on the device."
   ]
 ]

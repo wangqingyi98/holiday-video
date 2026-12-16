@@ -24,13 +24,14 @@ const files=clips.map(name=>{
 if(new Set(files.map(f=>f.digest)).size!==files.length)throw Error('Duplicate name clips. Check the raw directory.')
 const faq=JSON.parse(read('faq.json'))
 if(raw)faq[0][1]='Choose one of the seven listed names to hear its recorded 10-second opening for free. The full scene and any custom script are not in this preview. You can also preview the matching letter.'
-const title='Personalized Santa video call & printable letter | Wonderpost'
-const description='Preview a simulated Santa call, choose a name and a Christmas message, and personalize a printable letter. Try a single gift, two-child set or custom request.'
+const title='Personalized Santa Video Call & Printable Letter | Wonderpost'
+const description='Try a free recorded Santa call with a sample name. Preview a personalized letter, compare sibling gifts and request a custom pronunciation or message.'
 const structured={'@context':'https://schema.org','@type':'FAQPage',name:title,description,inLanguage:'en',
   mainEntity:faq.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}
-put('index.html',read('store.html').replace('@title',title).replace('@desc',description)
+const escape=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+put('index.html',read('store.html').replaceAll('@title',escape(title)).replaceAll('@desc',escape(description))
   .replace('@structured',JSON.stringify(structured))
-  .replace('@questions',faq.map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join('\n')))
+  .replace('@questions',faq.map(([q,a])=>'<details><summary>'+escape(q)+'</summary><p>'+escape(a)+'</p></details>').join('\n')))
 copyFileSync(here(root+'santa.webp'),join(dest,'santa.webp'))
 for(const {src,file} of files)copyFileSync(src,join(dest,file))
 put('store.css',read('store.css'))

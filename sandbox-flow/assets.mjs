@@ -3,7 +3,7 @@ import {join} from 'node:path'
 import {createRequire} from 'node:module'
 import manifest from '../fulfillment/v2-manifest.json' with {type:'json'}
 
-const demoHashes={
+export const demoHashes={
   Mia:'1b82ff1d2d196efd7c82d97a247058ce923262a7991f9baab0f87bd735295ebf',
   Avery:'c0d30e6e41ea29c545f0d1653a03d0fb3a9dbaae160b86b168fb667014f2c499'
 }

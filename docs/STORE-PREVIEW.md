@@ -1,5 +1,7 @@
 # 12 月 16 日 · 购买页私有验收
 
+**后续更新**　以下介绍原静态预览。优先使用[新版联调购买页](https://wonderpost-order-desk.pebblyimage65.chatgpt.site/shop/)，模拟订单已接入[店主工作台](ORDER-DESK-1216.md)，新增试听确认、发音转定制、使用教程和 13 条问答。旧站未替换。
+
 [手机预览](https://wonderpost-call-test-7f810d0.pebblyimage65.chatgpt.site) 使用原测试站的所有者权限。北京时间 12 月 19 日零点起页面提示过期。此为前端展示时限，站点未自动删除。用虚构信息，打开声音，保持网页在前台。
 
 0. 首屏 Try a free call & letter 直接跳到个性化区。先选 Mia 或 Avery，点名字下的 Hear Santa say… 直接试听，关闭后选场景，可写一句虚构故事。点 Try the call & letter free，接听、拆信、点 Continue with this gift。核对返回原配置、无需登录产品或下单、可以重试。仅测试站本身要求所有者登录。体验视频为固定 Mia 或 Avery，仅信件使用选择项。未生成新视频。正式开放后可比较免费体验开始、接听、拆信、继续、下单的比例与活跃停留时长，本次未上线分析代码或收集儿童资料。

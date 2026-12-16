@@ -2,18 +2,20 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#103a32">
 <title>@title</title><meta name="description" content="@desc">
-<meta property="og:title" content="A Santa call and a letter to keep | Wonderpost"><meta property="og:description" content="Build a Christmas surprise for one child or two. Private test with sample videos only.">
+<meta property="og:type" content="website"><meta property="og:title" content="@title"><meta property="og:description" content="@desc">
 <link rel="stylesheet" href="store.css">
 <script type="application/ld+json">@structured</script><script defer src="store.js"></script></head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="./"><i>✦</i> Wonderpost</a><nav><a href="#build">Make a gift</a><a href="#questions">FAQ</a></nav><span class="badge">Private preview</span></div></header>
+<header><div class="wrap nav"><a class="brand" href="./"><i>✦</i> Wonderpost</a><nav><a href="#guide">How it works</a><a href="#build">Make a gift</a><a href="#questions">FAQ</a></nav><span class="badge">Private preview</span></div></header>
 <main>
 <div class="hero"><div class="wrap intro">
 <div class="copy"><div class="eyebrow">NORTH POLE POST &nbsp; / &nbsp; CHRISTMAS 2026</div>
-<h1>A Santa video call<br><em>just for them.</em></h1>
-<p>Try a recorded call, then open a letter with their name and your own words. No sign-up or payment.</p>
-<a class="cta" id="try" href="#personalize">Try a free call &amp; letter</a><a class="prices" href="#build">Gifts from $4.99</a></div>
+<h1>A Santa video call<br><em>with their name.</em></h1>
+<p>Hear Santa say their name in a recorded video. Then open a printable letter with a little story from home.</p>
+<a class="cta" id="try" href="#personalize">Try a free call &amp; letter</a><a class="prices" href="#build">Gifts from $4.99</a>
+<small class="trust">No card or child’s photo needed. <a href="#guide">How it works</a></small></div>
 <div class="photo"><img src="santa.webp" fetchpriority="high" alt="Santa writing a Christmas letter in his workshop" width="1400" height="933">
 <button id="sample"><span class="play"></span><span id="heroLabel">Play sample</span></button></div>
 </div></div>
@@ -31,9 +33,12 @@
 <div id="tabs" hidden><button id="first">Child 1</button><button id="second">Child 2</button></div>
 <label for="stock" id="stockLabel">First name</label><select id="stock"></select>
 <div id="hearRow"><button class="link" id="hear"></button><small id="noAudio" hidden></small></div>
+<div id="ear" hidden><small id="heard" role="status"></small><button class="link" id="soundWrong">Need a different pronunciation?</button></div>
 <button class="link" id="missing">Can’t find their name? Request a custom gift</button>
 <div id="special" hidden>
-<label for="personal">Custom first name</label><input id="personal" maxlength="14" placeholder="e.g. Sophia" autocomplete="off">
+<label for="personal">Custom first name</label><input id="personal" maxlength="14" placeholder="e.g. Sophia" autocomplete="off" aria-describedby="problem">
+<label for="pronunciation">How should Santa say it? <small>Optional</small></label><input id="pronunciation" maxlength="40" placeholder="e.g. so-FEE-uh" autocomplete="off" aria-describedby="soundHelp problem">
+<small id="soundHelp">Spell out the sounds. We’ll keep the original spelling on the letter. No new audio is made in this preview.</small>
 <label for="script">What should Santa say? <small>Optional</small></label><textarea id="script" placeholder="I’m so proud of the way you helped your little sister." maxlength="140" rows="3"></textarea>
 <small>Up to 140 characters. A custom request needs a quote before recording.</small></div>
 <label for="moment" id="sceneLabel">Santa’s message</label><select id="moment"></select>
@@ -51,6 +56,14 @@
 </div>
 <div class="checkout"><div><small id="totalLabel">One child · One-time price</small><b id="price">$4.99</b></div><button class="cta" id="review">Review test order</button></div>
 </section>
+<section id="guide" class="wrap"><div class="eyebrow">A PARENT’S GUIDE</div><h2>How to set up a call from Santa</h2>
+<ol class="steps">
+<li><h3>Check the name</h3><p>Choose one child or two. Play the matching sample with sound on. If it sounds different at home, request a custom pronunciation.</p></li>
+<li><h3>Add their moment</h3><p>Choose a message. Try “Mia read her little sister a bedtime story.” A family note is printed in the letter. For new spoken words, choose Custom.</p></li>
+<li><h3>Stage the surprise</h3><p>Try the free call first. Set the delay, keep the page open and pass the phone over when it rings. Tap Answer to play the video, then open the envelope.</p></li>
+<li><h3>Save both keepsakes</h3><p>Review each gift and simulate payment. Open the test inbox for the call, MP4 and printable 5 × 7 inch PDF. The downloaded video plays without the ringtone.</p></li>
+</ol>
+<p class="guideLinks"><a href="#personalize">Try the free preview</a><a href="#questions">Read the FAQ</a></p></section>
 <section id="questions" class="wrap"><div class="eyebrow">BEFORE YOU DECIDE</div><h2>Questions from parents</h2>@questions</section>
 </main>
 <footer>Wonderpost &nbsp; ✦ &nbsp; Sample orders only. Nothing is charged.</footer>

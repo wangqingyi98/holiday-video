@@ -3,6 +3,8 @@ import {readFileSync} from 'node:fs'
 import {join} from 'node:path'
 import {page} from '../sandbox-call/demo.mjs'
 import {compose} from '../sandbox-call/personalize.mjs'
+import {randomBytes,timingSafeEqual} from 'node:crypto'
+import {example} from './desk/policy.mjs'
 
 const content={html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',css:'text/css',webp:'image/webp',mp4:'video/mp4',pdf:'application/pdf'}
 const bridge=readFileSync(new URL('client.js',import.meta.url))
@@ -18,7 +20,12 @@ function videoResponse(req,send,video){
     return send(416,'','text/plain',{'Content-Range':'bytes */'+size})
   return send(206,video.subarray(start,end+1),content.mp4,{...headers,'Content-Range':'bytes '+start+'-'+end+'/'+size})
 }
-export function localServer({root,book,gateway,usingInventory=false}){
+function same(a,b){
+  return typeof a==='string'&&typeof b==='string'&&b.length>=20&&Buffer.byteLength(a)===Buffer.byteLength(b)&&
+    timingSafeEqual(Buffer.from(a),Buffer.from(b))
+}
+export function localServer({root,book,gateway,usingInventory=false,deskCode,openings=false}){
+  const session=randomBytes(32).toString('hex')
   const server=createServer(async(req,res)=>{
     const host='127.0.0.1:'+req.socket.localPort
     const origin='http://'+host
@@ -29,7 +36,7 @@ export function localServer({root,book,gateway,usingInventory=false}){
         'Content-Length':Buffer.byteLength(data),...extra})
       res.end(data)
     }
-    const json=(status,body)=>send(status,JSON.stringify(body),'application/json')
+    const json=(status,body,extra={})=>send(status,JSON.stringify(body),'application/json',extra)
     if(req.headers.host!==host)return send(403)
     try{
       if(req.method==='POST'){
@@ -42,7 +49,34 @@ export function localServer({root,book,gateway,usingInventory=false}){
           chunks.push(c)
         }
         const body=JSON.parse(Buffer.concat(chunks).toString())
+        if(req.url==='/ops'&&deskCode){
+          if(body.action==='login'){
+            if(!same(body.code,deskCode))return send(403)
+            return json(200,{ok:true},{'Set-Cookie':'wp_desk='+session+'; HttpOnly; SameSite=Strict; Path=/ops; Max-Age=14400'})
+          }
+          const cookie=req.headers.cookie?.match(/(?:^|; *)wp_desk=([a-f0-9]{64})(?:;|$)/)?.[1]
+          if(!same(cookie,session))return send(401)
+          const {action,id,version,amount}=body
+          if(action==='list')return json(200,{rows:book.summaries()})
+          if(action==='detail')return json(200,book.detail(id))
+          if(action==='example'){
+            const o=book.reserve(example(body.kind,body.key))
+            if(o.state==='pending'){
+              await gateway.checkout(o,origin)
+              book.webhook(...gateway.signed(gateway.event(o)))
+            }
+            await book.processOne(o.id)
+            return json(200,book.detail(o.id))
+          }
+          try{book.act(id,action,version,amount,o=>gateway.signed(gateway.event(o,true)))}
+          catch{return send(409)}
+          await book.processOne(id)
+          return json(200,book.detail(id))
+        }
         if(req.url==='/flow/orders'){
+          if(Array.isArray(body.items)&&body.plan!=='custom')for(const item of body.items){
+            if(item&&item.confirmed===undefined&&(usingInventory||openings||['Mia','Avery'].includes(item.name)))item.confirmed=false
+          }
           const o=book.reserve(body)
           if(o.state==='pending'&&!gateway.sessions.has(o.id))await gateway.checkout(o,origin)
           return json(200,book.status(o.id))
@@ -61,6 +95,15 @@ export function localServer({root,book,gateway,usingInventory=false}){
         return json(200,book.status(o.id))
       }
       if(!['GET','HEAD'].includes(req.method))return send(405)
+      if(req.url==='/favicon.svg')return send(200,'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#103a32"/><path d="M24 5q2 17 19 19-17 2-19 19Q22 26 5 24 22 22 24 5" fill="#f1d190"/></svg>','image/svg+xml')
+      if(deskCode&&/^\/desk(?:\/|\.html|\.js|\.css)?$/.test(req.url)){
+        const ext=req.url.endsWith('.js')?'js':req.url.endsWith('.css')?'css':'html'
+        let data=readFileSync(new URL('desk/desk.'+ext,import.meta.url),'utf8')
+        if(ext==='html')data=data.replace('href="/shop/"','href="/"').replace('私有沙盒','本机沙盒')
+        if(ext==='js'&&usingInventory)data=data.replace('Emma · 缺片拦截','Emma · 验证库存')
+          .replace('缺少同名视频时整单暂停','用家中素材核对 Emma 的视频和信件')
+        return send(200,data,content[ext],{'Content-Security-Policy':"default-src 'self'; img-src 'self' data:; style-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"})
+      }
       const gift=req.url.match(/^\/gift\/([a-f0-9]{64})\/(video.mp4|letter.pdf)?$/)
       if(gift){
         const result=book.download(gift[1])
@@ -85,7 +128,7 @@ export function localServer({root,book,gateway,usingInventory=false}){
         data=data.toString().replace('<script defer src="store.js">','<script defer src="flow-client.js"></script><script defer src="store.js">')
           .replace('Private preview','Local sandbox')
           .replace('Test prices in USD · No payment or email · Please use fictional details.',
-            'Offline test · No charge or email · Fictional details only. '+(usingInventory?'Local stock checks enabled.':'Only Mia and Avery have sample video. Other names stay on hold.'))
+            'Offline test · No charge or email · Fictional details only. '+(usingInventory?'Local stock checks enabled.':'Only Mia and Avery have sample delivery. Other names stay on hold.')+(openings?' All seven openings available.':''))
       }
       if(file.endsWith('.mp4'))return videoResponse(req,send,data)
       return send(200,data,content[file.split('.').pop()])
