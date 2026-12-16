@@ -41,7 +41,15 @@ function refresh(){
   $('confirmEve').hidden=k.moment!=='eve'
   $('voiceLabel').textContent=isCustom()?'REQUESTED SCRIPT · NOT RECORDED':'PLANNED VIDEO SCRIPT'
   $('voice').textContent=quote(k)
-  $('trialHint').textContent='20s recording for '+sampleFor(k)+'. Only the letter uses your selections. No order needed.'
+  const clip=sampleFor(k)
+  $('sample').hidden=$('hear').hidden=!clip
+  $('noAudio').hidden=!!clip||isCustom()
+  $('noAudio').textContent='No recording for this name yet. You can preview the letter.'
+  $('heroLabel').textContent=clip?'Play '+clip+'’s sample · '+clipSeconds+'s':''
+  $('hear').textContent=clip?'Hear Santa say '+clip+' · '+clipSeconds+'s free':''
+  $('trial').textContent=clip?'Try the call & letter free':'Preview the letter free'
+  $('try').textContent=clip?'Try a free call & letter':'Try a free letter'
+  $('trialHint').textContent=clip?clipSeconds+'s recording for '+clip+'. The scene and note apply to the letter only.':'No voice preview for this name yet. No order needed.'
   $('problem').textContent=''
   $('mini').replaceChildren()
   try{
@@ -160,7 +168,7 @@ $('review').onclick=()=>{
     modal(sent?(isCustom()?'Quote request preview':'Your test inbox'):(isCustom()?'Review your request':'Review your gifts'))
     add($('body'),'p',plans[plan].join(' · ')+(plan==='family'?' · You save $1.99':''))
     if(sent)add($('body'),'small',receipt+' · In this tab only')
-    add($('body'),'p',isCustom()?'Quote simulation only. No request is sent or recorded.':'No charge or email. The 20-second demos use existing recordings. Your letter matches your selections.')
+    add($('body'),'p',isCustom()?'Quote simulation only. No request is sent or recorded.':'No charge or email. Only matching name recordings are available. Your letter matches your selections.')
     snapshot.forEach((k,i)=>{
       const row=add($('body'),'article','')
       add(row,'h3',k.name+' · '+scene(k).label)
@@ -170,6 +178,7 @@ $('review').onclick=()=>{
       if(!sent)add(row,'button','Edit','link',()=>{$('panel').close();select(plan,i);focusForm()})
       else{
         const sample=sampleFor(k)
+        if(!sample){add(row,'p','No recording for this name yet.');return}
         add(row,'button','Try '+sample+'’s sample call','cta',()=>playSample(k,sample))
       }
     })
@@ -182,17 +191,38 @@ $('review').onclick=()=>{
   }
   summary()
 }
-const sampleFor=k=>k.name==='Avery'?'Avery':'Mia'
+const sampleFor=k=>clipNames.find(name=>name===k.name)
+$('hear').onclick=()=>{
+  const name=sampleFor(active())
+  if(!name||checkExpiry())return
+  modal('Hear Santa say '+name)
+  const video=add($('body'),'video','')
+  video.setAttribute('playsinline','')
+  video.controls=true
+  video.src=name.toLowerCase()+'.mp4'
+  video.onerror=()=>add($('body'),'p','This clip is unavailable. Please try again later.')
+  video.play().catch(()=>{})
+  add($('body'),'button','Back to gift','cta',closePanel)
+}
+$('panel').addEventListener('close',()=>{
+  const video=$('body').querySelector('video')
+  if(video){video.pause();video.remove()}
+})
 let demo
-$('trial').onclick=()=>playSample(active(),sampleFor(active()),true)
+$('trial').onclick=()=>{
+  const clip=sampleFor(active())
+  if(clip)playSample(active(),clip,true)
+  else showLetter(active(),null)
+}
 function playSample(k,sample,trial=false){
-  if(checkExpiry())return
+  if(checkExpiry()||!sample||sample!==sampleFor(k))return
   const svg=artwork(k)
-  if(k.demo){
+  if(k.demo&&clipSeconds===20){
     const lines=Array.from(svg.querySelectorAll('text')).slice(2,8)
     const words=['I heard you read your little sister','a bedtime story. My favorite part?',
       'She got to hear it in your voice.','Even after the book was closed,',
       'she still had that cozy feeling.','What a lovely gift, Mia!']
+    if(sample==='Avery')words.splice(0,6,'I heard you helped your little brother','build a snowman. The best part','wasn’t the snowman’s smile.','It was getting to make something','together, one snowball at a time.','That’s Christmas magic, Avery!')
     lines.forEach((t,i)=>t.textContent=words[i])
   }
   demo={name:k.name,sample,svg:svg.outerHTML,trial}
@@ -215,5 +245,8 @@ window.addEventListener('message',e=>{
 })
 $('theater').onclose=()=>{$('theater').querySelector('iframe')?.remove();demo=null}
 $('exit').onclick=()=>$('theater').close()
-$('sample').onclick=()=>playSample({...kid('Mia','help'),demo:true},'Mia')
+$('sample').onclick=()=>{
+  const clip=sampleFor(active())
+  if(clip)playSample({...kid(clip,'help'),demo:true},clip)
+}
 if(!checkExpiry()){select('single');setInterval(checkExpiry,60000)}

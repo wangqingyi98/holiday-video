@@ -15,7 +15,7 @@
 <p>Try a recorded call, then open a letter with their name and your own words. No sign-up or payment.</p>
 <a class="cta" id="try" href="#personalize">Try a free call &amp; letter</a><a class="prices" href="#build">Gifts from $4.99</a></div>
 <div class="photo"><img src="santa.webp" fetchpriority="high" alt="Santa writing a Christmas letter in his workshop" width="1400" height="933">
-<button id="sample"><span class="play"></span>Play Mia’s sample <small>20s</small></button></div>
+<button id="sample"><span class="play"></span><span id="heroLabel">Play sample</span></button></div>
 </div></div>
 <section id="build" class="wrap">
 <div class="eyebrow">01 &nbsp; / &nbsp; CHOOSE A GIFT</div><h2>Who’s on Santa’s list?</h2>
@@ -30,6 +30,7 @@
 <div class="eyebrow">02 &nbsp; / &nbsp; FREE PREVIEW</div><h2 id="heading">Make it theirs</h2>
 <div id="tabs" hidden><button id="first">Child 1</button><button id="second">Child 2</button></div>
 <label for="stock" id="stockLabel">First name</label><select id="stock"></select>
+<div id="hearRow"><button class="link" id="hear"></button><small id="noAudio" hidden></small></div>
 <button class="link" id="missing">Can’t find their name? Request a custom gift</button>
 <div id="special" hidden>
 <label for="personal">Custom first name</label><input id="personal" maxlength="14" placeholder="e.g. Sophia" autocomplete="off">
