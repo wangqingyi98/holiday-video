@@ -1,7 +1,10 @@
+function escapeText(value){
+  return String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+}
 export function letter({name,lines,closing}){
 let g='#16493f',r='#a33034',a='#c19045',p='#fffaee';
 let s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1008"><rect width="720" height="1008" fill="'+p+'"/>';
-function txt(y,t,z,c=g,f='Constantia',more=''){s+='<text x="360" y="'+y+'" text-anchor="middle" font-family="'+f+', Georgia, serif" font-size="'+z+'" fill="'+c+'" '+more+'>'+t+'</text>'}
+function txt(y,t,z,c=g,f='Constantia',more=''){s+='<text x="360" y="'+y+'" text-anchor="middle" font-family="'+f+', Georgia, serif" font-size="'+z+'" fill="'+c+'" '+more+'>'+escapeText(t)+'</text>'}
 function dot(x,y,d,c){s+='<circle cx="'+x+'" cy="'+y+'" r="'+d+'" fill="'+c+'"/>'}
 for(let i of [24,31])s+='<rect x="'+i+'" y="'+i+'" width="'+(720-2*i)+'" height="'+(1008-2*i)+'" rx="16" fill="none" stroke="'+a+'" stroke-width="'+(i==24?2:1)+'"/>'
 txt(81,'N O R T H   P O L E   •   P O S T',17,g,'Arial','font-weight="bold"')
