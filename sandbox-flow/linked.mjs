@@ -1,10 +1,34 @@
 import {digest} from './ledger.mjs'
 
 // Only explicit, local rehearsal labels can be signed. The Worker validates signed events.
-export function linkedDesk({book,entries,call,sign}){
+export function linkedDesk({book,entries,call,sign,mailbox}){
   const locks=new Map(),results=new Map(),attempts=new Map()
   let lastSync=null
   const assert=ok=>{if(!ok)throw Error('Sandbox state mismatch')}
+  async function published(remote,state,entry,approval){
+    if(!mailbox)return 'published'
+    const {id,email,receipt}=remote
+    const expires=state.delivery.expires
+    assert(book.get(id).approved===1 && receipt && (remote.released||approval))
+    let result='published'
+    await mailbox.preview({id,email,ticket:entry.ticket,order:receipt.ord,expires},async()=>{
+      // Replaying approve for a released order checks its ticket hash without extending expiry.
+      const proof=approval??await call(id,'approve',null,{'X-Ticket-Hash':digest(entry.ticket)})
+      assert(proof.status===200)
+      const {expires:until}=await proof.json()
+      assert(Number.isSafeInteger(until))
+      const response=await call(id,'snapshot')
+      assert(response.status===200)
+      const latest=await response.json()
+      assert(latest.id===id)
+      const fresh=book.reconcile(latest)
+      if(latest.refunded){result='revoked';return false}
+      if(fresh.state==='expired'||until*1000<=Date.now()){result='expired';return false}
+      assert(latest.released && latest.receipt && fresh.state==='ready' && latest.email===email)
+      return until*1000
+    })
+    return result
+  }
   async function sync(id){
     const entry=entries.get(id)
     assert(entry)
@@ -17,7 +41,10 @@ export function linkedDesk({book,entries,call,sign}){
     const remote=await response.json()
     assert(remote.id===id)
     const state=book.reconcile(remote)
-    if(remote.refunded)return 'revoked'
+    if(remote.refunded||state.state==='expired'){
+      mailbox?.cancel(id)
+      return remote.refunded?'revoked':'expired'
+    }
     if(remote.needsSigning){
       assert(!remote.receipt)
       if(!attempts.has(id)){
@@ -29,8 +56,8 @@ export function linkedDesk({book,entries,call,sign}){
       return 'pending'
     }
     if(remote.released){
-      assert(remote.receipt && ['ready','expired'].includes(state.state))
-      return 'published'
+      assert(remote.receipt && state.state==='ready')
+      return published(remote,state,entry)
     }
     if(state.state!=='ready')return state.state
     assert(remote.receipt && book.get(id).approved===1)
@@ -45,7 +72,7 @@ export function linkedDesk({book,entries,call,sign}){
     }
     const approved=await call(id,'approve',null,{'X-Ticket-Hash':digest(entry.ticket)})
     assert(approved.status===200)
-    return 'published'
+    return published(remote,state,entry,approved)
   }
   async function refresh(id){
     if(!entries.has(id))return false
@@ -68,8 +95,9 @@ export function linkedDesk({book,entries,call,sign}){
     await Promise.all([...entries.keys()].map(refresh))
     lastSync=Date.now()
   }
-  return {refresh,valid,pull,report:()=>({lastSync,errors:count('error'),waiting:count('waiting'),published:count('published')}),
+  return {refresh,valid,pull,report:()=>({lastSync,...(mailbox?{mail:mailbox.report()}:{}),errors:count('error'),waiting:count('waiting'),published:count('published')}),
     async tick(){
+      mailbox?.prune()
       await pull()
       await book.drain()
       for(const id of entries.keys())if(['queued','working','retry'].includes(results.get(id)))await refresh(id)

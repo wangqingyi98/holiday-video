@@ -1,6 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {randomUUID,randomBytes} from 'node:crypto'
+import {mkdtempSync,readFileSync,readdirSync,rmSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {testMailbox} from './test-mailbox.mjs'
 import {DatabaseSync} from 'node:sqlite'
 import {ledger,digest} from './ledger.mjs'
 import {linkedDesk} from './linked.mjs'
@@ -23,8 +27,13 @@ test('Linked test desk requires confirmation and review, publishes once and revo
  const call=(key,path,body=null,headers)=>request('/admin/'+path,body,{'X-Preview':key,...headers})
  const book=ledger({linked:true,stock:()=>({video,hash:digest(video)}),render:async()=>pdf})
  t.after(()=>{book.close();db.close()})
+ const dir=mkdtempSync(join(tmpdir(),'wp-test-mail-'))
+ const mailOrigin='https://wonderpost-sandbox-inbox.mock.workers.dev'
+ const mailbox=testMailbox({dir,origin:mailOrigin})
+ t.after(()=>{mailbox.close();rmSync(dir,{force:true,recursive:true})})
+ const previews=()=>readdirSync(dir).filter(f=>f.endsWith('.eml'))
  let signs=0
- const link=linkedDesk({book,entries:new Map([[id,{ticket,label:'mia'}]]),call,sign:async()=>{
+ const link=linkedDesk({book,mailbox,entries:new Map([[id,{ticket,label:'mia'}]]),call,sign:async()=>{
    signs++
    assert.equal((await call(id,'signing',JSON.stringify({url:'https://pancake.waffo.ai/test'}))).status,204)
  }})
@@ -43,6 +52,7 @@ test('Linked test desk requires confirmation and review, publishes once and revo
  assert.equal(saveChange(sql,change),true)
  await link.tick()
  assert.equal(book.status(id).state,'review')
+ assert.equal(previews().length,0)
  assert.equal((await call(id,'file',pdf,{'X-File':'certificate.pdf','X-Selection':'Avery-help','X-Letter-SHA256':digest(pdf)})).status,422)
  const server=localServer({book,link,deskCode:ticket})
  await new Promise(ok=>server.listen(0,'127.0.0.1',ok))
@@ -58,6 +68,12 @@ test('Linked test desk requires confirmation and review, publishes once and revo
  assert.equal((await post('approve')).status,200)
  await link.tick()
  assert.equal(link.report().published,1)
+ assert.equal(link.report().mail.previewed,1)
+ assert.deepEqual(previews(),[id+'.eml'])
+ const eml=readFileSync(join(dir,id+'.eml'),'utf8')
+ assert.ok(eml.includes('To: '+email+'\r\n'))
+ for(const file of ['video.mp4','certificate.pdf'])assert.ok(eml.includes(mailOrigin+'/d/'+ticket+'/'+file))
+ assert.ok(!eml.includes('Mia')&&!eml.includes('127.0.0.1'))
  const download=f=>request('/d/'+ticket+'/'+f)
  assert.equal(await (await download('certificate.pdf')).text(),pdf.toString())
  assert.equal(await (await download('video.mp4')).text(),video.toString())
@@ -68,5 +84,7 @@ test('Linked test desk requires confirmation and review, publishes once and revo
  assert.equal((await download('video.mp4')).status,404)
  assert.equal((await download('certificate.pdf')).status,404)
  assert.equal(book.status(id).state,'refunded')
+ assert.equal(previews().length,0)
+ assert.equal(link.report().mail.previewed,0)
  assert.equal(book.status(id).delivery,null)
 })
