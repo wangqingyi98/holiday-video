@@ -1,5 +1,18 @@
 # GEO 实验记录
 
+## 2026-12-16 · 补充无品牌网页检索，仍在发版前
+
+用当前网页检索工具将两道原题和两道细分题分别检索一次。地区和个性化状态未固定，记录的是返回的页面，没有运行 Google AI Overview 或独立 ChatGPT 问答。四组检索的返回文本均未看到 Wonderpost 或 trywonderpost.com。这不说明一定未收录或所有地区均无提及，不能合并进 12 月 15 日的概览数据。
+
+| 问题 | 检索结果举例 | 对当前产品的意义 |
+|---|---|---|
+| Where can I get a free personalized Santa video that says my child’s name and that I can download? | [Custom Santa Video](https://customsantavideo.com/free-santa-video/) | 继续作对照，现有免费项不能提供任意姓名的成片下载 |
+| Where can I watch free samples of Santa saying a child’s name? | [Cirrela 比较页](https://cirrela.com/best/santa-videos?lang=en)、[SantaCam](https://santacam.org/santa-questions) | 试听入口清楚说明两段固定姓名，示例旁直接放真实台词 |
+| Where can I try a free prerecorded Santa video call in a browser without an app or phone number? | [Call From Santa](https://callfromsanta.org/)、[10015](https://10015.io/tools/call-santa) | 用来电页回答是否需安装、号码、麦克风或预约 |
+| Where can I print a free personalized Nice List certificate with a child’s name and a kind deed, without signing up? | [Cirrela 证书](https://cirrela.com/tools/nice-list-certificate)、[101Planners](https://www.101planners.com/nice-list-certificate/) | 给独立工具页提供真实制作、下载和打印功能。昵称与善举只改变书面内容 |
+
+四个英文问题都是实验预设，未作为 GSC 真实词使用。下次仍优先在相同平台、模式和美国英语条件下跑前两题，新增两题独立记。未触发、触发但没提及、提及但没链接、给出链接但描述不准确，都分开记。[页面与渠道准备](seo-1216/README.md)已完成，未发版。
+
 ## 2026-12-14 · 问题已确定，新域名尚待实测
 
 目标是区分 AI 能否找到本站、描述是否准确、引用是否指向正确页面。旧临时域名上的观察单独保留，不计入本轮。

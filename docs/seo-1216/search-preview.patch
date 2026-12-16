@@ -1,0 +1,243 @@
+diff --git a/cloudflare-site/public/index.html b/cloudflare-site/public/index.html
+--- a/cloudflare-site/public/index.html
++++ b/cloudflare-site/public/index.html
+@@ -2,5 +2,19 @@
+ <html lang="en"><head><meta name="google-site-verification" content="NM_yE5NJO3deUvny8wFN1Ljg1zv52V8FOVLILyH76i4" /><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+-<title>Free Call from Santa Demo &amp; Personalized Nice List Certificate | Wonderpost</title>
+-<meta name="description" content="Try a 20-second simulated video call from Santa, then create a personalized Christmas message and printable Nice List certificate for free. No sign-up.">
+-<link rel="canonical" href="https://trywonderpost.com/"><meta property="og:image" content="https://trywonderpost.com/santa.webp"><meta property="og:title" content="A call from Santa · Wonderpost"><meta property="og:url" content="https://trywonderpost.com/">
++<title>Free Call from Santa Demo &amp; Nice List Certificate | Wonderpost</title>
++<meta name="description" content="Play a 20-second prerecorded Santa call for Mia or Avery. Make a free printable Nice List certificate with your own nickname and a kind deed. No sign-up.">
++<link rel="canonical" href="https://trywonderpost.com/">
++<meta property="og:type" content="website">
++<meta property="og:site_name" content="Wonderpost">
++<meta property="og:url" content="https://trywonderpost.com/">
++<meta property="og:title" content="Free Call from Santa Demo &amp; Nice List Certificate | Wonderpost">
++<meta property="og:description" content="Play a 20-second prerecorded Santa call for Mia or Avery. Make a free printable Nice List certificate with your own nickname and a kind deed. No sign-up.">
++<meta property="og:image" content="https://trywonderpost.com/santa.webp">
++<meta property="og:image:width" content="1400">
++<meta property="og:image:height" content="933">
++<meta property="og:image:alt" content="Santa writing a letter by the Christmas tree">
++<meta name="twitter:card" content="summary_large_image">
++<meta name="twitter:title" content="Free Call from Santa Demo &amp; Nice List Certificate | Wonderpost">
++<meta name="twitter:description" content="Play a 20-second prerecorded Santa call for Mia or Avery. Make a free printable Nice List certificate with your own nickname and a kind deed. No sign-up.">
++<meta name="twitter:image" content="https://trywonderpost.com/santa.webp">
++<meta name="twitter:image:alt" content="Santa writing a letter by the Christmas tree">
+ <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Wonderpost","url":"https://trywonderpost.com/","inLanguage":"en","description":"A simulated Santa video call and free personalized Nice List certificate for families."}</script>
+@@ -14,3 +28,3 @@
+ <a class="btn" href="/call/">Try the free Santa call</a><small>20-second prerecorded demo · No camera or mic</small></section></main>
+-<article id="certificate"><section><div><b>Santa’s workshop</b><h2>A spot on the<br> Nice List</h2><p>Parents, tell Santa about one small act of kindness. Make a personalized Christmas message and a printable Nice List certificate for free.</p><p>Use a nickname only. Leave out addresses, schools and contact details.</p></div>
++<article id="certificate"><section><div><b>Santa’s workshop</b><h2>A spot on the<br> Nice List</h2><p>Parents, tell Santa about one small act of kindness. Make a personalized message and a free printable Nice List certificate. <a href="/nice-list-certificate/">See an example and print directly</a>.</p><p>Use a nickname only. Leave out addresses, schools and contact details.</p></div>
+ <form id="form" autocomplete="off"><label for="name">Nickname</label><input id="name" required maxlength="16" pattern=".*\S.*" placeholder="Mia"><label for="detail">What did they do?</label><input id="detail" required maxlength="60" pattern=".*\S.*" placeholder="You read your sister a bedtime story."><button>Create my certificate</button><small>Made in your browser. These details stay on this page and don’t change the sample videos.</small></form></section>
+@@ -25,6 +39,6 @@
+ <section id="faq"><h2>Before Santa calls</h2>
+-<h3>How do I get a free call from Santa?</h3><p>Open the <a href="/call/">Wonderpost Santa call demo</a>, choose Mia or Avery and set the ring to start immediately, in 10 seconds or in 30 seconds. Keep the page open with sound on, then tap Answer. No phone number or app is needed.</p>
++<h3>How do I get a free call from Santa?</h3><p>Open the <a href="/call/">Wonderpost Santa call demo</a>, choose Mia or Avery and set the ring to start immediately, in 10 seconds or in 30 seconds. Keep the page open with sound on, then tap <strong>Accept</strong>. No phone number or app is needed.</p>
+ <h3>Can my child talk back to Santa?</h3><p>The call is a simulation. Santa plays a recorded video and can’t hear your child. You can preview the whole story before handing over the phone.</p>
+ <h3>Can Santa say my child’s name?</h3><p>Only Mia and Avery are spoken in the demos. The written message and certificate use the nickname and kind deed you enter above.</p>
+-<h3>How do I print the Nice List certificate?</h3><p>Download the PNG and print it in portrait orientation using “Fit to page” on A4 or US Letter paper.</p></section>
++<h3>How do I print the Nice List certificate?</h3><p>Download the PNG and print it in portrait orientation using “Fit to page” on A4 or US Letter paper. For a one-page printout, use the <a href="/nice-list-certificate/">free printable Nice List certificate maker</a>.</p></section>
+ <footer><a href="/">© 2026 Wonderpost</a>
+@@ -33,2 +47 @@
+ <a href="mailto:support@trywonderpost.com">support@trywonderpost.com</a></footer><script src="/note.js"></script></body></html>
+-
+diff --git a/cloudflare-site/public/call/index.html b/cloudflare-site/public/call/index.html
+--- a/cloudflare-site/public/call/index.html
++++ b/cloudflare-site/public/call/index.html
+@@ -1,2 +1,20 @@
+-<!doctype html><html lang="en"><head><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Free simulated video call from Santa | Wonderpost</title><link rel="canonical" href="https://trywonderpost.com/call/"><meta name="description" content="Try a free simulated call from Santa. Choose Mia or Avery, set a short delay, answer the ring and save a matching Nice List certificate."></head>
++<!doctype html><html lang="en"><head><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
++<title>Free Santa Video Call for Mia or Avery | Wonderpost</title>
++<meta name="description" content="Hear Santa say Mia or Avery in a free 20-second prerecorded video. Preview it or set a ring delay of 10 or 30 seconds. No app, phone number or microphone.">
++<link rel="canonical" href="https://trywonderpost.com/call/">
++<meta property="og:type" content="website">
++<meta property="og:site_name" content="Wonderpost">
++<meta property="og:url" content="https://trywonderpost.com/call/">
++<meta property="og:title" content="Free Santa Video Call for Mia or Avery | Wonderpost">
++<meta property="og:description" content="Hear Santa say Mia or Avery in a free 20-second prerecorded video. Preview it or set a ring delay of 10 or 30 seconds. No app, phone number or microphone.">
++<meta property="og:image" content="https://trywonderpost.com/santa.webp">
++<meta property="og:image:width" content="1400">
++<meta property="og:image:height" content="933">
++<meta property="og:image:alt" content="Santa writing a letter by the Christmas tree">
++<meta name="twitter:card" content="summary_large_image">
++<meta name="twitter:title" content="Free Santa Video Call for Mia or Avery | Wonderpost">
++<meta name="twitter:description" content="Hear Santa say Mia or Avery in a free 20-second prerecorded video. Preview it or set a ring delay of 10 or 30 seconds. No app, phone number or microphone.">
++<meta name="twitter:image" content="https://trywonderpost.com/santa.webp">
++<meta name="twitter:image:alt" content="Santa writing a letter by the Christmas tree">
++</head>
+ <style>
+@@ -16,2 +34,12 @@
+
++#home{overflow-y:auto;gap:8px}#home>*{flex-shrink:0}
++#home .sample-info{font-size:15px;line-height:1.35;max-width:32ch;margin:8px auto 4px;color:#fff4d9}
++#home details{font-size:14px;line-height:1.45;color:#f9e5bd;margin:7px auto 0;text-align:left}
++#home summary{cursor:pointer;text-align:center;text-decoration:underline;text-underline-offset:4px;padding:6px 0}
++#home details p{font-size:14px;margin:10px 0;color:#f3f4ec}#home details a{color:#ffdfa1;text-underline-offset:3px}
++#home summary:focus-visible,#home a:focus-visible{outline:2px solid #fcdf8c;outline-offset:2px}
++@media(max-height:820px){#home{padding:18px 14px;gap:4px}#home .portrait{height:clamp(56px,15vh,128px);width:clamp(56px,15vh,128px)}#home h1{font-size:38px;margin:10px auto 5px}#home .sample-info{font-size:14px;margin:6px auto 1px}}
++@media(max-height:680px){#home{padding:11px 12px;gap:4px}#home .portrait{height:60px;width:60px}#home h1{font-size:31px;margin:7px auto 3px}#home #preview{margin-bottom:1px}#home .sample-info{margin:4px auto 0}#home details{margin-top:0}#home .primary{padding:12px;margin-top:8px}}
++@media(max-height:550px){#home .portrait{display:none}#home h1{font-size:26px}}
++@media(max-height:445px) and (min-width:540px){#home{padding:6px 12px;height:100dvh;gap:5px}#home h1 br{display:none}#home h1{font-size:23px;margin:4px 0 2px}#home .sample-info{max-width:47ch;font-size:13px}#home .options button,#home #preview{padding:7px 12px}#home .primary{padding:9px}#home footer p{margin:3px 0}}
+ #samples{display:inline-flex;border:1px solid #ecd8ac60;border-radius:30px;padding:3px;margin-top:7px;background:#05232370}
+@@ -23,8 +51,15 @@
+ <svg style="position:absolute;width:0"><symbol id="phone" viewBox="0 0 24 24"><path d="M6.6 10.8a15.4 15.4 0 006.6 6.6l2.2-2.2a1 1 0 011-.24 11.4 11.4 0 003.6.58 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.3.2 2.5.58 3.6a1 1 0 01-.24 1z"/></symbol></svg>
+-<section id="home"><a style="color:#ffeac3;text-decoration:none" href="/">Wonderpost home</a><header><img class="portrait" alt="Santa"><h1>Santa’s calling<br>for Avery</h1><p>A little surprise from the North Pole</p><div id="samples" role="group" aria-label="Choose a sample"><button aria-pressed="true" id="avery">Avery · 20s</button><button aria-pressed="false" id="mia">Mia · 20s</button></div></header>
+-<footer><p>When should the phone ring?</p><div class="options"><button aria-pressed="false" data-s="0">Now</button><button aria-pressed="true" data-s="10">10 sec</button><button aria-pressed="false" data-s="30">30 sec</button></div><button class="primary" id="start">Start the surprise</button><button id="preview">▷　Preview video only</button><br><small>20-second prerecorded demo · No camera or mic<br>Keep this page open with sound on.</small></footer></section>
+-<section id="wait" hidden><b>✦　NORTH POLE　✦</b><div><h1 id="count" aria-live="off"></h1><p>Pass the phone to Avery</p></div><button class="back">Cancel</button></section>
++<section id="home"><a style="color:#ffeac3;text-decoration:none" href="/">Wonderpost home</a><header><img class="portrait" alt="Santa"><h1>Santa’s calling <br>for Mia</h1><div class="sample-info">Hear Santa say Mia or Avery in a free 20-second prerecorded video.</div><div id="samples" role="group" aria-label="Choose a sample"><button aria-pressed="false" id="avery">Avery · 20s</button><button aria-pressed="true" id="mia">Mia · 20s</button></div></header>
++<footer><p>When should the phone ring?</p><div class="options"><button aria-pressed="false" data-s="0">Now</button><button aria-pressed="true" data-s="10">10 sec</button><button aria-pressed="false" data-s="30">30 sec</button></div><button class="primary" id="start">Start free Santa call</button><button id="preview">▷　Preview video only</button><br><small>No app, phone number, camera or mic<br>Keep this page open with sound on.</small>
++<details id="parents"><summary>How does the Santa call work?</summary>
++<p>Preview either recording before you hand over the phone. Here’s what Santa says in each one.</p>
++<p><strong>Mia</strong> · “I heard you read your little sister a bedtime story.”</p>
++<p><strong>Avery</strong> · “I heard you helped your little brother build a snowman.”</p>
++<p>Choose Now, 10 sec or 30 sec, then tap Start free Santa call. Keep the page open with sound on. When it rings, tap Accept to play the recording.</p>
++<p>Santa can’t hear or reply. Each demo includes a matching certificate. For a different nickname, <a href="/nice-list-certificate/">make a free printable Nice List certificate</a>. The two videos stay the same.</p>
++</details></footer></section>
++<section id="wait" hidden><b>✦　NORTH POLE　✦</b><div><h1 id="count" aria-live="off"></h1><p>Pass the phone to Mia</p></div><button class="back">Cancel</button></section>
+ <section id="ring" hidden><header><p>Incoming video call</p><h1>Santa Claus</h1><b>NORTH POLE</b></header><img class="portrait" alt="Santa"><div class="row"><button class="back"><span class="round red"><svg viewBox="0 0 24 24"><use href="#phone"/></svg></span>Decline</button><button id="answer"><span class="round green"><svg viewBox="0 0 24 24"><use href="#phone"/></svg></span>Accept</button></div></section>
+ <section id="call" hidden><video id="movie" playsinline preload="metadata" ></video><div id="clock">Santa　00:00</div><button id="resume" hidden>Tap to play</button><button id="hang" aria-label="End call"><span class="round red"><svg viewBox="0 0 24 24"><use href="#phone"/></svg></span></button></section>
+-<section id="end" hidden><b>✦　WONDERPOST　✦</b><header><img class="portrait" alt="Santa"><h1>Merry Christmas,<br>Avery!</h1><button id="gift">✦ Open your Nice List certificate</button></header><footer><button class="primary" id="again">Replay video</button><button class="back">Set up another call</button></footer></section><section hidden id="giftpage"><canvas id="card" role="img"></canvas><footer><button class="primary" id="saveCard">Save certificate</button><button id="closeCard">Back to call summary</button></footer></section></main>
++<section id="end" hidden><b>✦　WONDERPOST　✦</b><header><img class="portrait" alt="Santa"><h1>Merry Christmas,<br>Mia!</h1><button id="gift">✦ Open your Nice List certificate</button></header><footer><button class="primary" id="again">Replay video</button><button class="back">Set up another call</button></footer></section><section hidden id="giftpage"><canvas id="card" role="img"></canvas><footer><button class="primary" id="saveCard">Save certificate</button><button id="closeCard">Back to call summary</button></footer></section></main>
+ <script>function keepsake(name){
+@@ -85,10 +120,11 @@
+- document.querySelector('#home h1').innerHTML='Santa’s calling<br>for '+name;
++ document.querySelector('#home h1').innerHTML='Santa’s calling <br>for '+name;
+  document.querySelector('#wait p').textContent='Pass the phone to '+name;
+  document.querySelector('#end h1').innerHTML='Merry Christmas,<br>'+name+'!';
+- document.querySelector('#home small').innerHTML='20'+'-second prerecorded demo · No camera or mic<br>Keep this page open with sound on.';
++ document.querySelector('#home small').innerHTML='No app, phone number, camera or mic<br>Keep this page open with sound on.';
+  keepsake(name);v.src=''+samples[name];v.load()
+ }
++$('parents').addEventListener('toggle',()=>{
++ if (!$('home').hidden) $('home').scrollTop=$('parents').open?$('home').scrollHeight:0;
++});
+ $('avery').onclick=()=>choose('Avery');$('mia').onclick=()=>choose('Mia');choose('Mia');
+ </script></html>
+-
+-
+diff --git a/cloudflare-site/public/nice-list-certificate/index.html b/cloudflare-site/public/nice-list-certificate/index.html
+new file mode 100644
+--- /dev/null
++++ b/cloudflare-site/public/nice-list-certificate/index.html
+@@ -0,0 +1,113 @@
++<!doctype html>
++<html lang="en"><head>
++<meta charset="utf-8">
++<meta name="viewport" content="width=device-width, initial-scale=1">
++<title>Free Printable Nice List Certificate from Santa | Wonderpost</title>
++<meta name="description" content="Add a nickname and a kind deed to a free Nice List certificate. Download a PNG or print at home on A4 or US Letter. No email or account required.">
++<link rel="canonical" href="https://trywonderpost.com/nice-list-certificate/">
++<meta property="og:type" content="website">
++<meta property="og:site_name" content="Wonderpost">
++<meta property="og:url" content="https://trywonderpost.com/nice-list-certificate/">
++<meta property="og:title" content="Free Printable Nice List Certificate from Santa | Wonderpost">
++<meta property="og:description" content="Add a nickname and a kind deed to a free Nice List certificate. Download a PNG or print at home on A4 or US Letter. No email or account required.">
++<meta property="og:image" content="https://trywonderpost.com/santa.webp">
++<meta property="og:image:width" content="1400">
++<meta property="og:image:height" content="933">
++<meta property="og:image:alt" content="Santa writing a letter by the Christmas tree">
++<meta name="twitter:card" content="summary_large_image">
++<meta name="twitter:title" content="Free Printable Nice List Certificate from Santa | Wonderpost">
++<meta name="twitter:description" content="Add a nickname and a kind deed to a free Nice List certificate. Download a PNG or print at home on A4 or US Letter. No email or account required.">
++<meta name="twitter:image" content="https://trywonderpost.com/santa.webp">
++<meta name="twitter:image:alt" content="Santa writing a letter by the Christmas tree">
++<style>
++:root{color-scheme:light;--paper:#fffbf2;--ink:#113831;--wine:#962435;--faint:#516862;--line:#d9d5c6}
++*{box-sizing:border-box}body{background:var(--paper);margin:0;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
++[hidden]{display:none!important}a{color:inherit;text-underline-offset:4px}nav,main,footer{max-width:1160px;width:89%;margin:auto}
++nav,footer{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding:18px 0;font-size:15px}
++.brand{font:bold 26px Georgia,serif;text-decoration:none}.brand span,.eyebrow{color:var(--wine)}
++.maker{display:grid;grid-template-columns:1.18fr 1fr;align-items:center;gap:6%;padding:44px 0}
++.eyebrow{font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
++h1,h2{font:normal clamp(40px,5.4vw,70px)/1.02 Georgia,serif;letter-spacing:-.035em;margin:12px 0 18px}
++h2{font-size:clamp(30px,3vw,40px)}p{margin:12px 0}form{max-width:540px;margin:20px 0 0}label{display:block;font-weight:650}
++input,button{font:inherit;padding:12px 14px;border-radius:9px}input{width:100%;color:inherit;background:#fff;border:1px solid #897d68;margin:5px 0 14px}
++button{background:var(--wine);color:white;border:0;font-weight:650;cursor:pointer;min-height:48px}button:hover{background:#75182a}
++button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #237267;outline-offset:3px}
++small,figcaption{font-size:14px;color:var(--faint);display:block}form button{width:100%;margin-top:16px}
++figure{margin:0;text-align:center}#sample,#card{width:min(100%,400px);height:auto;display:block;margin:0 auto;box-shadow:0 12px 28px #13352b1f}figcaption{margin-top:14px}
++#result{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7%;border-block:1px solid var(--line);padding:32px 0;scroll-margin-top:12px}
++#result button{margin:8px 8px 8px 0}#print{background:#103f37}#note{overflow-wrap:anywhere}#result:focus{outline:none}
++#guide{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:6%;padding:36px 0 42px}
++li{margin:.5em 0}ul{padding-left:20px}footer{flex-wrap:wrap;justify-content:flex-start;border-top:1px solid var(--line);border-bottom:0}
++@media(max-width:800px){.maker,#guide,#result{grid-template-columns:1fr;gap:24px}.maker{padding:24px 0 30px}.brand{font-size:21px}nav{font-size:14px;gap:8px;padding:14px 0}h1{margin:8px 0 12px}form{max-width:none}#result{display:flex;flex-direction:column;align-items:stretch}#result button{width:100%;margin:5px 0}#result #card{width:min(100%,315px,44vh)}#guide{padding:24px 0}#sample{width:min(100%,310px)}#result #note{font-size:15px}}
++@media(max-width:355px){.brand{font-size:18px}nav{font-size:13px}h1{font-size:35px}}
++h1{max-width:18ch;text-wrap:balance}
++@media(max-width:450px){#result>div{display:flex;flex-direction:column}#result #note{order:2}#result h2{font-size:26px;margin:0 0 8px}#result p{margin:8px 0}}
++@media(max-width:360px),(max-height:635px){nav{padding:10px 0}.maker{padding-top:14px}h1{font-size:34px;margin:8px 0}form{margin-top:12px}form input{margin:3px 0 10px;padding:10px}form button{margin-top:9px}.maker p{font-size:15px;line-height:1.4;margin-top:8px}form small{font-size:13px;line-height:1.4}}
++@media screen{body.ready .maker{display:none}body.ready #result{border-top:0;padding-top:20px;scroll-margin-top:0}}
++@page{size:portrait;margin:10mm}
++@media print{body.ready{background:white}body.ready :is(nav,.maker,#guide,footer,#result>div){display:none}body.ready main{width:auto;max-width:none}body.ready #result{padding:0;border:0;display:block}body.ready #card{width:175mm;max-width:100%;height:auto;box-shadow:none;margin:auto}}
++</style>
++</head><body>
++<nav aria-label="Main"><a class="brand" href="/"><span aria-hidden="true">✦</span> Wonderpost</a><a href="/call/">Free Santa call</a></nav>
++<main>
++<div class="maker">
++<div>
++<div class="eyebrow">From Santa’s workshop</div>
++<h1>Free printable<br>Nice List certificate</h1>
++<p>Add a nickname and a kind deed to a certificate from Santa. Print or download a PNG without signing up.</p>
++<form id="form" autocomplete="off" hidden>
++<label for="name">Nickname</label>
++<input id="name" required maxlength="16" pattern=".*\S.*" placeholder="Mia" aria-describedby="privacy">
++<label for="detail">What did they do?</label>
++<input id="detail" required maxlength="60" pattern=".*\S.*" placeholder="You shared your crayons." aria-describedby="privacy">
++<small id="privacy">Parents, use a nickname only. Skip schools, addresses and contact details. Entries stay in this browser.</small>
++<button>Create my free certificate</button>
++</form>
++<noscript>Turn on JavaScript to make and download your certificate in your browser.</noscript>
++</div>
++<figure id="example" hidden><img id="sample" width="1500" height="2100" alt="Santa thanks Mia for reading her little sister a bedtime story."><figcaption>Mia’s sample certificate</figcaption></figure>
++</div>
++<section id="result" hidden tabindex="-1" aria-labelledby="ready">
++<canvas id="card" role="img"></canvas>
++<div><h2 id="ready">Your certificate is ready</h2><p id="note"></p>
++<button id="saveCard">Download PNG</button><button id="print">Print certificate</button>
++<p><a href="#form" id="edit">Change the wording</a></p></div>
++</section>
++<div id="guide">
++<section><h2>What should I write?</h2>
++<p>Try a short sentence that starts with “You” and names a moment your child will remember.</p>
++<ul><li>You read your little sister a bedtime story.</li><li>You shared the last red crayon with a friend.</li><li>You helped your brother build a snowman.</li></ul></section>
++<section><h2>How do I print just the certificate?</h2>
++<p>After you make it, choose <strong>Print certificate</strong>. For a saved copy, open the 1500 × 2100 PNG, select A4 or US Letter, choose portrait and fit it to the page.</p>
++<p>The nickname changes the certificate and written message. In the <a href="/call/">free 20-second Santa video call</a>, the two recordings say Mia or Avery.</p></section>
++</div>
++</main>
++<footer><a href="/">Wonderpost</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/use/">Acceptable use</a></footer>
++<script src="/note.js"></script>
++<script>
++keepsake('Mia','You read your little sister a bedtime story.');
++$('sample').src=$('card').toDataURL('image/png');
++$('form').hidden=false;
++$('example').hidden=false;
++$('form').addEventListener('submit',()=>{
++  if (!$('result').hidden) {
++    document.body.classList.add('ready');
++    $('example').hidden=true;
++    window.scrollTo(0,0);
++    $('card').setAttribute('aria-label','Nice List certificate for '+$('name').value.trim()+'. '+$('detail').value.trim());
++  }
++});
++$('form').addEventListener('input',()=>{
++  document.body.classList.remove('ready');
++  $('example').hidden=false;
++});
++$('edit').onclick=e=>{
++  e.preventDefault();
++  document.body.classList.remove('ready');
++  $('example').hidden=false;
++  $('result').hidden=true;
++  $('name').focus({preventScroll:true});
++  $('form').scrollIntoView({block:'center'});
++};
++$('print').onclick=()=>window.print();
++</script></body></html>
+diff --git a/cloudflare-site/public/sitemap.xml b/cloudflare-site/public/sitemap.xml
+--- a/cloudflare-site/public/sitemap.xml
++++ b/cloudflare-site/public/sitemap.xml
+@@ -1 +1 @@
+-<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://trywonderpost.com/</loc></url><url><loc>https://trywonderpost.com/call/</loc></url><url><loc>https://trywonderpost.com/gift/</loc></url></urlset>
+\ No newline at end of file
++<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://trywonderpost.com/</loc></url><url><loc>https://trywonderpost.com/call/</loc></url><url><loc>https://trywonderpost.com/gift/</loc></url><url><loc>https://trywonderpost.com/nice-list-certificate/</loc></url></urlset>
+\ No newline at end of file

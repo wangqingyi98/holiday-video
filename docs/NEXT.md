@@ -1,6 +1,12 @@
 # Wonderpost · 换电脑从这里继续
 
-## 最新 · 12 月 16 日下午 [订单工作台与自动交付](ORDER-DESK-1216.md)
+## 最新 · 12 月 16 日 [圣诞季 SEO、GEO 和外链](seo-1216/README.md)
+
+重点转到搜索和真实引荐。先看 [按字段写好的英文稿](seo-1216/copy.md) 和 [Mia 样图](seo-1216/Mia-Nice-List.png)。优先 Free-Printables、Kids Search 和自有 X。只从 X 原清单选一个目录时，试 SiteLike 主域名。建议暂不花钱。已完成 [51 个渠道和 12 个专题来源核验](seo-1216/channels.md)，[Excel](seo-1216/Wonderpost-SEO-GEO.xlsx) 可按门槛筛选。
+
+首页、来电和新证书页已做成 [独立补丁](seo-1216/search-preview.patch)，9 个视口与打印验证通过。正式站未部署，新证书网址暂不能投递。未发信、发帖、填外部表单或开放收款。回家先核实际 GSC 和线上版本。新版补丁与旧 call-preview.patch 二选一。原有 42 组库存验收仍在下方。
+
+## 此前 · 12 月 16 日下午 [订单工作台与自动交付](ORDER-DESK-1216.md)
 
 店主对[私有后台](https://wonderpost-order-desk.pebblyimage65.chatgpt.site/)与[新版测试购买页](https://wonderpost-order-desk.pebblyimage65.chatgpt.site/shop/)的本轮反馈为「OK，没什么问题」。本轮体验验收通过，无需重复演示四笔样例。已做 FAQ、教程与读音确认。[正式站差距与外联草案](STORE-GAPS-1216.md) 已整理。当前不联系媒体、不做自动群发，正式站和支付未变。
 
