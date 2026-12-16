@@ -1,6 +1,6 @@
 'use strict'
 function escapeText(value){
-  return String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+  return String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
 }
 function letter({name,lines,closing}){
 let g='#16493f',r='#a33034',a='#c19045',p='#fffaee';
@@ -114,14 +114,14 @@ const themes = {
 const $=id=>document.getElementById(id)
 const movie=$('movie')
 const sections=document.querySelectorAll('main>section')
-const motion=matchMedia('(prefers-reduced-motion: reduce)')
+const motion=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)')
 let delay=10, countdown, ringTimer, timeout, audio, previewOnly=false
 
 function stopRinging(){
   clearInterval(countdown)
   clearInterval(ringTimer)
   clearTimeout(timeout)
-  if(audio){audio.close().catch(()=>{});audio=null}
+  if(audio){if(audio.close)Promise.resolve(audio.close()).catch(()=>{});audio=null}
 }
 function page(id){
   if(id!=='ring' && id!=='wait')stopRinging()
@@ -156,8 +156,9 @@ choices.forEach(b=>b.onclick=()=>{
 $('start').onclick=()=>{
   stopRinging()
   try{
-    audio=new AudioContext()
-    audio.resume().catch(()=>{})
+    const Audio=window.AudioContext || window.webkitAudioContext
+    audio=new Audio()
+    if(audio.resume)Promise.resolve(audio.resume()).catch(()=>{})
   }catch{/* Ring silently on devices without Web Audio. */}
   const deadline=Date.now()+delay*1000
   function tick(){
@@ -219,21 +220,21 @@ $('gift').onclick=()=>{
       const width=line.getComputedTextLength()
       if(width>590)line.setAttribute('font-size',Math.floor(Number(line.getAttribute('font-size'))*590/width))
     }
-  },motion.matches?0:460)
+  },motion && motion.matches?0:460)
 }
 $('closeCard').onclick=()=>page('end')
 
 
 function unavailable(permanent){
   $('errorTitle').textContent=permanent?'This gift is unavailable':'We couldn’t load your gift'
-  $('errorText').textContent=permanent?'Your link may have expired or been withdrawn. Open the most recent link in your gift email.':'Check your internet connection and try again.'
+  $('errorText').textContent=permanent?'Your link may have expired or been withdrawn. Open the most recent link in your gift email.':'Check your connection and try again. If the page still won’t load, open the link in your phone’s built-in browser. You can also download the video from your gift email.'
   $('retry').hidden=permanent
   page('unavailable')
 }
 
 function renderGift({name,scene,expiresAt}){
   if(typeof name!=='string'||!name.trim()||name.length>24||
-      typeof scene!=='string'||!Object.hasOwn(themes,scene)||
+      typeof scene!=='string'||!Object.prototype.hasOwnProperty.call(themes,scene)||
       typeof expiresAt!=='string'||!Number.isFinite(Date.parse(expiresAt)))throw Error('Missing gift details')
   const expiry=new Date(expiresAt)
   const phrase=themes[scene]
@@ -254,12 +255,20 @@ function renderGift({name,scene,expiresAt}){
 
 async function setup(){
   page('loading')
-  const abort=new AbortController()
-  const timer=setTimeout(()=>abort.abort(),16000)
+  let timer
   try{
-    const response=await fetch('./details',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:abort.signal})
-    if(!response.ok)return unavailable([403,404,410].includes(response.status))
-    renderGift(await response.json())
+    const controller=window.AbortController ? new window.AbortController() : null
+    const options={cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'}
+    if(controller)options.signal=controller.signal
+    const limit=new Promise((_,reject)=>{
+      timer=setTimeout(()=>{
+        reject(new Error('Gift load timed out'))
+        if(controller)controller.abort()
+      },16000)
+    })
+    const response=await Promise.race([fetch('./details',options),limit])
+    if(!response.ok)return unavailable([404,410].includes(response.status))
+    renderGift(await Promise.race([response.json(),limit]))
   }catch{unavailable(false)}
   finally{clearTimeout(timer)}
 }

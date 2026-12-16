@@ -18,10 +18,12 @@ _ACTIONS = (
     ("Download Keepsake Card", "card.pdf"),
 )
 _STEPS = (
-    "Open the call link on your phone and turn up the media volume. "
+    "Open the call in your phone’s built-in browser and turn up the media volume. "
     "Choose a delay, tap Start the surprise and keep the browser open. "
     "When it rings, let your child tap Accept. After the video, tap the envelope to open Santa’s letter."
 )
+_PLAIN_HELP = "If the call won’t open, copy the call link below and paste it into your phone’s built-in browser."
+_HTML_HELP = "Having trouble? Press and hold the red call button, copy the link and paste it into your phone’s built-in browser."
 _DISCLOSURE = (
     "The browser simulates a call with a prerecorded AI video. "
     "Santa can’t see or hear your child. The downloaded MP4 plays without the ringtone or buttons."
@@ -89,7 +91,7 @@ def build_mail(recipient, gifts):
     msg["To"] = recipient
     msg["Subject"] = heading + " | Wonderpost"
     msg["Date"] = format_datetime(datetime.now(timezone.utc))
-    msg.set_content("\n\n".join([heading, _STEPS, *texts, _PRIVACY, _DISCLOSURE, contact, "Wonderpost"]))
+    msg.set_content("\n\n".join([heading, _STEPS, _PLAIN_HELP, *texts, _PRIVACY, _DISCLOSURE, contact, "Wonderpost"]))
     msg.add_alternative(f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
 <body style="background:#f4efdf;margin:0;padding:16px 8px;color:#133f35;font:16px/1.5 Arial,sans-serif">
@@ -101,6 +103,7 @@ def build_mail(recipient, gifts):
 </td></tr>
 <tr><td bgcolor="#fffcf5" style="padding:22px 18px 26px;border-radius:0 0 18px 18px">
   <p style="margin:0">{_STEPS}</p>
+  <p style="margin:12px 0 0;font-size:14px;color:#52645c">{_HTML_HELP}</p>
   {''.join(cards)}
   <p style="font-size:14px">{_PRIVACY}</p>
   <p style="font-size:14px">{_DISCLOSURE}</p>

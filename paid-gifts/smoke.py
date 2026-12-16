@@ -29,6 +29,11 @@ def run(server=local,secret='q'*43):
         api('POST','publish',json.dumps(spec).encode(),code=code)
     try:
         view(0,'details',404)
+        path='/g/'+access[0]
+        short=session.get(server+path+'?view=email',allow_redirects=False,timeout=20)
+        assert short.status_code==307 and short.headers['Location']==path+'/'
+        assert 'no-store' in short.headers['Cache-Control']
+        assert session.get(server+path[:-1],allow_redirects=False,timeout=20).status_code==404
         assert view(0,'',200).content.startswith(b'<!doctype html>')
         release(-1,422)
         api('PUT','file/0/video',assets[0][0],{'X-File-SHA256':'0'*64},422)

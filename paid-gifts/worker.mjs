@@ -175,6 +175,8 @@ export default {
       }
       if(!['GET','HEAD'].includes(req.method))return reply(404)
       if(/^\/(app\.js|style\.css|santa\.webp|letter\.js)$/.test(path))return asset(env,url,path)
+      // A copied link can lose the final slash. Keep every relative request in this gift.
+      if(/^\/g\/[A-Za-z0-9_-]{43}$/.test(path))return reply(307,null,{Location:path+'/'})
       const route=/^\/g\/([A-Za-z0-9_-]{43})\/(details|video\.mp4|download\.mp4|card\.pdf)?$/.exec(path)
       if(!route)return reply(404)
       if(!route[2])return asset(env,url,'/')
