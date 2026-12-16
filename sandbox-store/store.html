@@ -12,8 +12,8 @@
 <div class="hero"><div class="wrap intro">
 <div class="copy"><div class="eyebrow">NORTH POLE POST &nbsp; / &nbsp; CHRISTMAS 2026</div>
 <h1>A Santa video call<br><em>just for them.</em></h1>
-<p>Let them answer Santa’s call, then open a personal letter to keep. A prerecorded surprise, right in your browser.</p>
-<a class="cta" href="#build">Create a gift · $4.99</a></div>
+<p>Try a recorded call, then open a letter with their name and your own words. No sign-up or payment.</p>
+<a class="cta" id="try" href="#personalize">Try a free call &amp; letter</a><a class="prices" href="#build">Gifts from $4.99</a></div>
 <div class="photo"><img src="santa.webp" fetchpriority="high" alt="Santa writing a Christmas letter in his workshop" width="1400" height="933">
 <button id="sample"><span class="play"></span>Play Mia’s sample <small>20s</small></button></div>
 </div></div>
@@ -26,8 +26,8 @@
 </div>
 <p class="hint">Test prices in USD · No payment or email · Please use fictional details.</p>
 <div class="grid">
-<div>
-<div class="eyebrow">02 &nbsp; / &nbsp; PERSONALIZE</div><h2 id="heading">Make it theirs</h2>
+<div id="personalize">
+<div class="eyebrow">02 &nbsp; / &nbsp; FREE PREVIEW</div><h2 id="heading">Make it theirs</h2>
 <div id="tabs" hidden><button id="first">Child 1</button><button id="second">Child 2</button></div>
 <label for="stock" id="stockLabel">First name</label><select id="stock"></select>
 <button class="link" id="missing">Can’t find their name? Request a custom gift</button>
@@ -42,6 +42,8 @@
 <textarea rows="2" id="note" placeholder="Emma helped set the table every evening." maxlength="80" autocomplete="off"></textarea>
 <small>One short English sentence, quoted in the letter only. No school, address or contact details.</small>
 <p id="problem" role="alert"></p>
+<div class="trial"><button class="cta" id="trial">Try the call &amp; letter free</button>
+<small id="trialHint" aria-live="polite"></small></div>
 </div>
 <div class="paper"><div class="eyebrow">YOUR LETTER FROM SANTA</div>
 <button id="mini" aria-label="Open full letter"></button><button class="link" id="zoom">View full letter &amp; print</button></div>

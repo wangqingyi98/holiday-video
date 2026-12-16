@@ -39,8 +39,9 @@ giftMessages.forEach(m=>$('moment').add(new Option(m.label,m.id)))
 function refresh(){
   const k=active()
   $('confirmEve').hidden=k.moment!=='eve'
-  $('voiceLabel').textContent=isCustom()?'REQUESTED SCRIPT · NOT RECORDED':'IN THE VIDEO'
+  $('voiceLabel').textContent=isCustom()?'REQUESTED SCRIPT · NOT RECORDED':'PLANNED VIDEO SCRIPT'
   $('voice').textContent=quote(k)
+  $('trialHint').textContent='20s recording for '+sampleFor(k)+'. Only the letter uses your selections. No order needed.'
   $('problem').textContent=''
   $('mini').replaceChildren()
   try{
@@ -48,11 +49,11 @@ function refresh(){
     const svg=artwork(k)
     $('mini').append(svg)
     fit(svg)
-    $('mini').disabled=$('zoom').disabled=false
+    $('trial').disabled=$('mini').disabled=$('zoom').disabled=false
   }catch(e){
     $('problem').textContent=e.message
     $('mini').textContent=e.message
-    $('mini').disabled=$('zoom').disabled=true
+    $('trial').disabled=$('mini').disabled=$('zoom').disabled=true
   }
 }
 function select(p,i=0){
@@ -168,7 +169,7 @@ $('review').onclick=()=>{
       add(row,'button','Read letter','link',()=>showLetter(k,summary))
       if(!sent)add(row,'button','Edit','link',()=>{$('panel').close();select(plan,i);focusForm()})
       else{
-        const sample=k.name==='Avery'?'Avery':'Mia'
+        const sample=sampleFor(k)
         add(row,'button','Try '+sample+'’s sample call','cta',()=>playSample(k,sample))
       }
     })
@@ -181,8 +182,10 @@ $('review').onclick=()=>{
   }
   summary()
 }
+const sampleFor=k=>k.name==='Avery'?'Avery':'Mia'
 let demo
-function playSample(k,sample){
+$('trial').onclick=()=>playSample(active(),sampleFor(active()),true)
+function playSample(k,sample,trial=false){
   if(checkExpiry())return
   const svg=artwork(k)
   if(k.demo){
@@ -192,7 +195,7 @@ function playSample(k,sample){
       'she still had that cozy feeling.','What a lovely gift, Mia!']
     lines.forEach((t,i)=>t.textContent=words[i])
   }
-  demo={name:k.name,sample,svg:svg.outerHTML}
+  demo={name:k.name,sample,svg:svg.outerHTML,trial}
   const f=document.createElement('iframe')
   f.title='Recorded sample for '+sample
   f.src=sample.toLowerCase()+'.html'
@@ -203,6 +206,11 @@ window.addEventListener('message',e=>{
   const frame=$('theater').querySelector('iframe')
   if(!frame||e.origin!==location.origin||e.source!==frame.contentWindow)return
   if(e.data==='ready')e.source.postMessage({type:'proof',...demo},location.origin)
+  else if(e.data==='continue-gift'&&demo?.trial){
+    $('theater').close()
+    $('review').scrollIntoView({block:'center'})
+    $('review').focus({preventScroll:true})
+  }
   else if(e.data==='close-sample')$('theater').close()
 })
 $('theater').onclose=()=>{$('theater').querySelector('iframe')?.remove();demo=null}

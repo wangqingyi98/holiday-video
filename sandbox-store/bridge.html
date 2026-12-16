@@ -4,6 +4,13 @@ $('inbox').onclick=exitSample
 window.addEventListener('message',event=>{
   if(event.source!==parent||event.origin!==location.origin||event.data?.type!=='proof')return
   document.querySelector('#home h1').textContent='Sample for '+event.data.sample
+  if(event.data.trial){
+    $('inbox').textContent='Back to your gift'
+    $('setup').textContent='Try again'
+    $('print').textContent='Continue with this gift'
+    $('print').onclick=()=>parent.postMessage('continue-gift',location.origin)
+    document.querySelector('#home small').textContent='Keep sound on. The video says '+event.data.sample+'. Your letter is for '+event.data.name+'.'
+  }
   document.querySelector('#wait p').textContent='Get ready to answer'
   document.querySelector('#end h1').textContent='Merry Christmas, '+event.data.name+'!'
   const doc=new DOMParser().parseFromString(event.data.svg,'image/svg+xml')
