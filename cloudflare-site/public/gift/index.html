@@ -1,8 +1,53 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Personalized Santa video gift | Wonderpost</title><link rel="canonical" href="https://trywonderpost.com/gift/">
+<meta name="description" content="Preview a personalized Santa message with seven first names and six themes. See a sample letter and try a free prerecorded call. Gift orders are closed.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wonderpost">
+<meta property="og:url" content="https://trywonderpost.com/gift/">
+<meta property="og:title" content="Personalized Santa video gift | Wonderpost">
+<meta property="og:description" content="Preview Santa’s words and see a sample letter. Gift orders are closed.">
+<meta property="og:image" content="https://trywonderpost.com/santa.webp">
+<meta property="og:image:alt" content="Santa writing a letter by the Christmas tree">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../pages.css">
 <style>
+[hidden]{display:none!important}
+header div,main,footer{width:min(89%,1100px)}
+main{padding:clamp(26px,4vw,56px) 0}
+.intro,.details{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,6vw,78px)}
+.intro{align-items:center}
+h1{font-size:clamp(40px,5.4vw,72px);line-height:1.02;letter-spacing:-.04em;text-wrap:balance}
+h2{font-size:clamp(28px,3vw,38px)}
+figure{margin:0;text-align:center}
+figure img{display:block;width:min(100%,410px);height:auto;margin:auto;box-shadow:0 12px 32px #12332321}
+figcaption,small{font-size:14px;line-height:1.5}
+figcaption{margin:16px auto 0;color:#516862;max-width:37ch}
+#picker{border-top:1px solid #d8cdb5;margin-top:38px}
+.controls{display:grid;grid-template-columns:1fr 2fr;gap:20px}
+aside{margin:22px 0 14px;border-radius:0 10px 10px 0}
+aside small{margin-bottom:0}
+.details{align-items:start;grid-template-columns:1fr 1fr}
+#custom{scroll-margin-top:20px}
+:focus-visible{outline:3px solid #cc8d22;outline-offset:4px}
+.btn:hover{background:#781c25}
+@media(max-width:760px){
+ .intro,.details,.controls{grid-template-columns:1fr}
+ .controls{gap:0}
+ header div{gap:6px;padding:16px 0;font-size:14px}
+ header a:first-child{font-size:20px}
+ figure img{width:min(100%,300px)}
+ .intro,.details{display:contents}
+ main{display:flex;flex-direction:column}
+ .intro figure{order:1;margin-top:22px}
+ .details>*,#custom{order:2}
+ #picker{margin-top:26px}
+ #picker h2{margin-top:20px}
+ .details{gap:0}
+ b{font-size:12px}
+}
+@media(max-width:355px){header a:first-child{font-size:18px}header div{font-size:13px}}
+
 select{width:100%;padding:12px;border-radius:10px;border:1px solid #99856b;background:#fff;color:inherit;font:inherit}
 label{display:block;font-weight:600;margin:20px 0 6px}
 #custom{background:#103b32;color:#fffbf2;border-radius:18px;padding:clamp(20px,4vw,36px);margin-top:36px}
@@ -10,23 +55,44 @@ label{display:block;font-weight:600;margin:20px 0 6px}
 small{display:block;margin:12px 0}blockquote{margin:10px 0;font:23px/1.4 Georgia}
 </style></head><body>
 <header><div><a href="/"><span>✦</span> Wonderpost</a><a href="/call/">Free Santa call</a></div></header>
-<main><b>Coming soon · $4.99 USD per standard gift</b>
-<h1>A message from Santa, just for them</h1>
-<p>Santa says your child’s first name and shares a message you choose. The planned gift includes a 35-second MP4 and a matching printable PDF card.</p>
-<a href="/call/" class="btn">Watch a free Santa call</a>
-<small>The free calls are fixed samples. Your choices below only change the script preview.</small>
-<section id="picker" hidden>
+<main>
+<div class="intro">
+<div>
+<b>Coming soon · Orders are closed</b>
+<h1>A personalized video from Santa</h1>
+<p>Santa greets your child by name, then shares a message you choose. The gift will include a 35-second MP4 and a printable PDF letter from Santa.</p>
+<p><strong>Planned price · $4.99 USD</strong> for one gift, paid once.</p>
+<a class="btn" href="#picker" id="try" hidden>Preview Santa’s words</a>
+<p><a href="/call/">Watch a free Santa call</a></p>
+<small>Mia and Avery are fixed, 20-second samples. Your choices here won’t change those videos.</small>
+</div>
+<figure>
+<img src="letter-sample.svg" width="720" height="1008" alt="Santa’s letter to Avery about having the courage to try something new.">
+<figcaption>Sample letter for Avery · Trying something new</figcaption>
+</figure>
+</div>
+<section id="picker" hidden tabindex="-1">
 <!-- start-choice -->
-<h2>Preview Santa’s words</h2>
+<h2>What would Santa say?</h2>
+<p>Pick one of seven names and six messages to preview the video script.</p>
+<div class="controls"><div>
 <label for="first">First name</label><select id="first" name="name" required></select>
 <small>Can’t find your child’s name? <a href="#custom">Ask about a custom video</a></small>
-<label for="topic">What would you like Santa to say?</label><select id="topic" name="moment" required></select>
-<small>For praise, pick something your child has done. Save the Christmas Eve message for December 24.</small>
+</div><div><label for="topic">Santa’s message</label><select id="topic" name="moment" required></select>
+<small>For praise, pick something your child has done. Save the Christmas Eve message for December 24.</small></div></div>
 <aside aria-live="polite"><b id="summary"></b><blockquote id="quote"></blockquote><small>Every video ends with Santa inviting your child to tell Mom and Dad their Christmas wish.</small></aside>
-<p>35-second video + printable card · $4.99 USD once</p>
+
 <!-- end-choice -->
 <small>Preview only. Your choices stay in this browser. Orders are closed.</small>
 </section>
+<div class="details"><div>
+<h2>How the gift will work</h2>
+<p>A parent or guardian will choose a name and a message, review the details and pay once. We’ll check the video and letter before emailing download links to the adult who ordered.</p>
+<p><strong>Orders are closed.</strong> We’re not taking payments. We’ll share delivery times and <a href="/refunds/">refund terms</a> before checkout opens. No subscriptions or shipping fees.</p>
+<h2>How we make our videos</h2>
+<p>We use <a href="https://ai.meta.com/blog/introducing-muse-image-muse-video-msl">Meta’s Muse Video</a> to generate AI Santa clips and edit them into prerecorded videos. Santa can’t see, hear or respond to your child. No camera, photo or voice recording is needed.</p>
+<p>The <a href="/call/">free call</a> simulates a call in your browser. The MP4 plays as a video. You can also make a <a href="/nice-list-certificate/">free Nice List certificate</a> as a PNG.</p>
+</div>
 <section id="custom">
 <h2>Have a special moment in mind?</h2>
 <p>Maybe it was that first bike ride without training wheels. If you’d like Santa to mention a specific moment or say a different name, ask us what’s possible.</p>
@@ -34,11 +100,7 @@ small{display:block;margin:12px 0}blockquote{margin:10px 0;font:23px/1.4 Georgia
 <a class="btn" href="mailto:support@trywonderpost.com?subject=Custom%20Santa%20video%20inquiry&amp;body=Hello%20Wonderpost%2C%0D%0A%0D%0ACould%20Santa%20mention%20a%20moment%20like%20this%3F%0D%0A%0D%0A%5BGeneral%20idea%20only%2C%20without%20personal%20details%5D">Email about a custom video</a>
 <small>Or write to <a href="mailto:support@trywonderpost.com">support@trywonderpost.com</a>. An inquiry places no order. Custom pricing and delivery dates are unconfirmed.</small>
 </section>
-<h2>How the standard gift will work</h2>
-<p>A parent or guardian will choose a name and message, review the details and pay once. We’ll check the video and card before emailing them to the adult who ordered. No subscription or shipping fees.</p>
-<p><strong>Orders are closed.</strong> We’re not taking payments. We’ll show delivery timing and refund terms before checkout opens.</p>
-<h2>How we make our videos</h2>
-<p>We use <a href="https://ai.meta.com/blog/introducing-muse-image-muse-video-msl">Meta’s Muse Video</a> to generate AI Santa clips and edit them into prerecorded videos. Santa can’t see, hear or respond to your child. No camera, photo or voice recording is needed.</p>
+</div>
 </main><footer><a href="/">© 2026 Wonderpost</a>
 <a href="/gift/">Video gift</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>
 <a href="/use/">Acceptable use</a><a href="/refunds/">Refunds</a>

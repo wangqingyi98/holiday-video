@@ -9,3 +9,4 @@ function preview(){
 firstName.onchange=topic.onchange=preview;
 preview();
 document.querySelector('#picker').hidden=false;
+document.querySelector('#try').hidden=false;
