@@ -2,9 +2,17 @@
 
 The live [home page](https://trywonderpost.com/), [free call](https://trywonderpost.com/call/), [certificate maker](https://trywonderpost.com/nice-list-certificate/) and [gift preview](https://trywonderpost.com/gift/) run on Cloudflare Pages project **trywonderpost**. This project uses Direct Upload. A Git push alone leaves the live site unchanged.
 
-## December 16, 2026 release
+## December 16, 2026 at 23:04 Beijing time
 
-The production deployment is `cc344d71-e1c9-4b1d-8f96-ee3d681beca7` on branch `main`, from commit `faab29f`. Preview `95b5dc7c` used the same 19 files. The previous production deployment was `e1b0f648-6953-4c21-a2a6-ea23e00b01b2`. For rollback, open the project’s production deployment history, choose that version, confirm the intended version and use Rollback. Check the public domain again afterward.
+Production deployment `d4bef814-df36-432e-918e-c3dc399aa986` on main uses commit `d5c403c`. Preview `bc08d2cf` used the same 31 static files. The immediate rollback target for this release is `cc344d71-e1c9-4b1d-8f96-ee3d681beca7`. Use the project’s production history to select the prior version and recheck the public domain after rollback.
+
+The public gift page now uses the afternoon builder design. Only the seven original 10-second name openings are included alongside the existing two public 20-second calls. The six themes change the script and letter. Family notes appear only in letters. Drafts never go to checkout or into the inquiry link. Prices are indicative. Keep private orders, credentials and full-length gift inventory outside the public folder.
+
+The local browser suite checked 40 layouts, 42 scripts, a complete Oliver playback, letter printing, sibling drafts, custom previews, and both original demos. On the live site, two different sibling selections appeared in the review dialog. All 31 HTTP checks passed, including nine 206 responses for ranged video requests and the expected missing-page 404. Separate mobile Safari and physical printer checks remain outstanding.
+
+## Previous release at 22:46
+
+The previous deployment was `cc344d71-e1c9-4b1d-8f96-ee3d681beca7` on branch `main`, from commit `faab29f`. Preview `95b5dc7c` used the same 19 files. The earlier deployment was `e1b0f648-6953-4c21-a2a6-ea23e00b01b2`. For rollback, open the project’s production deployment history, choose that version, confirm the intended version and use Rollback. Check the public domain again afterward.
 
 Visitors can play two fixed 20-second samples, make a browser-local certificate, download a 1500 × 2100 PNG, print the certificate, preview 42 scripts and view a fixed Avery letter. The planned gift includes a 35-second MP4 and a PDF letter. Checkout remains closed. The public site contains no sandbox endpoints, private stock or order data.
 
