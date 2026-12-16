@@ -1,16 +1,25 @@
 # Wonderpost public deployment
 
-Production: https://trywonderpost.com/ and https://trywonderpost.com/call/
+The live [home page](https://trywonderpost.com/), [free call](https://trywonderpost.com/call/), [certificate maker](https://trywonderpost.com/nice-list-certificate/) and [gift preview](https://trywonderpost.com/gift/) run on Cloudflare Pages project **trywonderpost**. This project uses Direct Upload. A Git push alone leaves the live site unchanged.
 
-Cloudflare Pages project **trywonderpost**, Direct Upload. Publish only the contents of public/ (index.html at archive root). Never upload the repository root, app, secrets, receipts or fulfillment data. Git pushes do not trigger a deployment.
+## December 16, 2026 release
 
-For updates, create a ZIP of the 15 public files including call/index.html. Open Workers & Pages → trywonderpost → Create deployment → Production. Upload the complete archive, check the file list, then deploy. Keep the Google verification meta tag in the homepage. Use the previous successful production deployment for rollback.
+The production deployment is `cc344d71-e1c9-4b1d-8f96-ee3d681beca7` on branch `main`, from commit `faab29f`. Preview `95b5dc7c` used the same 19 files. The previous production deployment was `e1b0f648-6953-4c21-a2a6-ea23e00b01b2`. For rollback, open the project’s production deployment history, choose that version, confirm the intended version and use Rollback. Check the public domain again afterward.
 
-Cloudflare manages proxied CNAMEs for the apex and www to trywonderpost.pages.dev. The zone redirect rule Wonderpost www to apex sends HTTPS www traffic to the same apex path and preserves query strings. Both HTML canonical URLs, robots.txt and sitemap.xml use the apex. Keep the previous chatgpt.site snapshot separate until a migration is arranged.
+Visitors can play two fixed 20-second samples, make a browser-local certificate, download a 1500 × 2100 PNG, print the certificate, preview 42 scripts and view a fixed Avery letter. The planned gift includes a 35-second MP4 and a PDF letter. Checkout remains closed. The public site contains no sandbox endpoints, private stock or order data.
 
-2026-12-13 checks: Google Search Console verified the HTTPS apex property via HTML tag and read the sitemap with two discovered pages. Discovery does not establish indexing. Homepage and call page returned HTTP 200, both MP4 byte-range requests returned 206, a missing test path returned 404. No live checkout or email delivery in this release.
+- From the repository root run `node cloudflare-site/check.mjs` with Playwright Core and Chromium installed. Set `PLAYWRIGHT_MODULE` to the location of playwright-core if it is outside the default resolution path. Set `CHROME` to the Chrome executable if needed. Optional `QA_DIR` saves screenshots outside the public folder.
+- Local checks passed for eight pages at five screen sizes, all 42 script combinations, the letter image, email link, PNG dimensions, no network requests during certificate creation and one-page printing on A4 and US Letter. Both videos started and reached the certificate screen after a seek near the end. Physical printers and iPhone Safari were not tested in this release.
+- Publish only `cloudflare-site/public`. Never upload the repository, CLI configuration, test files, credentials, receipts or fulfillment data. Check the asset list before each upload. Stage a preview on a non-production branch, then publish the same files on main. Keep the homepage Google verification tag and the original `#certificate` link.
+- On the apex domain, all eight pages and the new gift assets returned 200. Both video range requests returned 206. A missing page returned 404. The www redirect kept the certificate path and query string. Sitemap and robots files matched the release. The live gift preview responded to Avery and Trying something new. The email link preserved its recipient, subject and generic body. No message was sent.
 
-## 2026-12-14 handoff
+## Hosting and historical checks
+
+Cloudflare manages proxied CNAMEs for the apex and www to trywonderpost.pages.dev. The zone redirect rule Wonderpost www to apex sends HTTPS www traffic to the same apex path and preserves query strings. The HTML canonical URLs, robots.txt and sitemap.xml use the apex. Keep the previous chatgpt.site snapshot separate until a migration is arranged.
+
+Checks on 2026-12-13. Google Search Console verified the HTTPS apex property via HTML tag and read the sitemap with two discovered pages. Discovery does not establish indexing. Homepage and call page returned HTTP 200, both MP4 byte-range requests returned 206, a missing test path returned 404. No live checkout or email delivery in this release.
+
+### Historical handoff on 2026-12-14
 
 The public site includes /gift/, /privacy/, /terms/, /use/ and /refunds/. The planned USD 4.99 video and PDF gift is preview only. Checkout remains closed. The free demos and browser-local certificate are available.
 

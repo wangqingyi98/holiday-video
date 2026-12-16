@@ -1,8 +1,8 @@
 # Wonderpost 圣诞季 SEO、GEO 和外链
 
-2026 年 12 月 16 日，北京时间。**已投两项，各一次，均待确认刊登。** 当前建议外链预算为 0 美元。正式站仍可免费体验，礼物订单关闭，本轮未部署网站改动。
+2026 年 12 月 16 日，北京时间。**已投两项，各一次，均待确认刊登。** 当前建议外链预算为 0 美元。正式站仍可免费体验，礼物订单关闭，22:46 已发布新版，见[发布记录](../../cloudflare-site/README.md)。
 
-[英文稿与表单字段存档](copy.md) · [Mia 证书投稿图](Mia-Nice-List.png) · [查看全部渠道与报价](channels.md) · [下载可筛选 Excel](Wonderpost-SEO-GEO.xlsx) · [离线改稿](search-preview.patch)
+[英文稿与表单字段存档](copy.md) · [Mia 证书投稿图](Mia-Nice-List.png) · [查看全部渠道与报价](channels.md) · [下载可筛选 Excel](Wonderpost-SEO-GEO.xlsx) · [已应用的补丁存档](search-preview.patch)
 
 ## 已投两项，不再重复提交
 
@@ -38,14 +38,14 @@
 
 ## 搜索意图和网站改稿
 
-[正式首页](https://trywonderpost.com/)、[来电页](https://trywonderpost.com/call/) 和 [礼物说明](https://trywonderpost.com/gift/) 经常规公开请求返回 200。三页自指 canonical，[站点地图](https://trywonderpost.com/sitemap.xml) 包含三页，[robots.txt](https://trywonderpost.com/robots.txt) 为通用放行。没有发现页面级 noindex。另一个检索工具未能直接打开本站，不能凭此认定 Google 或 OpenAI 被拦截。仍应在 GSC 看实时网址检查及最近抓取，在 Cloudflare 看实际爬虫请求和质询日志。[OpenAI 的搜索与训练爬虫是分开的](https://developers.openai.com/api/docs/bots)。
+[首页](https://trywonderpost.com/)、[来电页](https://trywonderpost.com/call/)、[礼物页](https://trywonderpost.com/gift/)和[证书页](https://trywonderpost.com/nice-list-certificate/)已在正式站验证。四页返回 200，各自声明规范网址，已列入[站点地图](https://trywonderpost.com/sitemap.xml)。[robots.txt](https://trywonderpost.com/robots.txt) 允许抓取。索引和排名待查。
 
-| 用户想做什么 | 目标页 | 离线改稿 |
+| 用户想做什么 | 目标页 | 已上线内容 |
 |---|---|---|
 | 找免费圣诞来电和家庭活动 | 首页 | 保留免费制作，修正 FAQ 的接听按钮文字为 Accept，补充证书打印入口 |
 | `video call santa online free`，试听样片，免安装 | `/call/` | 初始 HTML 默认 Avery 与脚本默认 Mia 统一为 Mia。首屏写清免费、20 秒、两个固定姓名。家长说明提供听验过的两句口播、响铃步骤、不能双向对话和另做证书的入口 |
-| `free printable nice list certificate`，用昵称和好事打印 | `/nice-list-certificate/`，仅离线 | 可实际生成、改名、下载 PNG 或直接打印。附写法、例句、纸张尺寸、隐私提醒和免费来电入口 |
-| 想买个性化视频 | `/gift/` | 正式站订单关闭。此补丁不涉及礼物页、价格、付费环境或测试订单 |
+| `free printable nice list certificate`，用昵称和好事打印 | `/nice-list-certificate/` | 可实际生成、改名、下载 PNG 或直接打印。附写法、例句、纸张尺寸、隐私提醒和免费来电入口 |
+| 想买个性化视频 | `/gift/` | 7 个名字和 6 种场景的台词预览、Avery 样信及邮件咨询。下单关闭 |
 
 两段本地成片已经听验，Mia 是给妹妹读故事，Avery 是帮弟弟堆雪人。线上 MP4 的 HEAD 响应为 200，长度与仓库对应文件一致，未逐字节比对线上媒体。新版三页补齐 Open Graph、X 卡片和指向主站的固定网址。所用分享图 [santa.webp](https://trywonderpost.com/santa.webp) 返回 200，尺寸 1400 × 933。尚不能验证新标签的线上卡片实际展示。
 
@@ -59,17 +59,25 @@
 |---|---|---|
 | ![免费来电](call390.png) | ![独立制作页](cert390.png) | ![改名生成结果](made390.png) |
 
+搜索补丁已在正式版本中使用。旧补丁与 `search-preview.patch` 都只供历史对照，请勿重复应用。
+
+## 手机预览和回家复核
+
+以下是本地 Chrome 390 × 844 截图，第三张用虚构昵称 River 验证改名。
+
+| 免费来电 | 证书制作 | 改名后下载 |
+|---|---|---|
+| ![免费来电](call390.png) | ![独立制作页](cert390.png) | ![改名生成结果](made390.png) |
+
 [补丁](search-preview.patch) 基于本轮开始时的 main `92ff94f`，已验证可直接应用到该版。内容包含首页、来电、独立证书页和站点地图四个文件。它包含旧 `docs/call-preview.patch` 的主要意图，**两份不要叠加**。正式站与仓库可能存在其他页面差异，尤其礼物页。先对照线上版本，避免整站覆盖。
 
-只在本机预览时，从仓库根目录运行下面的命令。先确认四个目标文件没有其他人的未提交改动。第一条只检查，第二条在本地应用。最后一条只监听本机。没有部署命令。
+本机预览最新代码时，从仓库根目录运行以下命令。
 
 ~~~sh
-git apply --check docs/seo-1216/search-preview.patch
-git apply docs/seo-1216/search-preview.patch
 python -m http.server 8787 --bind 127.0.0.1 --directory cloudflare-site/public
 ~~~
 
-用浏览器打开 [本地来电](http://127.0.0.1:8787/call/) 和 [本地证书](http://127.0.0.1:8787/nice-list-certificate/)。本轮在独立副本应用补丁并核对输出一致，未改项目源文件。切回已部署版本前先记录基线。没有批准上线时，保留为草案。
+打开[本地来电](http://127.0.0.1:8787/call/)或[本地证书](http://127.0.0.1:8787/nice-list-certificate/)。以下为发布前测试记录。
 
 - 9 个视口通过 Chrome 模拟检查，覆盖 320 × 568、390 × 844、667 × 375 横屏、平板和桌面。切换 Mia 和 Avery、试听、取消倒计时、立即响铃、Accept、片尾和两张匹配证书均可达。
 - 通过虚构昵称 River → Wren 复测，生成不额外请求网络。A4 和 US Letter 分别在手机与桌面宽度导出，4 份打印文件都只有一页，页内仅一张 1500 × 2100 的证书。iPhone Safari、实体打印和已发布分享卡片待验。
