@@ -1,5 +1,13 @@
 # Wonderpost public deployment
 
+## 2026-12-16 · Full samples and manual orders
+
+Production deployment `6d09943f` on trywonderpost, source `c2fc6d0`. Preview `bc414206` and first production upload `d69387c4` used source `63ccd30`. Versioned script and style URLs fixed stale 10-second controls in returning browsers. The previous preview-only site was `d4bef814`. Rollback in Pages affects the site alone. To stop payments, deactivate the relevant Waffo products separately.
+
+The public gift page plays two full 35-second samples. Free previews precede prices. Catalog requests use email codes for one or two children. Custom inquiries open a blank request without forwarding the draft. All three products have active, fixed-price hosted checkouts for the operator to send after confirming details. See [order handling](../docs/ORDERS-LIVE.md). No customer records, keys, checkout sessions or private stock are deployed.
+
+Checked 40 layouts, both complete sample calls through letters, 42 catalog codes, duplicate sibling rejection, separate family selections, custom draft isolation, printing and 13 FAQ entries. Verified 33 public assets and routes, including video byte ranges, against the production domain. Confirmed both full controls in a returning browser and inspected all three order paths. No live charge was made.
+
 The live [home page](https://trywonderpost.com/), [free call](https://trywonderpost.com/call/), [certificate maker](https://trywonderpost.com/nice-list-certificate/) and [gift preview](https://trywonderpost.com/gift/) run on Cloudflare Pages project **trywonderpost**. This project uses Direct Upload. A Git push alone leaves the live site unchanged.
 
 ## December 16, 2026 at 23:04 Beijing time
