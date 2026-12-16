@@ -1,5 +1,20 @@
 # 公网沙盒验收 · 2026-12-16
 
+## 2026-12-16 晚 · 单人订单联网验收
+
+只更新了独立沙盒 Worker。Waffo 测试店在原回调地址保留 order.completed 并增加 refund.succeeded。私钥只在本机以当前 Windows 用户的 DPAPI 加密，测试密钥不托管，未上传到 Worker 或 Git。正式网站、支付和域名均未动。
+
+- 用两组虚构资料分别确认选择后，通过本机 SDK 建单。Mia / help 和 Oliver / brave 各有独立收银台。重复运行返回 already ready。未付款时两单都不能提前放行。
+- Mia 收银台显示预填的测试邮箱，使用 Waffo 内置 Visa 成功模拟器完成 USD 4.99。后台核对了邮箱、金额和订单编号，公网验签后进入待审核。未专门验证买家是否能在界面修改邮箱。
+- 抽帧核对视频和 PDF 的姓名及场景。沙盒放行前拒绝错文件和未授权下载，放行后两份文件均返回 200 且 SHA-256 一致。此次用库存测试 PDF，新版动态信件仍待接入。没有对外发信。
+- 该笔模拟全额退款按外部编号查到唯一 succeeded 记录。回调后 revoked 为真，两条原下载链接都返回 404。Oliver 仍未付款、未撤销，放行继续被拒。平台回调重投仅有本地测试覆盖。
+
+### 在原家用电脑复现
+
+只用于邀请制测试。仓库根目录 PowerShell 7，使用新的短标签。先运行 node sandbox-worker/rehearse.mjs invite LABEL，再运行 node sandbox-worker/rehearse.mjs open LABEL 并打开控制台显示的本地入口。选择虚构资料，使用 example.com 邮箱，确认后运行 ./sandbox-worker/local-sign.ps1 -Labels LABEL，刷新订单页。命令按指定订单签名一次，电脑需在线，未安装后台常驻服务。只使用标明测试模式的官方模拟器。放行及核验沿用上文流程。不复用历史订单或邮件授权。
+
+## 此前记录
+
 ## 已验证
 
 本次由店主受控测试，未开放正式网站。Cloudflare 独立 Worker 接收面向虚构选项的订单。Waffo CLI 在本机预建一笔测试会话，云端将首个合法选择锁定到该会话，不能重选或覆盖。未在云端配置支付私钥、发信密钥或真实买家邮箱。

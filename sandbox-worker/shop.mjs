@@ -34,7 +34,7 @@ export async function shop(req,sql,ctx,checkout,manifest=hashes){
   const id=req.headers.get('X-Preview');
   if(!/^[a-f0-9-]{36}$/.test(id))return reply(400);
   if(path==='/admin/invite'){
-   if(!checkout)return reply(503);
+   // An authenticated local signer handles confirmed trials without a cloud key.
    const {invite}=await req.json();
    if(!/^[a-f0-9]{64}$/.test(invite)||one('SELECT 1 FROM receipts WHERE preview=?',id))return reply(400);
    return ctx.storage.transactionSync(()=>{
@@ -54,6 +54,21 @@ export async function shop(req,sql,ctx,checkout,manifest=hashes){
   }
   const g=one('SELECT * FROM gifts WHERE id=?',id);
   if(!g)return reply();
+  if(path==='/admin/signing'){
+   const t=trial(id);
+   if(checkout || !t?.started || t.revoked || !g.name || !t.recipient ||
+      now>=g.until || g.ticket || one('SELECT 1 FROM receipts WHERE preview=?',id) ||
+      one('SELECT 1 FROM reversals WHERE id=?',id))return reply(409);
+   const {url}=await req.json();
+   if(g.checkout)return reply(url && url!==g.checkout?409:204);
+   if(url===undefined)return json({recipient:t.recipient});
+   if(typeof url!=='string'||url.length>4096||!URL.canParse(url))return reply(400);
+   const u=new URL(url);
+   if(u.protocol!=='https:' || u.username || u.password ||
+      !['pancake.waffo.ai','checkout.waffo.ai'].includes(u.host))return reply(400);
+   sql.exec('UPDATE gifts SET checkout=? WHERE id=? AND checkout IS NULL',u.href,id);
+   return one('SELECT checkout FROM gifts WHERE id=?',id)?.checkout===u.href?reply(204):reply(409);
+  }
   if(path==='/admin/status'){
    const verified=!!paid(id);
    const recipient=verified?trial(id)?.recipient:undefined;
@@ -121,7 +136,10 @@ export async function shop(req,sql,ctx,checkout,manifest=hashes){
    sql.exec('UPDATE trials SET revoked=1 WHERE id=?',g.id);
    return page('Test order cancelled','<p>Request a new invitation to start over.</p>');
   }
-  if(!checkout)return reply(503);
+  if(!checkout){
+   sql.exec('UPDATE trials SET started=COALESCE(started,?) WHERE id=?',now,g.id);
+   return reply(303,null,{Location:'/order'});
+  }
   if(one('SELECT checkout FROM gifts WHERE id=?',g.id)?.checkout)return reply(303,null,{Location:'/order'});
   if(attempt.started && now-attempt.started<30)return reply(409);
   sql.exec('UPDATE trials SET started=? WHERE id=?',now,g.id);
@@ -161,6 +179,7 @@ export async function shop(req,sql,ctx,checkout,manifest=hashes){
  const done=paid(g.id);
  const action=g.ticket?'<p>The Santa video and printable PDF greeting card are ready. Only the store owner receives the test email.</p>':
   done?'<p>Payment confirmed. We’re reviewing your Santa video and printable PDF greeting card.</p>':
+  current?.started && !checkout && !g.checkout ? '<p>Preparing your test checkout. Refresh order status shortly.</p>':
   current && !g.checkout ? `<p>${current.recipient}</p><form action="/confirm" method="post">${orderField}<button class="btn">Confirm test checkout</button></form>
   ${current.started?'':`<form action="/cancel" method="post">${orderField}<button>Cancel test order</button></form>`}`:
   '<p>Use the sandbox simulator only. Return here after payment.</p><a class="btn" rel="noopener noreferrer" target="_blank" href="'+g.checkout.replaceAll('&','&amp;').replaceAll('"','&quot;')+'">Test checkout · US$4.99</a>';

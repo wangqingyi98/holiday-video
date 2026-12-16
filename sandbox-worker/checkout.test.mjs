@@ -35,12 +35,12 @@ test('Sandbox SDK signs one checkout per confirmed selection, isolates receipts 
   return Response.json({data:{checkoutUrl:'https://pancake.waffo.ai/test/'+calls.length}});
  });
  const manifest={};
- async function order(name,moment,email){
+ async function order(name,moment,email,signer=checkout){
   const id=randomUUID(), invite=randomBytes(16).toString('hex'),ticket=randomBytes(32).toString('hex');
   const headers={Origin:origin,Cookie:'__Host-preview='+invite};
   const request=(path,body,extra={})=>shop(new Request(origin+path,{
    headers:{...headers,...extra},method:body===undefined?'GET':'POST',body
-  }),sql,ctx,checkout,manifest);
+  }),sql,ctx,signer,manifest);
   const admin=(path,body='',extra)=>request('/admin/'+path,body,{'X-Preview':id,...extra});
   const post=(path,values={})=>request(path,new URLSearchParams({id,...values}));
   assert.equal((await admin('invite',JSON.stringify({invite:digest(invite)}))).status,204);
@@ -123,4 +123,18 @@ test('Sandbox SDK signs one checkout per confirmed selection, isolates receipts 
  assert.equal((await b.download(files[0])).status,200);
  sql.exec('UPDATE gifts SET expires=0 WHERE id=?',b.id);
  for(const f of files)assert.equal((await b.download(f)).status,404);
+ const local=await order('Mia','help','local@example.com',null);
+ const attach=url=>local.admin('signing',JSON.stringify({url}));
+ assert.equal((await attach()).status,409);
+ assert.equal((await local.post('/confirm')).status,303);
+ assert.equal((await local.post('/confirm')).status,303);
+ assert.equal((await local.post('/cancel')).status,409);
+ assert.deepEqual(await (await attach()).json(),{recipient:'local@example.com'});
+ assert.equal((await attach('https://invalid.example/')).status,400);
+ const endpoint='https://pancake.waffo.ai/test/abc';
+ assert.equal((await attach(endpoint)).status,204);
+ assert.equal((await attach()).status,204);
+ assert.equal((await attach(endpoint+'2')).status,409);
+ assert.ok(notify(local.event));
+ assert.equal((await attach()).status,409);
 });
