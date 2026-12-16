@@ -164,7 +164,8 @@ try{
  const letterPdf=await p.pdf({preferCSSPageSize:true,printBackground:true})
  assert.equal(letterPdf.toString('latin1').match(/\/Type\s*\/Page\b/g)?.length,1)
  p.off('request',trackGift)
- assert(requests.every(r=>r.method()==='GET' && !r.url().includes('?') &&
+ assert(requests.every(r=>r.method()==='GET' && (!new URL(r.url()).search ||
+    /\/gift\/player\.(js|html)\?v=20261216b$/.test(r.url())) &&
     /^\/gift\/(clips\/oliver\.mp4|player\.html|player\.js|letter\.js|catalog\.js)$/.test(new URL(r.url()).pathname)))
  console.log('42 scripts and email codes, Oliver recording and letter, pronunciation, custom, family, printing and privacy passed')
  for(const route of ['/','/nice-list-certificate/']){

@@ -281,7 +281,7 @@ function playSample(k,sample,trial=false){
   demo={name:k.name,sample,moment:k.moment,content:model(k),trial}
   const f=document.createElement('iframe')
   f.title='Recorded sample for '+sample
-  f.src='player.html'
+  f.src='player.html?v=20261216b'
   $('theater').append(f)
   $('theater').showModal()
 }
