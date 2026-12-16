@@ -1,0 +1,40 @@
+*{box-sizing:border-box}
+:root{color-scheme:light;--pine:#103a32;--cream:#fffaee;--gold:#f5d596}
+body{background:var(--pine);margin:0;color:var(--cream);font:1rem/1.55 system-ui,sans-serif}
+a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
+a:hover{color:var(--gold)}
+a:focus-visible,video:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:5px}
+header,main,footer{width:min(92%,960px);margin:auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{padding:14px 0;border-bottom:1px solid #f5d59644}
+.brand{font:bold 1.56rem Georgia,serif;text-decoration:none;letter-spacing:-.03em}
+.brand span,em,.kicker{color:var(--gold)}
+header>a:last-child{font-size:.95rem}
+main{display:grid;grid-template-columns:46% 1fr;column-gap:6%;grid-template-areas:"film title" "film text";padding:clamp(24px,4.5vh,56px) 0}
+.title{grid-area:title;align-self:end}
+h1{font:normal clamp(2.4rem,5vw,4rem)/1.04 Georgia,serif;letter-spacing:-.036em;margin:14px 0 0;text-wrap:balance}
+.kicker{font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.15em}
+.film{grid-area:film;align-self:center;display:grid;justify-items:center}
+video{display:block;width:min(100%,max(280px,43vh),392px);height:auto;aspect-ratio:4/7;background:#061e1a;border-radius:22px;outline:1px solid #f5d59673;box-shadow:0 12px 36px #00171266}
+.copy{grid-area:text;align-self:start}
+p{margin:16px 0;text-wrap:pretty}
+.story{font-size:1.125rem}
+.note{color:#dae8de;font-size:.93rem}
+.next{display:inline-block;font-weight:650;color:var(--pine);background:var(--gold);padding:12px 24px;border-radius:32px;text-decoration:none;margin:6px 0}
+.next:hover{color:var(--pine);background:var(--cream)}
+summary{cursor:pointer;padding:8px 0;text-decoration:underline;text-underline-offset:.25em}
+details p{margin:2px 0 12px}
+footer{font-size:.94rem;border-top:1px solid #f5d59644;padding:20px 0 28px}
+@media(max-width:720px){
+ header,main,footer{width:min(90%,480px)}
+ header{padding:12px 0;gap:6px}
+ .brand{font-size:1.28rem}
+ header>a:last-child,.kicker{font-size:.8rem}
+ main{grid-template-columns:100%;grid-template-areas:"title" "film" "text";padding:16px 0;gap:0}
+ .title{text-align:center}
+ h1{font-size:clamp(1.8rem,7.3vw,2.25rem);margin:5px auto 16px}
+ video{width:min(100%,max(218px,38svh),344px);border-radius:16px}
+ .story{font-size:1.05rem}
+ .next{display:block;text-align:center}
+ footer{justify-content:center}
+}
