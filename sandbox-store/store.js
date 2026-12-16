@@ -163,6 +163,7 @@ $('review').onclick=()=>{
   if(plan==='family'&&kids[0].name===kids[1].name){report('Choose two different names for this test set.');return}
   const snapshot=list.map(k=>({...k}))
   let receipt=''
+  const requestKey=crypto.randomUUID()
   function summary(){
     const sent=!!receipt
     modal(sent?(isCustom()?'Quote request preview':'Your test inbox'):(isCustom()?'Review your request':'Review your gifts'))
@@ -184,6 +185,7 @@ $('review').onclick=()=>{
     })
     if(!sent)add($('body'),'button',isCustom()?'Simulate quote request':'Place test order · $0 charged','cta',()=>{
       if(receipt||checkExpiry())return
+      if(window.localFlow)return window.localFlow({plan,items:snapshot,key:requestKey})
       receipt='TEST-'+crypto.randomUUID().slice(0,8).toUpperCase()
       summary()
     })
