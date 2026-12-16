@@ -1,5 +1,26 @@
 # GEO 实验记录
 
+## 2026-12-17 · 页面更新前的两次 Google AI 概览
+
+复用下方 12 月 15 日的两道英文原题。各在独立的 Chrome 标签页搜索一次。Google 参数 `hl=en&gl=us&pws=0`，页面显示未个性化，定位未知，界面自动翻译为中文。不能标注为已核实的美国本地结果。搜索时间早于本轮三页改版和两个观看页上线。
+
+| 问题 | 可见回答和来源示例 | Wonderpost |
+|---|---|---|
+| [免费定制、念名并下载](https://www.google.com/search?hl=en&gl=us&pws=0&q=Where%20can%20I%20get%20a%20free%20personalized%20Santa%20video%20that%20says%20my%20child%E2%80%99s%20name%20and%20that%20I%20can%20download%3F) | [Custom Santa Video](https://customsantavideo.com/free-santa-video/)、[Canva](https://www.canva.com/features/santa-video-generator/)、[Qten](https://www.qten.ai/tools/santa-video-generator/) | 触发 AI 概览，已加载的回答、来源和普通结果均未见品牌或域名 |
+| [免费试听念名样片](https://www.google.com/search?hl=en&gl=us&pws=0&q=Where%20can%20I%20watch%20free%20samples%20of%20Santa%20saying%20a%20child%E2%80%99s%20name%3F) | [Custom Santa Video](https://customsantavideo.com/free-santa-video/)、[YouTube 短片](https://www.youtube.com/shorts/nQH2_lRvrVE)和[示例视频](https://www.youtube.com/watch?v=pi4nvEzRcFw) | 触发 AI 概览，已加载的回答、来源和普通结果均未见品牌或域名 |
+
+下一步优先用第二题复测。它与两个可直接观看的固定样片更吻合。第一题要求任意名字和免费下载成片，现有免费体验无法完整满足。复测时分别记录品牌出现、可点击引用和是否准确描述固定名字。不要把免费证书下载和付费定制视频混为一谈。
+
+### 同日补充的公开网页检索
+
+另以无品牌英文问题做三次网页检索，未固定地点。每题取前五个不同域名，均无 Wonderpost。这个检查只反映返回的网页，不能当作 Google AI 概览、ChatGPT 或其他助手的引用率。
+
+1. How can I make my phone ring with a free pretend video call from Santa for my kids? — [Call From Santa](https://callfromsanta.org/)、[Google Play](https://play.google.com/store/apps/details?id=com.jollypole.santacall)、[Ho Ho Hey](https://hohohey.com/)、[Need a Call](https://needacall.com/santa-call/)、[Call From Santa App](https://callfromsanta.app/)。
+2. Where can I get a personalized Santa video that says my child’s name without downloading an app? — [Merry Ho Ho](https://merryhoho.net/santa/video-from-santa/)、[SantaCall](https://santacall.app/personalized-santa-video/)、[Hello Santa Video](https://hellosantavideo.com/)、[Santa Message AI](https://santamessageai.com/)、[Magic Santa](https://magicsanta.com/)。
+3. Where can I make and print a free Santa Nice List certificate with my child’s name? — [Printnac](https://santa.printnac.com/downloads.html)、[Ring North Pole](https://ringnorthpole.com/nice-list/)、[101 Planners](https://www.101planners.com/nice-list-certificate/)、[Wishes](https://wishes.app/santas-nice-list)、[Elf Night Kit](https://elfnightkit.co.uk/nice-list-certificate)。
+
+优先保证工具能直接使用，页面静态文字与真实交付一致。参阅 [Google 视频观看页建议](https://developers.google.com/search/docs/appearance/video) 和 [AI 搜索指南](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)。
+
 ## 2026-12-16 · 补充无品牌网页检索，仍在发版前
 
 用当前网页检索工具将两道原题和两道细分题分别检索一次。地区和个性化状态未固定，记录的是返回的页面，没有运行 Google AI Overview 或独立 ChatGPT 问答。四组检索的返回文本均未看到 Wonderpost 或 trywonderpost.com。这不说明一定未收录或所有地区均无提及，不能合并进 12 月 15 日的概览数据。

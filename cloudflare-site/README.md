@@ -1,5 +1,11 @@
 # Wonderpost public deployment
 
+## 2026-12-17 · Discovery and watch pages
+
+The current Pages production release is `04faddf5`, from `9c41c7e`. Preview `c9425f36` and production each passed the 40-file check. This included all 11 MP4 responses on the production domain with byte ranges, both caption tracks and posters, an intentional missing URL and the six sitemap entries. The previous release `ba8b745f` from `fe4f53f` updated the call, gift and certificate pages after preview `9d04db5d`. Neither release changed payments, the delivery service or DNS.
+
+The local browser check in `check-watch.mjs` uses the same CHROME and PLAYWRIGHT_MODULE options as `check.mjs`. Set WATCH_ORIGIN to run only HTTP checks against a deployment. Both public videos were first published on 16 December. The timestamp update in `e01916a` passed locally after Search Console reported two non-critical date and time zone suggestions on each valid video. That patch still needs deployment. See [search checks](../docs/SEO-LOG.md).
+
 ## 2026-12-16 · Full samples and manual orders
 
 Production deployment `6d09943f` on trywonderpost, source `c2fc6d0`. Preview `bc414206` and first production upload `d69387c4` used source `63ccd30`. Versioned script and style URLs fixed stale 10-second controls in returning browsers. The previous preview-only site was `d4bef814`. Rollback in Pages affects the site alone. To stop payments, deactivate the relevant Waffo products separately.

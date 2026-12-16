@@ -1,5 +1,12 @@
 # Wonderpost · 换电脑从这里继续
 
+## 12 月 17 日凌晨 · 先看 [引流和外链](TRAFFIC-1217.md)
+
+- 官网最新为 Pages `04faddf5`，源码 `9c41c7e`。三个旧页已更新，[Mia](https://trywonderpost.com/watch/mia/) 和 [Avery](https://trywonderpost.com/watch/avery/) 有可播放的独立页面、英文字幕、台词和封面。支付及交付沿用下方流程。
+- Google 已把证书页放入优先抓取队列，两条视频的实时检查均通过。实际收录另看 [GSC 记录](SEO-LOG.md)，AI 概览看 [GEO 记录](GEO-LOG.md)。[Reddit 评论](https://www.reddit.com/r/parenting_tech/comments/1yabs1i/comment/19u7wxbzp8qck/) 未登录可见，FreeClaimHub 待审，The Baby Perks 提交后页面加载失败。两家均不要重投，私密编辑凭据不进仓库。
+- **只差视频时间标记的补丁**。`e01916a` 修复 uploadDate 的两项非关键提示，已经过本机测试。第二轮 Pages 登录超时，未发布此补丁。继续时先查线上版本，若仍是 `04faddf5`，取得独立 Pages 登录后只发布对应的 40 个公开文件到预览分支，核对两条观看页和 6 条地图网址再发布 main。复测 Google 实时检查后退出本轮 Pages 登录。不要复用已超时的授权页，勿改 Worker、DNS、支付或真实订单。
+- [已筛选的渠道与英文稿](seo-1216/leads-1217.md) 先看未投项。每天 10:00 的本机复查只查资料，不自动对外发言。公司电脑无需重新配置支付或补投。
+
 ## 12 月 17 日凌晨 · 三档礼物均可通过邮件体验模拟来电
 
 - 仍由店主接单、核对 Waffo 正式付款并手动发送邮件。家里电脑 D 盘 ChatGPT 的 Downloads 目录中，收款前用 Wonderpost-orders-1216.html，核款后用 **Wonderpost-Delivery**。见[接单操作](ORDERS-LIVE.md)和[交付台](../paid-gifts/README.md)。公司电脑只拉代码无法签发链接。

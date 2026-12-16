@@ -1,5 +1,16 @@
 # SEO 实验记录
 
+## 2026-12-17 凌晨 · 引流前的查询和正式发布
+
+- GSC 的七天视图当时只显示到 12 月 14 日。3 次展示均来自 /call/，0 次点击，平均位置 38.7。可见查询 call santa、video call santa online free 各 1 次，剩余 1 次未显示查询。最近 24 小时视图 0 展示、0 点击。不能据此评价当晚改版。
+- URL 检查确认 /call/、/gift/ 页面已收录。Google 在旧版 /call/ 找到 mia.mp4，但把它识别为辅助内容，视频未收录。保留互动来电，另为两条完整视频提供独立观看页。
+- /nice-list-certificate/ 当时未被 Google 识别。已请求索引一次，GSC 确认进入优先抓取队列。旧地图在 GSC 中最后读取日期为 12 月 16 日，成功发现 3 页。此次正式域名的 [sitemap.xml](https://trywonderpost.com/sitemap.xml) 已核到 6 条。未反复提交地图或其他页面。
+- 最新发布后用 GSC 的实时网址测试逐条核对 [Mia](https://trywonderpost.com/watch/mia/) 和 [Avery](https://trywonderpost.com/watch/avery/)。两次都显示可供 Google 使用、页面可被索引、发现视频、1 个有效视频项。实际索引视图当时仍为未收录。不要把实时检查与搜索引擎选取和展示混淆。
+- 当前线上版本的两个视频都使用日期 2026-12-16。GSC 另列 2 项非关键提示，均指向 uploadDate 的时间与时区。首次正式部署 d69387c4 完成时间为 2026-12-16T15:47:27Z。补全时间并加测试的变更在 e01916a，尚未发布，详见[下一轮](NEXT.md)。
+- 验证差异。项目常规 HTTP 核对和 Node 资源检查通过，默认 Python urllib 发起的额外检查返回 Cloudflare 1010，外部检索工具直接打开新网址也未获取正文。Google 实时抓取已实测可用，不能把单一客户端结果推广到所有搜索引擎。未改变访问控制。参见 [Cloudflare 1010](https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1010/)。
+
+下一轮记录六页地图何时被 Google 重新读取、证书和两条观看页实际索引状态、视频索引、点击及新查询。先查数据覆盖日期。引荐访问单独记在[获客记录](TRAFFIC-1217.md)，问答和引用见 [GEO 复测](GEO-LOG.md)。
+
 ## 2026-12-14 · 首次观察
 
 用户报告新域名首页与 /call/ 已收录。GSC 截图选择了全站、网络搜索、过去 24 小时，显示上次更新在 3.5 小时前。展示 0，点击 0，未见查询词。没有展示时点击率和平均位置记为无有效值。这个观察不能替代 /call/ 单页七天数据，也不能判断竞争强弱。
