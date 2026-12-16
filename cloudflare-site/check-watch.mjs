@@ -75,6 +75,8 @@ async function checkHTML(origin){
     assert(schema.name?.includes(name)&&schema.description?.trim(),path+' VideoObject name and description')
     assert(Number.isFinite(Date.parse(schema.uploadDate)),path+' uploadDate')
     assert.equal(schema.duration,'PT35S',path+' duration')
+    assert(Number.isFinite(Date.parse(schema.uploadDate))&&/T\d{2}:\d{2}:\d{2}(Z|[+-]\d{2}:\d{2})$/.test(schema.uploadDate),
+      path+' uploadDate must include the first public release time and time zone')
     assert.equal(schema.contentUrl,canonical+video,path+' contentUrl')
     if(schema.url)assert.equal(schema.url,url,path+' VideoObject URL')
     const thumbnails=[schema.thumbnailUrl].flat()
