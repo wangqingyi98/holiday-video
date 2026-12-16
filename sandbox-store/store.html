@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<title>@title</title><meta name="description" content="@desc">
+<meta property="og:title" content="A Santa call and a letter to keep | Wonderpost"><meta property="og:description" content="Build a Christmas surprise for one child or two. Private test with sample videos only.">
+<link rel="stylesheet" href="store.css">
+<script type="application/ld+json">@structured</script><script defer src="store.js"></script></head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="./"><i>✦</i> Wonderpost</a><nav><a href="#build">Make a gift</a><a href="#questions">FAQ</a></nav><span class="badge">Private preview</span></div></header>
+<main>
+<div class="hero"><div class="wrap intro">
+<div class="copy"><div class="eyebrow">NORTH POLE POST &nbsp; / &nbsp; CHRISTMAS 2026</div>
+<h1>A Santa video call<br><em>just for them.</em></h1>
+<p>Let them answer Santa’s call, then open a personal letter to keep. A prerecorded surprise, right in your browser.</p>
+<a class="cta" href="#build">Create a gift · $4.99</a></div>
+<div class="photo"><img src="santa.webp" fetchpriority="high" alt="Santa writing a Christmas letter in his workshop" width="1400" height="933">
+<button id="sample"><span class="play"></span>Play Mia’s sample <small>20s</small></button></div>
+</div></div>
+<section id="build" class="wrap">
+<div class="eyebrow">01 &nbsp; / &nbsp; CHOOSE A GIFT</div><h2>Who’s on Santa’s list?</h2>
+<div id="plans" role="group" aria-label="Gift options">
+<button data-plan="single" aria-pressed="true"><strong>One child</strong><b>$4.99</b><small>1 video + 1 printable letter</small></button>
+<button data-plan="family" aria-pressed="false"><strong>Family set</strong><b>$7.99</b><small>2 videos + 2 letters <mark>Save $1.99</mark></small></button>
+<button data-plan="custom" aria-pressed="false"><strong>Custom</strong><b>From $9.99</b><small>A new name or your own script</small></button>
+</div>
+<p class="hint">Test prices in USD · No payment or email · Please use fictional details.</p>
+<div class="grid">
+<div>
+<div class="eyebrow">02 &nbsp; / &nbsp; PERSONALIZE</div><h2 id="heading">Make it theirs</h2>
+<div id="tabs" hidden><button id="first">Child 1</button><button id="second">Child 2</button></div>
+<label for="stock" id="stockLabel">First name</label><select id="stock"></select>
+<button class="link" id="missing">Can’t find their name? Request a custom gift</button>
+<div id="special" hidden>
+<label for="personal">Custom first name</label><input id="personal" maxlength="14" placeholder="e.g. Sophia" autocomplete="off">
+<label for="script">What should Santa say? <small>Optional</small></label><textarea id="script" placeholder="I’m so proud of the way you helped your little sister." maxlength="140" rows="3"></textarea>
+<small>Up to 140 characters. A custom request needs a quote before recording.</small></div>
+<label for="moment" id="sceneLabel">Santa’s message</label><select id="moment"></select>
+<label id="confirmEve" hidden><input type="checkbox" id="eve"> We’ll play this on December 24.</label>
+<div class="speech"><div class="eyebrow" id="voiceLabel">IN THE VIDEO</div><p id="voice"></p></div>
+<label for="note">A note from home <small>Optional</small></label>
+<textarea rows="2" id="note" placeholder="Emma helped set the table every evening." maxlength="80" autocomplete="off"></textarea>
+<small>One short English sentence, quoted in the letter only. No school, address or contact details.</small>
+<p id="problem" role="alert"></p>
+</div>
+<div class="paper"><div class="eyebrow">YOUR LETTER FROM SANTA</div>
+<button id="mini" aria-label="Open full letter"></button><button class="link" id="zoom">View full letter &amp; print</button></div>
+</div>
+<div class="checkout"><div><small id="totalLabel">One child · One-time price</small><b id="price">$4.99</b></div><button class="cta" id="review">Review test order</button></div>
+</section>
+<section id="questions" class="wrap"><div class="eyebrow">BEFORE YOU DECIDE</div><h2>Questions from parents</h2>@questions</section>
+</main>
+<footer>Wonderpost &nbsp; ✦ &nbsp; Sample orders only. Nothing is charged.</footer>
+<dialog id="panel" aria-labelledby="title"><button class="x" aria-label="Close" id="close">×</button>
+<div id="body"></div></dialog>
+<dialog id="theater" aria-label="Simulated Santa call"><button class="x" aria-label="Exit call" id="exit">×</button></dialog>
+</body></html>

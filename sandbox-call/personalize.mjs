@@ -92,8 +92,14 @@ function quoteLines(note) {
   return best
 }
 
-export function compose({name,moment,note='',christmasEve=false}){
-  if(!['Mia','Avery','Oliver','Emma','Noah','Olivia','Liam'].includes(name) ||
+export function compose(order){
+  if(!['Mia','Avery','Oliver','Emma','Noah','Olivia','Liam'].includes(order.name)) throw Error('Unknown name or scene.')
+  return composeCustom(order)
+}
+
+export function composeCustom({name,moment,note='',christmasEve=false}){
+  if(typeof name!=='string'||name.length>14||!/^\p{L}+(?:['’ -]\p{L}+)*$/u.test(name)) throw Error('Enter a first name using up to 14 letters.')
+  if(
      typeof moment!=='string'||!Object.hasOwn(themes,moment)) throw Error('Unknown name or scene.')
   if(moment==='eve'&&christmasEve!==true) throw Error('Confirm the family will play this on December 24.')
   const theme=themes[moment]

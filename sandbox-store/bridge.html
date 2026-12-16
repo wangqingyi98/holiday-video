@@ -1,0 +1,23 @@
+<script>
+function exitSample(){parent.postMessage('close-sample',location.origin)}
+$('inbox').onclick=exitSample
+window.addEventListener('message',event=>{
+  if(event.source!==parent||event.origin!==location.origin||event.data?.type!=='proof')return
+  document.querySelector('#home h1').textContent='Sample for '+event.data.sample
+  document.querySelector('#wait p').textContent='Get ready to answer'
+  document.querySelector('#end h1').textContent='Merry Christmas, '+event.data.name+'!'
+  const doc=new DOMParser().parseFromString(event.data.svg,'image/svg+xml')
+  if(doc.documentElement.localName==='svg'){
+    $('letter').replaceChildren(document.importNode(doc.documentElement,true))
+    const observer=new ResizeObserver(()=>{
+      for(const t of $('letter').querySelectorAll('text')){
+        const width=t.getComputedTextLength()
+        if(width>590)t.setAttribute('font-size',Math.floor(+t.getAttribute('font-size')*590/width))
+      }
+    })
+    observer.observe($('letter'))
+  }
+})
+if(parent===window)location.replace('./')
+else parent.postMessage('ready',location.origin)
+</script>

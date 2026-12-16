@@ -28,7 +28,7 @@ const samples={
     'wasn’t the snowman’s smile.','It was getting to make something',
     'together, one snowball at a time.'],closing:'That’s Christmas magic, Avery!'}
 }
-function page(sample,src){
+export function page(sample,src){
   const {name}=sample
   return extra.replace('@style',style).replace('@shell',shell)
     .replace('@dialler',dialler.replace('Avery',name))
