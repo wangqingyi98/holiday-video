@@ -19,7 +19,7 @@ const cli=(args,input)=>{
 const [cmd,label]=process.argv.slice(2);
 if(!/^[a-z0-9-]{2,32}$/.test(label||''))throw Error('Use a short rehearsal label');
 const path=dir+'trial-'+label+'.json';
-if(cmd==='prepare'&&!existsSync(path)){
+if(['prepare','invite'].includes(cmd)&&!existsSync(path)){
  writeFileSync(path,JSON.stringify({id:randomUUID(),invite:randomBytes(16).toString('hex'),ticket:randomBytes(32).toString('hex')}),{flag:'wx'});
 }
 const {id,invite,ticket}=read(path);
@@ -30,7 +30,10 @@ async function expect(r,status=200){
 }
 const auth={'X-Ticket-Hash':hash(ticket)};
 const download=f=>fetch(origin+'/d/'+ticket+'/'+f,{redirect:'error'});
-if(cmd==='prepare'){
+if(cmd==='invite'){
+  await expect(await call('invite',JSON.stringify({invite:hash(invite)})),204);
+  console.log('Private invitation ready. No checkout created.');
+}else if(cmd==='prepare'){
  const who=cli(['whoami']);
  if(!who.environmentVerified||who.actualEnvironment!=='test')throw Error('test required');
  const p=cli(['products','get',config.product,'--type','onetime','--store-id',config.store]);

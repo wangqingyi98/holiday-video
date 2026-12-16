@@ -2,7 +2,7 @@ import {initShop,shop} from './shop.mjs';
 import { DurableObject } from 'cloudflare:workers';
 import { verifyWebhook } from '@waffo/pancake-ts';
 import { timingSafeEqual, createHash } from 'node:crypto';
-import { receipt } from '../lib/sandbox-receipt.mjs';
+import { paymentChange, saveChange, testCheckout } from './checkout.mjs';
 
 export class Inbox extends DurableObject {
   constructor(ctx, env) {
@@ -14,21 +14,20 @@ export class Inbox extends DurableObject {
   async fetch(req){
     if(req.method==='POST' && new URL(req.url).pathname.startsWith('/admin/') && !(await this.ctx.storage.getAlarm()))
       await this.ctx.storage.setAlarm(Date.now()+3600000);
-    return shop(req,this.sql,this.ctx);
+    return shop(req,this.sql,this.ctx,testCheckout(this.env));
   }
   async alarm(){
     this.sql.exec('DELETE FROM chunks WHERE id IN (SELECT id FROM gifts WHERE COALESCE(expires,until+604800)<=unixepoch())');
+    this.sql.exec('DELETE FROM trials WHERE id IN (SELECT id FROM gifts WHERE COALESCE(expires,until+604800)<=unixepoch())');
     this.sql.exec('DELETE FROM gifts WHERE COALESCE(expires,until+604800)<=unixepoch()');
     if(this.sql.exec('SELECT id FROM gifts LIMIT 1').toArray().length)
       await this.ctx.storage.setAlarm(Date.now()+3600000);
   }
   save(r){
-    this.sql.exec('INSERT OR IGNORE INTO receipts VALUES(?,?,?,?,unixepoch())',r.preview,r.order,r.payment,r.event);
-    const row=this.find(r.preview);
-    return row?.ord===r.order && row.payment===r.payment;
+    return saveChange(this.sql,r);
   }
   find(id){
-    return this.sql.exec('SELECT * FROM receipts WHERE preview=?',id).toArray()[0]??null;
+    return this.sql.exec('SELECT * FROM receipts WHERE preview=? AND NOT EXISTS (SELECT 1 FROM reversals WHERE id=preview AND reversals.ord=receipts.ord)',id).toArray()[0]??null;
   }
 }
 
@@ -49,7 +48,7 @@ export default {
       const row=await inbox().find(id);
       return row?respond(200,JSON.stringify(row)):respond(404);
     }
-    if(/^\/(?:gift|order|buy|invite\/[a-f0-9]{32}|d\/[a-f0-9]{64}\/(?:video.mp4|certificate.pdf))$/.test(path))return inbox().fetch(req);
+    if(/^\/(?:gift|order|buy|confirm|cancel|invite\/[a-f0-9]{32}|d\/[a-f0-9]{64}\/(?:video.mp4|certificate.pdf))$/.test(path))return inbox().fetch(req);
     if(path!=='/waffo'||req.method!=='POST')return respond(404);
     const sig=req.headers.get('X-Waffo-Signature');
     if(!sig || sig.length>2048 || !req.body)return respond(400);
@@ -66,7 +65,7 @@ export default {
       verifyWebhook(raw,sig,{environment:'test'});
       event=JSON.parse(raw);
     }catch{return respond(400)}
-    const r=receipt(event,env.STORE,env.PRODUCT,env.TITLE);
+    const r=paymentChange(event,env);
     if(!r)return respond(422);
     return respond(await inbox().save(r)?204:409);
   }
