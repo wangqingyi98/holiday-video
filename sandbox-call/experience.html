@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>@name’s Christmas surprise · Wonderpost</title>
+@style
+section{overflow:auto;gap:12px}section>*{flex-shrink:0}
+#mail{justify-content:center;padding:24px;background:radial-gradient(ellipse at top,#286354,transparent)}
+.paper{background:#fff9ea;color:#163c34;width:100%;border-radius:6px;outline:1px solid #ccaa6c;outline-offset:-9px;padding:34px 24px}
+.paper p{color:#426259}.paper b{color:#9f3830}.paper h1{font-size:clamp(34px,5.7vh,46px)}
+.paper .primary{color:white}.paper a{color:#15483d;display:inline-block;font:600 14px system-ui;padding:12px}
+#end{justify-content:center;gap:4vh}#gift{border-radius:0;position:relative;padding:0;margin:6px 0;color:#173e36}
+.envelope{width:min(62vw,242px);aspect-ratio:1.7;background:#e6c993;display:block;position:relative;border-radius:5px;box-shadow:0 14px 30px #001a1a73;perspective:750px}
+.envelope::before,.flap{content:"";position:absolute;inset:0;background:#fff0cb;clip-path:polygon(0 0,50% 61%,100% 0,100% 100%,0 100%)}
+.flap{background:#fae1a9;transform-origin:top;clip-path:polygon(0 0,100% 0,50% 64%);transition:transform .45s}
+.seal{position:absolute;top:54%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:100%;background:#a62e2d;color:#ffdc96;line-height:48px;font:italic 30px/48px Georgia;box-shadow:0 2px 6px #63231977,inset 0 0 0 4px #bf4437,inset 0 0 0 5px #842623}
+.open .flap{transform:rotateX(175deg)}.open .seal{opacity:0}
+#gift strong{display:block;margin-top:18px;color:#ffe4a9;font:italic 21px Georgia}
+#giftpage{justify-content:center;padding:14px 10px}
+#letter{width:min(100%,calc((100dvh - 146px)*.714));min-width:235px;box-shadow:0 12px 34px #0005}
+#letter svg{display:block;width:100%;fill:initial}
+#giftpage .primary{margin:0}#home h1{font-size:clamp(31px,6vh,50px)}
+@media(prefers-reduced-motion:no-preference){#letter{animation:rise .55s ease-out}@keyframes rise{from{opacity:0;transform:translateY(80px) scale(.8)}}}
+@media(max-height:670px){#home,#end,#mail{padding:14px;gap:6px}#home p{margin:4px}#end h1{font-size:32px}.envelope{width:175px}.paper{padding:22px}}
+@media(max-height:480px){section,#home,#end,#mail,#giftpage{justify-content:flex-start}}
+@page{size:5in 7in;margin:0}
+@media print{body,main,#giftpage,#giftpage[hidden],#letter{display:block!important;position:static;width:5in;height:7in;max-height:none;min-height:0;padding:0;margin:0;border-radius:0;overflow:visible;box-shadow:none;animation:none}main>:not(#giftpage),#giftpage footer{display:none!important}}
+</style></head><body>
+@shell
+<section id="mail">
+  <b>WONDERPOST · TEST EMAIL</b>
+  <div class="paper"><b>✦　NORTH POLE POST　✦</b>
+    <h1>@name’s Christmas<br>surprise is ready!</h1>
+    <p>Santa has a video message and a letter just for @name.</p>
+    <button class="primary" id="setup">Set up @name’s Santa call</button>
+    <a id="download" download="@name-Santa.mp4">Save video</a>
+    <button id="read">Read letter</button>
+  </div><small>Sample order · No payment or email sent</small>
+</section>
+<section id="home" hidden>
+  <button id="inbox">‹ Back to gift</button>
+  <header><img class="portrait" alt="Santa"><h1>A call for @name</h1><b>FROM THE NORTH POLE</b></header>
+  <footer><p>When should the phone ring?</p><div class="options">
+    <button aria-pressed="false" data-s="0">Now</button>
+    <button aria-pressed="true" data-s="10">10 sec</button>
+    <button aria-pressed="false" data-s="30">30 sec</button>
+  </div><button class="primary" id="start">Start the surprise</button>
+  <button id="preview">▷　Preview video only</button><br>
+  <small>Keep this page open with the sound on.<br>Simulated call · No camera or microphone</small></footer>
+</section>
+@dialler
+<section id="end" hidden><b>✦　NORTH POLE POST　✦</b>
+  <h1>Merry Christmas,<br>@name!</h1>
+  <button id="gift"><span aria-hidden="true" class="envelope"><span class="flap"></span><span class="seal">S</span></span><strong>Open your letter from Santa</strong></button>
+  <footer><button class="primary" id="again">Replay video</button><button class="back">Set up another call</button></footer>
+</section>
+<section id="giftpage" hidden>
+  <div id="letter">@letter</div>
+  <footer><button class="primary" id="print">Print or save as PDF</button><button id="closeCard">Back to gift</button></footer>
+</section></main>
+<script>
+@player
+v.src='@video'
+$('download').href=v.src
+$('setup').onclick=()=>page('home')
+$('inbox').onclick=()=>page('mail')
+$('preview').onclick=()=>{play();v.onended=$('hang').onclick=()=>page('home')}
+function finish(){page('end')}
+$('answer').onclick=()=>{v.onended=$('hang').onclick=finish;play()}
+$('resume').onclick=()=>{
+  if(v.error)v.load()
+  v.play().catch(()=>{$('resume').hidden=false})
+}
+function openCard(back){
+  $('closeCard').textContent=back==='mail'?'Back to gift':'Back to call summary'
+  $('closeCard').onclick=()=>page(back)
+  page('giftpage')
+}
+$('read').onclick=()=>openCard('mail')
+$('gift').onclick=()=>{
+  const gift=$('gift')
+  gift.disabled=true
+  gift.classList.add('open')
+  setTimeout(()=>{
+    gift.disabled=false
+    gift.classList.remove('open')
+    if(!$('end').hidden)openCard('end')
+  },matchMedia('(prefers-reduced-motion: reduce)').matches?0:460)
+}
+$('print').onclick=()=>window.print()
+</script></body></html>
