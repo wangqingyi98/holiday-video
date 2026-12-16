@@ -24,7 +24,7 @@ function same(a,b){
   return typeof a==='string'&&typeof b==='string'&&b.length>=20&&Buffer.byteLength(a)===Buffer.byteLength(b)&&
     timingSafeEqual(Buffer.from(a),Buffer.from(b))
 }
-export function localServer({root,book,gateway,usingInventory=false,deskCode,openings=false}){
+export function localServer({root,book,gateway,link,usingInventory=false,deskCode,openings=false}){
   const session=randomBytes(32).toString('hex')
   const server=createServer(async(req,res)=>{
     const host='127.0.0.1:'+req.socket.localPort
@@ -57,7 +57,12 @@ export function localServer({root,book,gateway,usingInventory=false,deskCode,ope
           const cookie=req.headers.cookie?.match(/(?:^|; *)wp_desk=([a-f0-9]{64})(?:;|$)/)?.[1]
           if(!same(cookie,session))return send(401)
           const {action,id,version,amount}=body
-          if(action==='list')return json(200,{rows:book.summaries()})
+          if(link){
+            if(!['list','detail','approve','hold','resume','retry'].includes(action))return send(403)
+            if(action==='list')await link.pull()
+            else if(!await link.refresh(id))return send(503)
+          }
+          if(action==='list')return json(200,{rows:book.summaries(),...(link?{network:link.report()}: {})})
           if(action==='detail')return json(200,book.detail(id))
           if(action==='example'){
             const o=book.reserve(example(body.kind,body.key))
@@ -71,8 +76,10 @@ export function localServer({root,book,gateway,usingInventory=false,deskCode,ope
           try{book.act(id,action,version,amount,o=>gateway.signed(gateway.event(o,true)))}
           catch{return send(409)}
           await book.processOne(id)
+          if(link && !await link.refresh(id))return send(503)
           return json(200,book.detail(id))
         }
+        if(link)return send(404)
         if(req.url==='/flow/orders'){
           if(Array.isArray(body.items)&&body.plan!=='custom')for(const item of body.items){
             if(item&&item.confirmed===undefined&&(usingInventory||openings||['Mia','Avery'].includes(item.name)))item.confirmed=false
@@ -99,6 +106,11 @@ export function localServer({root,book,gateway,usingInventory=false,deskCode,ope
       if(deskCode&&/^\/desk(?:\/|\.html|\.js|\.css)?$/.test(req.url)){
         const ext=req.url.endsWith('.js')?'js':req.url.endsWith('.css')?'css':'html'
         let data=readFileSync(new URL('desk/desk.'+ext,import.meta.url),'utf8')
+        if(link&&ext==='html')data=data.replace('<html ','<html data-linked="true" ')
+          .replace('私有沙盒','Waffo 联网测试').replace('只处理模拟订单，不收款，不发送邮件。','正在同步测试订单，未启用发信。')
+          .replace('.wonderpost/flow 目录','.wonderpost/flow/linked-code.txt 中')
+          .replace('id="new"','id="new" hidden').replace('id="shop"','id="shop" hidden')
+          .replace('id="emptyAction"','id="emptyAction" hidden')
         if(ext==='html')data=data.replace('href="/shop/"','href="/"').replace('私有沙盒','本机沙盒')
         if(ext==='js'&&usingInventory)data=data.replace('Emma · 缺片拦截','Emma · 验证库存')
           .replace('缺少同名视频时整单暂停','用家中素材核对 Emma 的视频和信件')
@@ -106,6 +118,7 @@ export function localServer({root,book,gateway,usingInventory=false,deskCode,ope
       }
       const gift=req.url.match(/^\/gift\/([a-f0-9]{64})\/(video.mp4|letter.pdf)?$/)
       if(gift){
+        if(link && !await link.valid(gift[1]))return send(404)
         const result=book.download(gift[1])
         if(!result)return send(404)
         const {item,pdf,video,sample}=result
@@ -120,6 +133,7 @@ export function localServer({root,book,gateway,usingInventory=false,deskCode,ope
           }}).observe(document.getElementById('letter'))</script></body>`)
         return send(200,html,content.html)
       }
+      if(link)return send(404)
       if(req.url==='/flow-client.js')return send(200,bridge,content.js)
       const file=req.url==='/'?'index.html':req.url.slice(1)
       if(!/^(?:index\.html|store\.(?:css|js)|santa\.webp|(?:mia|avery|olivia|noah|liam|oliver|emma)\.(?:html|mp4))$/.test(file))return send(404)

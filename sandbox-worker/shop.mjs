@@ -54,6 +54,13 @@ export async function shop(req,sql,ctx,checkout,manifest=hashes){
   }
   const g=one('SELECT * FROM gifts WHERE id=?',id);
   if(!g)return reply();
+  if(path==='/admin/snapshot'){
+   const t=trial(id);
+   if(!t || !t.started)return reply(409);
+   const r=one('SELECT * FROM receipts WHERE preview=?',id);
+   return json({id,name:g.name,moment:g.moment,email:t.recipient,started:t.started,
+    released:!!g.ticket,receipt:r||null,refunded:!!r&&!paid(id),needsSigning:!r&&!g.checkout&&now<g.until});
+  }
   if(path==='/admin/signing'){
    const t=trial(id);
    if(checkout || !t?.started || t.revoked || !g.name || !t.recipient ||
@@ -82,7 +89,13 @@ export async function shop(req,sql,ctx,checkout,manifest=hashes){
    if(!Object.hasOwn(expected,f)||g.ticket)return reply(409);
    const bytes=new Uint8Array(await req.arrayBuffer());
    if(!paid(id))return reply(409);
-   if(bytes.length>15000000||digest(bytes)!==expected[f])return reply(422);
+   const stamp=req.headers.get('X-Letter-SHA256');
+   if(stamp!==null){
+    // Only the authenticated desk can stage a freshly rendered letter for this exact selection.
+    if(!trial(id) || f!=='certificate.pdf' || bytes.length>2000000 ||
+       req.headers.get('X-Selection')!==g.name+'-'+g.moment ||
+       digest(bytes)!==stamp || new TextDecoder().decode(bytes.slice(0,5))!=='%PDF-')return reply(422);
+   }else if(bytes.length>15000000||digest(bytes)!==expected[f])return reply(422);
    ctx.storage.transactionSync(()=>{
     if(one('SELECT ticket FROM gifts WHERE id=?',id)?.ticket)throw Error('Already released');
     sql.exec('DELETE FROM chunks WHERE id=? AND file=?',id,f);

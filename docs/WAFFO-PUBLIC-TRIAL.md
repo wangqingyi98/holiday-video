@@ -1,5 +1,21 @@
 # 公网沙盒验收 · 2026-12-16
 
+## 12 月 16 日 22:27 · 联网订单工作台
+
+本机工作台使用单独的 linked.sqlite。公网只有邀请制测试 Worker，签名私钥保留在本机。未连接生产商户、未推送正式站、未启用发信。公司电脑可阅读记录，不能直接使用家中本机地址。
+
+- 新样例 Avery / brave 在确认选择后自动触发本机签名。Waffo 内置 Visa 成功模拟器支付 4.99 美元。工作台历史依次为 pending、review、queued、working、ready、refunded。核对抽帧后通过本机工作台的审核接口放行。
+- 审核后从库存取 MP4，生成一页 Dear Avery 新信件。公网 MP4 与库存一致，PDF 与本机工作台一致且不同于旧证书。测试链接只用于校验，未发邮件。模拟退款编号对应唯一 succeeded 记录。公网两个原链接均返回 404，本机撤销入口，重启后状态保留。Oliver 未付款，Mia 已退款。
+- 仍需验证真实邮件投递回执、异常补发及商用授权。家庭和深度定制未接联网支付。新的本机工作台不同于已发布的私有手机演示。测试服务按订单签名回调放行，未在工作台提供退款按钮。
+
+### 家用机重启与新测试
+
+PowerShell 7 从仓库根运行。按 FLOW-1216.md 设置 CHROME、PLAYWRIGHT_MODULE 和真实 REVIEW_DIR。先用 node sandbox-worker/rehearse.mjs invite LABEL 创建独立邀请。启动 node sandbox-flow/run-linked.mjs LABEL，可在后面追加其他标签，以空格分开。用另一终端运行 node sandbox-worker/rehearse.mjs open LABEL，按提示打开一次性入口。只用虚构 example.com 邮箱及内置模拟器。无需再手动运行签名脚本。
+
+工作台 http://127.0.0.1:4182/desk 仅限本机，操作码见 .wonderpost/flow/linked-code.txt。每次启动更新，四小时后自动退出，也可 Ctrl+C。仅同步启动时指定的标签，其他历史记录不可操作。每 15 秒轮询，刷新列表时也会同步。网络失败时禁止本地下载。签名结果不明时先核对 Waffo 后台，勿重复建单。已备好表示本地生成完毕，公网结果看同步提示。审核通过会把当前测试视频和动态信件上传到独立沙盒，勿使用真实资料。
+
+回归命令为 node --test sandbox-flow/linked.test.mjs sandbox-flow/desk/service.test.mjs sandbox-flow/ledger.test.mjs sandbox-worker/checkout.test.mjs sandbox-worker/shop.test.mjs
+
 ## 2026-12-16 晚 · 单人订单联网验收
 
 只更新了独立沙盒 Worker。Waffo 测试店在原回调地址保留 order.completed 并增加 refund.succeeded。私钥只在本机以当前 Windows 用户的 DPAPI 加密，测试密钥不托管，未上传到 Worker 或 Git。正式网站、支付和域名均未动。

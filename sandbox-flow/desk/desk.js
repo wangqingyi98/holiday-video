@@ -64,7 +64,7 @@ function draw(){
   if(!rows.length){
     const filtered=orders.length||value!=='all'||q
     $('emptyTitle').textContent=filtered?'没有匹配的订单':'还没有测试订单'
-    $('emptyText').textContent=filtered?'试试清空名字和状态筛选。':'试试自动交付、留言审核、缺片拦截和定制报价。'
+    $('emptyText').textContent=filtered?'试试清空名字和状态筛选。':document.documentElement.dataset.linked?'等待邀请订单确认。':'试试自动交付、留言审核、缺片拦截和定制报价。'
     $('emptyAction').textContent=filtered?'清除筛选':'创建四笔样例'
     $('emptyAction').onclick=filtered?()=>{$('q').value='';select('all')}:()=>runExamples(['family','quote','inventory','review'])
   }
@@ -75,6 +75,11 @@ async function refresh(){
   $('reload').disabled=true
   try{
     const data=await api('list')
+    if(data.network){
+      const {errors,waiting,published,lastSync}=data.network
+      $('scope').textContent='同步于 '+new Date(lastSync).toLocaleTimeString('zh-CN')+' · 公网已放行 '+published+' 单 · 等待确认 '+waiting+' 单 · 不发邮件。'+
+        (errors?' 有 '+errors+' 单同步异常，已备好仅代表本机状态。':'')
+    }
     if(requestId!==rid)return
     orders=data.rows
     $('board').hidden=$('login').hidden===false
@@ -190,7 +195,7 @@ function show(o){
     })
   }
   if(o.state==='review'){
-    act('approve','审核通过并交付','将检查库存并生成贺卡，结果只会进入测试收件箱。')
+    act('approve','审核通过并交付',document.documentElement.dataset.linked?'通过后将生成新贺卡，并把视频和 PDF 上传到独立公网测试服务。不会发送邮件。':'将检查库存并生成贺卡，结果只会进入测试收件箱。')
     act('hold','暂缓','停止交付，保留家长原文。',false,true)
   }
   if(o.state==='held')act('resume','重新审核','返回待审核列表，不会自动交付。')
@@ -198,7 +203,7 @@ function show(o){
   if(o.state==='quote')act('quote','保存报价','')
   if(o.state==='quoted')act('reopen','修改报价','撤下现有测试报价，回到待报价。')
   if(['working','queued','retry'].includes(o.state))button(bar,'刷新状态','primary',async()=>{await refresh();await detail(o.id)})
-  if(o.paid&&!['expired','refunded'].includes(o.state))act('refund','模拟退款','撤销整单链接。此操作无法撤销，不涉及资金。',true,true)
+  if(!document.documentElement.dataset.linked&&o.paid&&!['expired','refunded'].includes(o.state))act('refund','模拟退款','撤销整单链接。此操作无法撤销，不涉及资金。',true,true)
   const history=el(content,'details','')
   el(history,'summary','处理记录 · 当前批次尝试 '+o.attempts+' 次')
   const list=el(history,'ol','')
@@ -249,7 +254,7 @@ $('rules').onclick=()=>{
     ['普通单自动处理','模拟付款后校验同名视频，再按本单内容生成 PDF。家庭两份必须一起通过。'],
     ['留言和读音待审','家长自由留言或未确认读音时需人工核对。定制只保存询价和报价。'],
     ['失败时怎么处理','缺片立即暂停。贺卡生成最多尝试三次，失败后由你重试。刷新列表会接手中断的任务。'],
-    ['私有测试范围','仅测试收件箱。礼物链接七天有效，模拟退款立即撤销。请勿使用真实儿童资料。']
+    document.documentElement.dataset.linked?['联网测试范围','仅使用虚构资料。审核通过后上传至独立沙盒，退款由 Waffo 回调确认。']:['私有测试范围','仅测试收件箱。礼物链接七天有效，模拟退款立即撤销。请勿使用真实儿童资料。']
   ]){el(content,'h3',title);el(content,'p',desc,'sub')}
 }
 $('filter').onchange=draw

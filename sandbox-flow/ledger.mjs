@@ -10,7 +10,7 @@ export const digest=data=>createHash('sha256').update(data).digest('hex')
 const token=()=>randomBytes(32).toString('hex')
 const requireOk=(ok,message='Invalid request')=>{if(!ok)throw Error(message)}
 // One SQLite ledger for the isolated rehearsal. No mail transport or production credentials.
-export function ledger({file=':memory:',products,store,publicKey,stock,render,clock=()=>Date.now()}){
+export function ledger({file=':memory:',linked=false,products,store,publicKey,stock,render,clock=()=>Date.now()}){
   const db=new DatabaseSync(file)
   db.exec(`PRAGMA foreign_keys=ON; PRAGMA busy_timeout=4000;
     CREATE TABLE IF NOT EXISTS orders(
@@ -55,7 +55,29 @@ export function ledger({file=':memory:',products,store,publicKey,stock,render,cl
       return get(id)
     })
   }
+  // Internal import only. Never expose this method through browser routes.
+  function reconcile({id,name,moment,email,started,receipt:r,refunded}){
+    requireOk(linked && !publicKey && Number.isSafeInteger(started) && started>0 && typeof refunded==='boolean')
+    const data=priceOrder({key:id,plan:'single',email,items:[{name,moment}]})
+    requireOk(!refunded||r)
+    if(r)requireOk(r.preview===id && ref(r.ord)&&ref(r.payment)&&ref(r.event))
+    return atomic(()=>{
+      const body=JSON.stringify(data)
+      exec('INSERT OR IGNORE INTO orders(id,request,body,state,created) VALUES(?,?,?,?,?)',id,id,body,'pending',started*1000)
+      const o=get(id)
+      requireOk(o.body===body && o.created===started*1000)
+      if(o.ord)requireOk(r && o.ord===r.ord && o.payment===r.payment && o.event===r.event)
+      if(r&&!o.ord)exec("UPDATE orders SET ord=?,payment=?,event=?,state='review' WHERE id=?",r.ord,r.payment,r.event,id)
+      if(refunded){
+        exec("UPDATE orders SET state='refunded',lease=NULL WHERE id=?",id)
+        exec('DELETE FROM outbox WHERE id=?',id)
+        exec('DELETE FROM assets WHERE id=?',id)
+      }
+      return status(id)
+    })
+  }
   function webhook(raw,signature){
+    requireOk(!linked)
     requireOk(publicKey&&typeof raw==='string'&&raw.length<=262144&&signature)
     verifyWebhook(raw,signature,{publicKey})
     const event=JSON.parse(raw), d=event.data
@@ -193,7 +215,7 @@ export function ledger({file=':memory:',products,store,publicKey,stock,render,cl
       exec('DELETE FROM assets WHERE expires<=?',now)
     })
   }
-  return {get,reserve,webhook,approve,retry,processOne,drain,status,download,act,prune,
+  return {get,reserve,reconcile,webhook,approve,retry,processOne,drain,status,download,act,prune,
     detail:id=>describe(profile(id)),
     summaries:()=>db.prepare('SELECT id FROM orders ORDER BY created DESC,rowid DESC LIMIT 500').all().map(({id})=>publicSummary(profile(id))),
     list:()=>db.prepare('SELECT id,state,fault,attempts FROM orders ORDER BY created DESC LIMIT 50').all(),
