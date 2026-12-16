@@ -138,7 +138,11 @@ function setup(event){
     dot.style.cssText='left:'+Math.random()*100+'%;top:'+Math.random()*100+'%;width:'+(1+Math.random()*2)+'px;aspect-ratio:1;opacity:'+Math.random()
     $('snow').append(dot)
   }
-  movie.src='clips/'+name.toLowerCase()+'.mp4'
+  const moment=event.data.moment
+  const full=name==='Mia'&&moment==='help'?'samples/mia-help.mp4':
+    name==='Avery'&&moment==='brave'?'samples/avery-brave.mp4':null
+  $('recordingLength').textContent=full?'35-second full video':'10-second name preview'
+  movie.src=full||'clips/'+name.toLowerCase()+'.mp4'
   $('loading').hidden=true
   page('home')
 }

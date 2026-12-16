@@ -1,5 +1,10 @@
 'use strict'
-const clipNames=giftNames,clipSeconds=10
+const clipNames=giftNames
+const fullSamples=[
+  {name:'Mia',moment:'help',src:'samples/mia-help.mp4',caption:'Helping at home'},
+  {name:'Avery',moment:'brave',src:'samples/avery-brave.mp4',caption:'Trying something new'}
+]
+const fullFor=k=>fullSamples.find(f=>f.name===k.name&&f.moment===k.moment)
 const $=id=>document.getElementById(id)
 const plans={single:['One child','$4.99'],family:['Family set','$7.99'],custom:['Custom request','From $9.99']}
 const kid=(name,moment)=>({name,moment,note:'',script:'',christmasEve:false})
@@ -41,19 +46,20 @@ giftMessages.forEach(m=>$('moment').add(new Option(m.label,m.id)))
 function refresh(){
   const k=active()
   $('confirmEve').hidden=k.moment!=='eve'
-  $('voiceLabel').textContent=isCustom()?'REQUESTED SCRIPT · NOT RECORDED':'PLANNED VIDEO SCRIPT'
+  $('voiceLabel').textContent=isCustom()?'REQUESTED SCRIPT · NOT RECORDED':'VIDEO SCRIPT'
   $('voice').textContent=previewText(k)
   const clip=sampleFor(k)
-  $('sample').hidden=$('hear').hidden=!clip
+  $('sample').hidden=false
+  $('hear').hidden=!clip
   $('noAudio').hidden=!!clip||isCustom()
   $('noAudio').textContent='No recording for this name yet. You can preview the letter.'
   $('ear').hidden=!clip||isCustom()
   $('heard').textContent=k.confirmed===true?'You confirmed how Santa says '+k.name+'.':'Check the pronunciation with sound on.'
-  $('heroLabel').textContent=clip?'Play '+clip+'’s sample · '+clipSeconds+'s':''
-  $('hear').textContent=clip?'Hear Santa say '+clip+' · '+clipSeconds+'s free':''
-  $('trial').textContent=clip?'Try the call & letter free':'Preview the letter free'
+  $('hear').textContent=clip?'Check how Santa says '+clip+' · 10s':''
+  const full=clip&&fullFor(k)
+  $('trial').textContent=full?'Play full call & letter · 35s':clip?'Try the name preview · 10s':'Preview the letter free'
   $('try').textContent=clip?'Try a free call & letter':'Try a free letter'
-  $('trialHint').textContent=clip?clipSeconds+'-second opening for '+clip+'. The full scene isn’t in this clip. Your note appears only in the letter.':'Custom previews show the letter only. Your draft stays in this tab.'
+  $('trialHint').textContent=full?'Full sample for '+clip+'. Your note appears only in the letter.':clip?'A short name check for '+clip+'. Watch a full 35-second example for Mia or Avery above.':'Custom previews show the letter only. Your draft stays in this tab.'
   $('problem').textContent=''
   $('mini').replaceChildren()
   try{
@@ -77,7 +83,7 @@ function select(p,i=0){
   $('second').setAttribute('aria-pressed',i===1)
   $('stock').hidden=$('stockLabel').hidden=$('missing').hidden=isCustom()
   $('special').hidden=!isCustom()
-  $('heading').textContent=isCustom()?'Your custom request':p==='family'?'Gift '+(i+1)+' of 2':'Make it theirs'
+  $('heading').textContent=isCustom()?'Your custom request':p==='family'?'Gift '+(i+1)+' of 2':'Make a call for your child'
   $('stock').value=k.name
   $('personal').value=custom.name
   $('pronunciation').value=custom.pronunciation||''
@@ -88,11 +94,15 @@ function select(p,i=0){
   $('sceneLabel').textContent=isCustom()?'Letter theme & default script':'Santa’s message'
   $('eve').checked=k.christmasEve
   $('price').textContent=plans[p][1]
-  $('totalLabel').textContent=plans[p][0]+' · Planned price'
+  $('totalLabel').textContent=plans[p][0]+(p==='custom'?' · By quote':' · One-time price')
   $('review').textContent=p==='family'&&!i?'Next child':isCustom()?'Review draft':'Review gift'
   refresh()
 }
-document.querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>select(b.dataset.plan))
+document.querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>{
+  if(plan===b.dataset.plan)return
+  select(b.dataset.plan)
+  if(plan!=='single')focusForm()
+})
 $('first').onclick=()=>select('family',0)
 $('second').onclick=()=>select('family',1)
 $('missing').onclick=()=>{select('custom');$('personal').focus()}
@@ -166,6 +176,34 @@ function report(msg){
   $('problem').textContent=msg
   $('problem').scrollIntoView({block:'center'})
 }
+// These catalog codes are also used by fulfillment/gift_pick.py. Never put free text in an order URL.
+const nameCodes={Mia:1,Avery:2,Oliver:3,Emma:4,Noah:5,Olivia:6,Liam:7}
+const sceneCodes={help:1,tidy:2,brave:3,effort:4,eve:5,turns:6}
+function catalogCode(k){
+  const name=nameCodes[k.name],message=sceneCodes[k.moment]
+  if(!Number.isInteger(name)||!Number.isInteger(message))return
+  return 'WB-'+name+message
+}
+function orderRequest(list){
+  const codes=list.map(catalogCode)
+  if(codes.some(c=>!c)||codes.length!==(plan==='single'?1:2))return
+  const code=codes.join(' + ')
+  const address='support@trywonderpost.com'
+  const subject='Wonderpost gift '+code
+  const body='Hello Wonderpost,\r\n\r\nI would like the '+plans[plan][0]+' gift ('+plans[plan][1]+' USD), selection '+code+'. Please confirm the selection, delivery time and payment link.\r\n\r\nThank you!'
+  const box=add($('body'),'div','','orderRequest')
+  add(box,'strong','Your selection · '+code).id='choiceCode'
+  add(box,'p','Send '+(plan==='single'?'this code':'both codes')+' from an adult’s email. We’ll reply with a delivery time and Waffo payment link. Pay with the same email. After payment, we’ll check and email '+(plan==='single'?'one 35-second MP4 and one PDF card.':'two 35-second MP4s and two PDF cards.'))
+  const link=add(box,'a','Request this gift by email','cta')
+  link.id='orderEmail'
+  link.href='mailto:'+address+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)
+  add(box,'p','No mail app? Send '+code+' to '+address+'. Each code identifies a name and message. Leave out personal details. Your notes stay in the free letters.','hint')
+  const terms=add(box,'div','','orderLinks')
+  for(const [label,href] of [['Terms','/terms/'],['Privacy','/privacy/'],['Refunds','/refunds/']]){
+    const a=add(terms,'a',label)
+    a.href=href;a.target='_blank';a.rel='noopener noreferrer'
+  }
+}
 $('review').onclick=()=>{
   const list=orders()
   for(const [i,k] of list.entries()){
@@ -175,9 +213,10 @@ $('review').onclick=()=>{
   if(plan==='family'&&kids[0].name===kids[1].name){report('Choose a different name for the second gift.');return}
   function summary(){
     back=null
-    modal(isCustom()?'Your custom draft':plan==='family'?'Your family set':'Your gift preview')
-    add($('body'),'p',plans[plan].join(' · ')+(plan==='family'?' · Save $1.99':'')+' · Planned price')
-    add($('body'),'p','Orders are closed. You can print the letter now for free. No details have been submitted.')
+    modal(isCustom()?'Your custom draft':plan==='family'?'Your family set':'Review your gift')
+    add($('body'),'p',plans[plan].join(' · ')+(isCustom()?' · By quote':' USD once'))
+    if(!isCustom())add($('body'),'p','Check your selections, then send the email request below. No details have been submitted.')
+    else add($('body'),'p','No details have been submitted. Ask about a new name or a short message. We’ll confirm feasibility, price and timing before payment. Your draft stays here.')
     list.forEach((k,i)=>{
       const row=add($('body'),'article','')
       add(row,'h3',k.name+' · '+scene(k).label)
@@ -188,12 +227,13 @@ $('review').onclick=()=>{
       add(row,'button','Read letter','link',()=>showLetter(k,summary))
       add(row,'button','Edit','link',()=>{$('panel').close();select(plan,i);focusForm()})
     })
+    if(!isCustom())orderRequest(list)
     if(isCustom()){
-      const more=add($('body'),'a','Ask about custom videos')
+      const more=add($('body'),'a','Ask about custom videos','cta')
       more.href='#custom'
       more.onclick=()=>$('panel').close()
     }
-    add($('body'),'button','Back to gift builder','cta closeSummary',closePanel)
+    add($('body'),'button','Back to gift builder','link closeSummary',closePanel)
   }
   summary()
 }
@@ -238,7 +278,7 @@ $('trial').onclick=()=>{
 }
 function playSample(k,sample,trial=false){
   if(!sample||sample!==sampleFor(k))return
-  demo={name:k.name,sample,content:model(k),trial}
+  demo={name:k.name,sample,moment:k.moment,content:model(k),trial}
   const f=document.createElement('iframe')
   f.title='Recorded sample for '+sample
   f.src='player.html'
@@ -258,13 +298,27 @@ window.addEventListener('message',e=>{
 })
 $('theater').onclose=()=>{$('theater').querySelector('iframe')?.remove();demo=null}
 $('exit').onclick=()=>$('theater').close()
-$('sample').onclick=()=>{
-  const k=active(),clip=sampleFor(k)
-  if(!clip)return
-  try{validate(k);playSample(k,clip)}
-  catch{focusForm();report('Check your letter or play just the name using the button below the name.')}
+function watchFull(index){
+  back=null
+  const demo=fullSamples[index]
+  modal(demo.name+' · '+demo.caption)
+  const video=add($('body'),'video','')
+  video.controls=true
+  video.playsInline=true
+  video.src=demo.src
+  video.setAttribute('aria-label',demo.name+'’s full 35-second video')
+  video.onerror=()=>add($('body'),'p','We couldn’t load the sample. Please close this window and try again.')
+  add($('body'),'button','Watch '+fullSamples[1-index].name+'’s full video · 35s','cta',()=>{
+    video.pause()
+    watchFull(1-index)
+  }).id='swapSample'
+  add($('body'),'button','Back to the preview','link',closePanel)
+  video.play().catch(()=>{})
 }
+$('sample').onclick=()=>watchFull(0)
+$('averySample').hidden=false
+$('averySample').onclick=()=>watchFull(1)
 $('picker').hidden=false
 document.querySelector('.checkout').hidden=false
 select('single')
-if(['#picker','#personalize'].includes(location.hash))$(location.hash.slice(1)).scrollIntoView()
+if(['#picker','#personalize','#build'].includes(location.hash))$(location.hash.slice(1)).scrollIntoView()
