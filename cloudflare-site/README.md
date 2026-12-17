@@ -1,5 +1,11 @@
 # Wonderpost public deployment
 
+## 2026-12-17 · Live checkout with manual fulfillment
+
+Production Pages 4d091458 runs 1463957. Preserve functions/, public/_routes.json, wrangler.toml with nodejs_compat, D1 FUNNEL (wp_sales) and the encrypted production binding WAFFO_CHECKOUT_KEY. Checkout and the Raw webhook at https://trywonderpost.com/api/waffo are restricted to the production host. Keep order.completed and refund.succeeded enabled. Never publish a static-only copy over this release.
+
+From the repository root run `npm install --prefix cloudflare-site --no-save --no-package-lock --ignore-scripts @waffo/pancake-ts@0.30.0` before bundling. In cloudflare-site run `node check-payments.mjs` with Node 24 and `node check-checkout.mjs` with Chrome and playwright-core. Signed fixtures cover retries, invalid signatures, amount mismatches and refunds. Live checks reached both hosted checkouts without payment and confirmed rejection of invalid signatures. A successful live webhook and merchant email still need verification on the first sale. See [manual fulfillment](../docs/ORDERS-LIVE.md).
+
 ## 2026-12-17 · Gift builder on the apex
 
 Production Pages release 3fb324aa from a2c014f, preview 42d23364, previous production 04faddf5. Both / and /gift/ serve the builder. Preserve the verification meta tag on / and keep common markup synchronized. CSS, scripts, clips, player and samples use /gift/ asset paths. Both pages canonicalize to /. The sitemap now has five canonical entries, with /gift/ kept available as a compatibility page. JavaScript handles old /#certificate and /#faq links. The watch-page timestamp patch is live. The sections below describe older deployments.

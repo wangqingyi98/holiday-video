@@ -1,5 +1,25 @@
 # Wonderpost · 首批订单怎么处理
 
+## 2026-12-17 起 · 标准单直接付款，人工交付
+
+1. 收到商户新订单邮件后，进入 Waffo 生产订单核对已付款、未退款、商品、美元标价、税费与买家邮箱。同步检查后台，防止邮件漏收。不要根据买家截图或付款返回页发货。
+2. 看订单元数据 selection 或 externalId。例：WP-11-随机串对应 WB-11，WP-11-23-随机串对应 WB-11、WB-23。单人 $4.99 一套，家庭 $7.99 两套。找不到编号时用下方查询，无法对应时暂停核查。
+3. 在家里用 Wonderpost-Delivery 的 gift_pick.py 按编号取件。逐份检查称呼、场景、视频和 PDF。确认该订单未交付后向付款邮箱交付，私下记录订单号及发货时间。不要把客户资料、下载链接或密钥提交到 GitHub。
+4. 定制服务 $9.99 起仍需先通过邮件确认需求和报价。以下旧流程中手动发送付款链接的步骤仅供历史订单参考。
+
+### 首单核对
+
+Waffo 商户邮件已启用。生产 Webhook 订阅 order.completed 和 refund.succeeded。首次成交核对投递是否返回 2xx，并在 Cloudflare D1 的 wonderpost-funnel-2026 查询：
+
+```sql
+SELECT ref, plan, codes, state, ord, datetime(changed,'unixepoch') AS changed_utc
+FROM wp_sales WHERE ord = '替换为Waffo订单号';
+```
+
+paid_review 表示待人工核对发货。pending 为待付款，check 需排查，refunded 停止发货。若 Waffo 显示已付但未找到对应记录，先检查通知投递及订单编号，勿让家长重复付款。退款通知不自动撤回已发文件。
+
+## 历史记录 · 12 月 16 日邮件下单
+
 2026 年 12 月 16 日晚。[公开礼物页](https://trywonderpost.com/gift/)接收家长主动发出的邮件请求。三个 Waffo 一次性商品均已在正式环境核对。顾客点邮件按钮只会打开邮件草稿。只有实际发出邮件，店主才能收到选项。正式链接由店主核对后单独回复。
 
 | 收到的请求 | Waffo 商品 | 美元标价 | 核对内容 |

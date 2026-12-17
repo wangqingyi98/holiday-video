@@ -1,5 +1,13 @@
 # Wonderpost · 下一次到公司后做什么
 
+## 2026-12-17 · 已开放正式收款，暂由店主人工发货
+
+首页和 /gift/ 已上线 Waffo 单人 $4.99、家庭 $7.99 直接付款。定制 $9.99 起仍走邮件。先看 [首单核对与发货](ORDERS-LIVE.md)。旧版手发付款链接流程不再适用于新标准单。
+
+1. 先查 Waffo 生产订单，避免遗漏。两款正式收银台均核验到付款前，测试留下的未付记录无需发货。首笔真实交易时核对商户提醒邮件、Webhook 投递结果和 D1 状态。
+2. 回家核验 42 组视频、PDF 和编号映射，再接入库存。接入前保留人工交付。订单后台的模拟订单不能用作收款凭据。切换自动交付前先对账已人工交付的订单，避免重复发货。
+3. 发布前拉取 main 并阅读 [部署说明](../cloudflare-site/README.md)，避免旧版静态页面覆盖正式付款接口。
+
 ## 2026-12-17 · 样片索引和免费来电路径
 
 **已正式发布并重新提交 Sitemap。** 约北京时间 15:46，Cloudflare Pages 生产版本 [8a09e2fb](https://8a09e2fb.trywonderpost.pages.dev/) 对应 GitHub main 的 aedf647，上一版 8aeef374。已核实 [正式站](https://trywonderpost.com/call/) 新入口、样片内链、视频和 [sitemap.xml](https://trywonderpost.com/sitemap.xml) 的线上内容。Wrangler 临时登录已退出。
