@@ -1,5 +1,12 @@
 # SEO 实验记录
 
+## 2026-12-17 · 约 14:24 北京时间正式发布 cb237ce4
+
+[正式站](https://trywonderpost.com/) · [手机预览](https://gift-preview-1217.trywonderpost.pages.dev/) · [转化计数与查询方法](FUNNEL-1217.md)。已上线证书与来电结束推荐、7 类汇总事件、16 组 FAQ。上版 7d307def。Cloudflare 临时登录已退出，支付和订单服务未改。
+
+下一步看 production 的真实数据。预览模拟事件不能计入客户。首页、Mia、Avery 的 GSC 请求及 Sitemap 已提交，后续检查收录结果。Pinterest 的 [02](https://www.pinterest.com/pin/887772145328211827/)、[04](https://www.pinterest.com/pin/887772145328211833/)、[06](https://www.pinterest.com/pin/887772145328211837/) 已发布，不重复发。外链投稿及 X 由 Cyrene 负责。
+
+
 ## 2026-12-17 · 搜索与分享优化已发布并复测
 
 [代码 0447a07](https://github.com/wangqingyi98/holiday-video/commit/0447a07800a7435e858d226c17864095e1072c31) 已于北京时间 12 月 17 日约 13:18 发布到 [正式首页](https://trywonderpost.com/#compare)。预览 c0da5f81 通过后发布生产版本 7d307def，上一版 3fb324aa。www 跳转至根域，版本为 20261217seo。仅发布 public，支付、私有交付和订单未改。临时 Wrangler 登录已退出。
