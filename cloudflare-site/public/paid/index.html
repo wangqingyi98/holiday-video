@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Check your payment | Wonderpost</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b362f;color:#113b34;display:grid;place-items:center;min-height:100svh;font:16px/1.55 system-ui}
+main{margin:18px;max-width:490px;background:#fff9ed;padding:clamp(22px,6vw,46px);border-radius:20px}
+b{letter-spacing:.15em;font-size:12px;color:#922330}h1{font:normal 36px/1.06 Georgia;margin:18px 0}
+a{color:#155748;overflow-wrap:anywhere}button{font:inherit;font-weight:600;border:0;border-radius:30px;padding:12px 20px;background:#98212c;color:white;cursor:pointer}
+</style></head><body><main><b>✦ WONDERPOST</b>
+<h1 id="title">Checking your payment</h1>
+<p role="status" id="status">Please keep your Waffo receipt. If you completed payment, don’t pay again.</p>
+<button id="retry" hidden>Check again</button>
+<p>Need help? Email <a href="mailto:support@trywonderpost.com">support@trywonderpost.com</a> with your Waffo order reference. Never send card details.</p>
+<a href="/">Back to Wonderpost</a></main>
+<script>
+const title=document.getElementById('title'),info=document.getElementById('status'),retry=document.getElementById('retry')
+let order,attempt=0
+try{order=JSON.parse(sessionStorage.getItem('wpPending:'+new URLSearchParams(location.search).get('r')))}catch{}
+async function check(){
+ retry.hidden=true
+ if(!order){title.textContent='Check your Waffo receipt';return}
+ try{
+  const res=await fetch('/api/payment-status',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(order),cache:'no-store',referrerPolicy:'no-referrer'})
+  if(!res.ok)throw Error()
+  const {state}=await res.json()
+  if(state==='paid_review'){
+   title.textContent='Payment confirmed'
+   info.textContent='Your selection: '+order.codes.join(' + ')+'. We’ll check your files by hand and email the call, video and card links to the adult email used at checkout. Delivery is not instant.'
+   return
+  }
+  if(state==='refunded'){title.textContent='Refund recorded';info.textContent='Please check your Waffo receipt for details.';return}
+  if(state==='check'){title.textContent='Payment needs review';return}
+  if(++attempt<8){setTimeout(check,4000);return}
+ }catch{}
+ title.textContent='Awaiting payment confirmation'
+ retry.hidden=false
+}
+retry.onclick=()=>{attempt=0;check()}
+check()
+</script></body></html>

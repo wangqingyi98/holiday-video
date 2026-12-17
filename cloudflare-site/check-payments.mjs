@@ -1,0 +1,62 @@
+// Local-only. All provider traffic is intercepted.
+import assert from 'node:assert/strict'
+import {DatabaseSync} from 'node:sqlite'
+import {generateKeyPairSync,verify} from 'node:crypto'
+import {pay,products,record,selection} from './payments.mjs'
+const sql=new DatabaseSync(':memory:')
+const db={prepare(s){return {bind(...args){return {run:()=>sql.prepare(s).run(...args),first:()=>sql.prepare(s).get(...args)}},run:()=>sql.prepare(s).run()}}}
+const pair=generateKeyPairSync('rsa',{modulusLength:2048})
+const env={FUNNEL:db,WAFFO_CHECKOUT_KEY:pair.privateKey.export({format:'der',type:'pkcs8'}).toString('base64')}
+const origin='https://trywonderpost.com'
+const run=(path,data,headers={})=>pay(new Request(origin+'/api/'+path,{method:'POST',body:JSON.stringify(data),headers:{origin,'content-type':'application/json',...headers}}),env)
+let posted
+globalThis.fetch=async(url,opts)=>{
+  assert.equal(url,'https://api.waffo.ai/v1/actions/checkout/create-session')
+  const h=new Headers(opts.headers)
+  const sha=Buffer.from(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(opts.body))).toString('base64')
+  assert(verify('sha256',Buffer.from(['POST',new URL(url).pathname,h.get('X-Timestamp'),sha].join('\n')),pair.publicKey,Buffer.from(h.get('X-Signature'),'base64')))
+  posted=JSON.parse(opts.body)
+  assert.equal(h.get('X-Idempotency-Key'),posted.orderMerchantExternalId)
+  return Response.json({data:{checkoutUrl:'https://pancake.waffo.ai/store/example/checkout/mock'}})
+}
+const single={token:'1'.repeat(64),codes:['WB-11']}
+const family={token:'2'.repeat(64),codes:['WB-11','WB-23']}
+for(const codes of [[],['WB-11','WB-12'],['WB-99'],['Emma'],['WB-00'],['WB-11','WB-21','WB-31']])assert(!selection(codes))
+assert.equal((await run('checkout',single,{origin:'https://example.org'})).status,403)
+assert.equal((await run('checkout',{...single,codes:['WB-99']})).status,400)
+assert.equal((await run('waffo',{}, {'x-waffo-signature':'t=123,v1=abc'})).status,401)
+const state=async o=>(await (await run('payment-status',o)).json()).state
+let idx=0
+async function start(input){
+  const response=await run('checkout',input)
+  assert.equal(response.status,200)
+  const p=products[selection(input.codes)],amount=(p.price/100).toFixed(2)
+  assert.equal(posted.productId,p.id)
+  const n=++idx
+  return {mode:'prod',storeId:'STO_3H86uxwPqupHbX0tOJ8WBO',eventType:'order.completed',eventId:'EV_'+n,data:{
+    orderMerchantExternalId:posted.orderMerchantExternalId,orderId:'ORD_'+n,paymentId:'PAY_'+n,
+    paymentStatus:'succeeded',orderStatus:'completed',currency:'USD',amount,productName:p.title,orderMetadata:posted.metadata}}
+}
+const a=await start(single)
+assert.equal((await start(single)).data.orderMerchantExternalId,a.data.orderMerchantExternalId)
+assert.equal((await record(db,{...a,mode:'test'})).status,403)
+assert.equal((await record(db,{...a,storeId:'other'})).status,403)
+assert.equal(await state(single),'pending')
+await record(db,a);await record(db,a)
+assert.equal(await state(single),'paid_review')
+assert.equal((await run('checkout',single)).status,409)
+await record(db,{...a,eventType:'refund.succeeded'});await record(db,a)
+assert.equal(await state(single),'refunded')
+const b=await start(family)
+b.data.amount='4.99'
+await record(db,b)
+assert.equal(await state(family),'check')
+const c={...family,token:'3'.repeat(64)},ev=await start(c)
+await record(db,{...ev,eventType:'refund.succeeded'});await record(db,ev)
+assert.equal(await state(c),'refunded')
+const d={...family,token:'4'.repeat(64)},ed=await start(d)
+ed.data.listPrice={total:'8.79',subtotal:'7.99',taxAmount:'0.80'}
+ed.data.chargedAmount='8.79'
+await record(db,ed)
+assert.equal(await state(d),'paid_review')
+console.log('OK: signed checkouts, catalog, scope, webhook rejection, payment checks, retries, refunds, tax')
