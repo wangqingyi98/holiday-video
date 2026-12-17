@@ -35,7 +35,7 @@ try{
    const overflow=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth)
    if(overflow>1)issues.push(route+' overflow '+overflow+'px at '+width)
    if(['/', '/call/', '/gift/', '/nice-list-certificate/'].includes(route)){
-    assert.equal(await p.locator('link[rel=canonical]').getAttribute('href'),'https://trywonderpost.com'+route)
+    assert.equal(await p.locator('link[rel=canonical]').getAttribute('href'),'https://trywonderpost.com'+(route==='/gift/'?'/':route))
     if([390,1366].includes(width))await shot((route.split('/')[1]||'home')+width)
    }
   }
@@ -43,6 +43,8 @@ try{
  console.log('40 layouts checked',issues)
  await p.setViewportSize({width:390,height:844})
  await goto('/gift/')
+ assert.equal(await p.locator('#stock option').count(),7)
+ await goto('/')
  assert.equal(await p.locator('#questions details').count(),13)
  assert(!/orders are closed|their name/i.test(await p.innerText('main')))
  assert(await p.evaluate(()=>document.querySelector('#plans').getBoundingClientRect().top>=document.querySelector('#trial').getBoundingClientRect().bottom))
@@ -168,7 +170,9 @@ try{
     /\/gift\/player\.(js|html)\?v=20261216b$/.test(r.url())) &&
     /^\/gift\/(clips\/oliver\.mp4|player\.html|player\.js|letter\.js|catalog\.js)$/.test(new URL(r.url()).pathname)))
  console.log('42 scripts and email codes, Oliver recording and letter, pronunciation, custom, family, printing and privacy passed')
- for(const route of ['/','/nice-list-certificate/']){
+ await goto('/#certificate')
+ await p.waitForURL(origin+'/nice-list-certificate/')
+ for(const route of ['/nice-list-certificate/']){
   await goto(route)
   const requests=[]
   const track=r=>requests.push(r.url())

@@ -61,7 +61,7 @@ async function checkHTML(origin){
     assert(title?.includes(name)&&!titles.has(title),path+' distinct title with sample name')
     titles.add(title)
     assert.equal(tags(markup,'h1').length,1,path+' H1 count')
-    assert(links(markup,path).includes(canonical+'/gift/'),path+' missing gift link')
+    assert(links(markup,path).includes(canonical+'/'),path+' missing gift link')
     const players=tags(markup,'video')
     assert.equal(players.length,1,path+' video count')
     const player=players[0]

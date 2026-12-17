@@ -1,8 +1,15 @@
 'use strict'
+// Preserve the original home page bookmarks and published certificate links.
+function resolveHomeBookmark(){
+  if(location.hash==='#certificate')location.replace('/nice-list-certificate/'+location.search)
+  if(location.hash==='#faq')location.replace('#questions')
+}
+resolveHomeBookmark()
+window.addEventListener('hashchange',resolveHomeBookmark)
 const clipNames=giftNames
 const fullSamples=[
-  {name:'Mia',moment:'help',src:'samples/mia-help.mp4',caption:'Helping at home'},
-  {name:'Avery',moment:'brave',src:'samples/avery-brave.mp4',caption:'Trying something new'}
+  {name:'Mia',moment:'help',src:'/gift/samples/mia-help.mp4',caption:'Helping at home'},
+  {name:'Avery',moment:'brave',src:'/gift/samples/avery-brave.mp4',caption:'Trying something new'}
 ]
 const fullFor=k=>fullSamples.find(f=>f.name===k.name&&f.moment===k.moment)
 const $=id=>document.getElementById(id)
@@ -245,7 +252,7 @@ $('hear').onclick=()=>{
   const video=add($('body'),'video','')
   video.setAttribute('playsinline','')
   video.controls=true
-  video.src='clips/'+name.toLowerCase()+'.mp4'
+  video.src='/gift/clips/'+name.toLowerCase()+'.mp4'
   const ok=add($('body'),'button','Yes, that sounds right','cta',()=>{
     if(k!==active()||sampleFor(k)!==name||video.error||ok.disabled)return
     k.confirmed=true
@@ -281,7 +288,7 @@ function playSample(k,sample,trial=false){
   demo={name:k.name,sample,moment:k.moment,content:model(k),trial}
   const f=document.createElement('iframe')
   f.title='Recorded sample for '+sample
-  f.src='player.html?v=20261216b'
+  f.src='/gift/player.html?v=20261216b'
   $('theater').append(f)
   $('theater').showModal()
 }
