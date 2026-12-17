@@ -2,7 +2,10 @@
 
 ## 2026-12-17 · 样片索引和免费来电路径
 
-本次同步到 GitHub，未发布 Cloudflare Pages。发布后先核对线上 sitemap.xml 中的两条 video:video 和 /call/ 直链，再看 GSC 上次读取时间。不要重复申请已提交的网址。正式支付未改。
+**已正式发布并重新提交 Sitemap。** 约北京时间 15:46，Cloudflare Pages 生产版本 [8a09e2fb](https://8a09e2fb.trywonderpost.pages.dev/) 对应 GitHub main 的 aedf647，上一版 8aeef374。已核实 [正式站](https://trywonderpost.com/call/) 新入口、样片内链、视频和 [sitemap.xml](https://trywonderpost.com/sitemap.xml) 的线上内容。Wrangler 临时登录已退出。
+
+- 12 月 17 日 [GSC 站点地图](https://search.google.com/search-console/sitemaps?resource_id=https%3A%2F%2Ftrywonderpost.com%2F) 返回 Sitemap submitted successfully，状态 Success，发现网页 5，视频从 0 增至 2。发现数不等于收录数。后续单独检查两页的网页索引和视频索引，不重复提交。
+- 线上 check-watch、check-seo 和 check-funnel 通过。额外 320px 小屏检查有一次等待名字选择框超过 14 秒，复测正常，Avery 与来源分类正确保留。建议继续观察真实手机网络下的加载时长。测试拦截了 /events 写入和邮件跳转，未下单。网站依旧通过邮件咨询后由商家提供 Waffo 支付链接，未切换支付环境。
 
 - GSC 七天网页报表 3 次曝光、0 点击，全部曝光在 /call/。私有工作台本次读取的 5 个核心页中首页、来电和证书已收录。两条样片状态在未知与已发现未索引之间变化，没有上次抓取时间。两页实时测试均为 Google 手机端抓取成功、允许索引、检测到视频，声明的规范链接各自正确。不能据此断言已收录或判断具体延迟原因。
 - GSC 已成功读取旧站点地图，发现 5 页、0 视频。原来只有普通网页条目。线上两页及封面 HTTP 200，MP4 范围请求 206，robots.txt 允许抓取，首页已有两个直链。本版给原有 URL 补视频元数据，强化不同故事的家长使用建议和来电页内链。网页索引、视频索引和地图发现数分开观察。
