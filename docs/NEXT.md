@@ -1,5 +1,11 @@
 # Wonderpost · 换电脑从这里继续
 
+## 12 月 17 日 · 礼物制作页已成为正式首页
+
+[正式首页](https://trywonderpost.com/) 已直接展示试听、接听演练、信件、家庭版和定制。预览 42d23364、生产 3fb324aa，源码 a2c014f。保留 /gift/，两个入口规范网址均是根域名。/#certificate 在浏览器跳转到独立证书页，/call/ 保留 20 秒版本。保留 Google 验证标签，已带上 e01916a 的两条视频时间修复。地图现有 5 条规范地址，取代下方旧版 6 条的说明。无需重复发布。
+
+下一步在 GSC 复查主页、旧 /gift/ 的 Google 所选规范网址、证书和两个视频的索引及时间提示。注意同一搜索意图可能从 /gift/ 转到 /，不要只看原路径。[两个 Reddit 回复均已公开，不再重复发送](TRAFFIC-1217.md)。X 由 Cyrene 负责。[AISanta 实测与建议](seo-1217/AISanta.md)。正式支付、DNS、私有交付服务及真实订单未改。
+
 ## 12 月 17 日凌晨 · 先看 [引流和外链](TRAFFIC-1217.md)
 
 - 官网最新为 Pages `04faddf5`，源码 `9c41c7e`。三个旧页已更新，[Mia](https://trywonderpost.com/watch/mia/) 和 [Avery](https://trywonderpost.com/watch/avery/) 有可播放的独立页面、英文字幕、台词和封面。支付及交付沿用下方流程。

@@ -1,5 +1,11 @@
 # Wonderpost public deployment
 
+## 2026-12-17 · Gift builder on the apex
+
+Production Pages release 3fb324aa from a2c014f, preview 42d23364, previous production 04faddf5. Both / and /gift/ serve the builder. Preserve the verification meta tag on / and keep common markup synchronized. CSS, scripts, clips, player and samples use /gift/ asset paths. Both pages canonicalize to /. The sitemap now has five canonical entries, with /gift/ kept available as a compatibility page. JavaScript handles old /#certificate and /#faq links. The watch-page timestamp patch is live. The sections below describe older deployments.
+
+The production check covered 40 files including all 11 MP4 byte ranges (206), both watch pages and their VideoObject tags, the five-entry sitemap, www redirect and a missing URL (404). The preview served the full 11 MP4 files, which matched the local files byte for byte. No change to payments, private delivery, DNS or orders.
+
 ## 2026-12-17 · Discovery and watch pages
 
 The current Pages production release is `04faddf5`, from `9c41c7e`. Preview `c9425f36` and production each passed the 40-file check. This included all 11 MP4 responses on the production domain with byte ranges, both caption tracks and posters, an intentional missing URL and the six sitemap entries. The previous release `ba8b745f` from `fe4f53f` updated the call, gift and certificate pages after preview `9d04db5d`. Neither release changed payments, the delivery service or DNS.

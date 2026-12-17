@@ -1,5 +1,11 @@
 # Wonderpost · 第一批访客与外链
 
+## Reddit 已公开，各发一次，请勿重发
+
+- [隐私顾虑帖留言](https://www.reddit.com/r/ChristmasGiftIdeas/comments/1ykw5g1/comment/19u8ll8p3rk03/) 提出可用不含姓名的称呼免费制作。向家长说明浏览器模拟来电和预录 AI 视频的限制。
+- [已有脚本帖留言](https://www.reddit.com/r/freetoolsAI/comments/1xt6zzw/comment/19u8lm7itt1lu/) 提出先确认台词，免费制作一段短视频，不要求提供儿童信息或支付。
+- 两条正文均在未登录公开页面复核，没有加链接，不计入新增外链。尚未确认有用户接受。X 由 Cyrene 负责，勿重复回复 Reddit。
+
 北京时间 2026-12-17 凌晨。先看有没有家长能从外站点进来、完成一次模拟接听。曝光、网站访问、试用反馈和付款分别登记。表单待审、自己验收或监测程序都不能当作顾客。
 
 ## 今晚五条记录
