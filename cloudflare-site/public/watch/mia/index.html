@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#103a32">
-<title>Santa’s Video for Mia | Helping at Home | Wonderpost</title>
+<title>Free Santa Video for Mia – Helping at Home | Wonderpost</title>
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" href="/icon-48.png" sizes="48x48">
 <link rel="icon" type="image/png" href="/icon-192.png" sizes="192x192">
@@ -16,8 +16,8 @@
 <meta property="og:site_name" content="Wonderpost">
 <meta property="og:url" content="https://trywonderpost.com/watch/mia/">
 <link rel="stylesheet" href="/watch/watch.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Santa’s Video for Mia | Helping at Home","description":"Watch a free 35-second video of Santa saying Mia’s name. Santa tells Mia how much it matters to lend a hand at home. No app or signup.","thumbnailUrl":["https://trywonderpost.com/watch/mia/poster.jpg"],"uploadDate":"2026-12-16T15:47:27Z","duration":"PT35S","contentUrl":"https://trywonderpost.com/gift/samples/mia-help.mp4","inLanguage":"en","isAccessibleForFree":true,"transcript":"Hello, Mia! It’s Santa. The elves are wrapping presents, and I’ve got a special message just for you! I heard you’ve been helping out at home. You know, even the smallest helping hands make a big difference! I’ve got more presents to deliver! Tell Mom and Dad your Christmas wish. Listen to them, too. Merry Christmas!"}</script>
-<meta property="og:title" content="Santa’s Video for Mia | Helping at Home | Wonderpost">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Free Santa Video for Mia – Helping at Home","description":"Watch a free 35-second video of Santa saying Mia’s name. Santa tells Mia how much it matters to lend a hand at home. No app or signup.","thumbnailUrl":["https://trywonderpost.com/watch/mia/poster.jpg"],"uploadDate":"2026-12-16T15:47:27Z","duration":"PT35S","contentUrl":"https://trywonderpost.com/gift/samples/mia-help.mp4","inLanguage":"en","isAccessibleForFree":true,"transcript":"Hello, Mia! It’s Santa. The elves are wrapping presents, and I’ve got a special message just for you! I heard you’ve been helping out at home. You know, even the smallest helping hands make a big difference! I’ve got more presents to deliver! Tell Mom and Dad your Christmas wish. Listen to them, too. Merry Christmas!","url":"https://trywonderpost.com/watch/mia/"}</script>
+<meta property="og:title" content="Free Santa Video for Mia – Helping at Home | Wonderpost">
 <meta property="og:description" content="Watch a free 35-second video of Santa saying Mia’s name. Santa tells Mia how much it matters to lend a hand at home. No app or signup.">
 <meta property="og:image" content="https://trywonderpost.com/share-mia.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -25,7 +25,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Santa’s video for Mia about helping at home">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Santa’s Video for Mia | Helping at Home | Wonderpost">
+<meta name="twitter:title" content="Free Santa Video for Mia – Helping at Home | Wonderpost">
 <meta name="twitter:description" content="Watch a free 35-second video of Santa saying Mia’s name. Santa tells Mia how much it matters to lend a hand at home. No app or signup.">
 <meta name="twitter:image" content="https://trywonderpost.com/share-mia.jpg">
 <meta name="twitter:image:alt" content="Santa’s video for Mia about helping at home">
@@ -36,7 +36,7 @@
 <main>
 <div class="title">
 <nav class="kicker" aria-label="Breadcrumb"><a href="/">Wonderpost</a> / <span aria-current="page">Santa video for Mia</span></nav>
-<h1 id="video-title">Santa’s video for <em>Mia</em></h1>
+<h1 id="video-title">Santa video for <em>Mia</em></h1>
 </div>
 <div class="film">
 <video controls playsinline preload="metadata" width="704" height="1232" aria-labelledby="video-title" poster="/watch/mia/poster.jpg" src="/gift/samples/mia-help.mp4">
@@ -45,17 +45,26 @@
 </video>
 </div>
 <div class="copy">
-<p class="story">Santa tells Mia how much it matters to lend a hand at home.</p>
-<p class="note">This prerecorded AI video always says Mia. Watch it here for free with sound or English captions. No app or signup needed.</p>
+<p class="story">Did your child set the table or put away the toys? Watch how Santa thanks Mia for helping at home. After the video, ask your child which job they would like to help with tomorrow.</p>
+<p class="note">This free 35-second AI recording always says Mia. Watch with sound or English captions. No app or signup needed.</p>
 <details><summary>Read Santa’s message</summary>
 <p>Hello, Mia! It’s Santa. The elves are wrapping presents, and I’ve got a special message just for you!</p>
 <p>I heard you’ve been helping out at home. You know, even the smallest helping hands make a big difference!</p>
 <p>I’ve got more presents to deliver! Tell Mom and Dad your Christmas wish. Listen to them, too. Merry Christmas!</p>
 </details>
 <a class="next" href="/watch/avery/">Watch Avery’s video <span aria-hidden="true">→</span></a>
-<p class="note">Want the phone to ring first? <a href="/call/">Try the 20-second pretend call</a> for Mia or Avery. For other names, <a href="/#personalize">listen to the name clips</a>.</p>
+<p class="note">Want the phone to ring first? <a href="/call/">Try the 20-second pretend call</a> for Mia or Avery.</p>
+<p class="note">Making a gift? <a id="sampleGift" href="/#personalize">Hear Santa say one of seven names for free</a>, then choose a story. A $4.99 gift includes the downloadable video and a printable card.</p>
 </div>
 </main>
 <footer><a href="/nice-list-certificate/">Print a free Nice List certificate</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></footer>
+<script>
+document.getElementById('sampleGift').addEventListener('click',()=>{
+  try{
+    // Same one-time catalog choice as the free call. The direct link has no via parameter.
+    sessionStorage.setItem('wpChoice',JSON.stringify({index:0,entry:null,until:Date.now()+60000}))
+  }catch{}
+})
+</script>
 </body>
 </html>

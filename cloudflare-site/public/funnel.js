@@ -14,8 +14,7 @@ window.wpTrack = (() => {
     fetch('/events',{method:'POST',body:[event,entry,source].join('|'),keepalive:true,
       credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'}).catch(()=>{})
   }
-  const link=document.getElementById('giftNext')
-  if(link){
+  for(const link of document.querySelectorAll('#giftNext,[data-gift]')){
     link.href='/?via='+entry+'&src='+source+'#personalize'
     link.addEventListener('click',()=>{
       track('gift_cta_clicked')

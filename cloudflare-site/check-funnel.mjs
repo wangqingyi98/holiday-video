@@ -53,6 +53,20 @@ try{
   // Suppress mailto navigation, retaining only the site’s click handler.
   await p.evaluate(()=>document.addEventListener('click',e=>{if(e.target.closest('a[href^="mailto:"]'))e.preventDefault()},true))
   await p.click('#custom a.btn')
+  for(const name of ['Mia','Avery']){
+    await p.goto(origin+'/watch/'+name.toLowerCase()+'/')
+    await p.click('#sampleGift')
+    await p.waitForSelector('#stock')
+    assert.equal(await p.inputValue('#stock'),name)
+    assert.equal(p.url(),origin+'/#personalize')
+  }
+  await p.goto(origin+'/call/?utm_source=pinterest',{waitUntil:'domcontentloaded'})
+  await p.click('#avery')
+  await p.click('#parentPreview')
+  await p.waitForSelector('#stock')
+  assert.equal(await p.inputValue('#stock'),'Avery')
+  assert.equal(new URL(p.url()).search,'?via=call&src=pinterest')
+  assert.equal(new URL(p.url()).hash,'#personalize')
   await p.goto(origin+'/call/?utm_source=pinterest',{waitUntil:'domcontentloaded'})
   await p.click('#avery')
   await p.click('[data-s="0"]')
@@ -61,6 +75,7 @@ try{
   await p.waitForFunction(()=>document.querySelector('#movie').currentTime>0.1)
   await p.locator('#movie').evaluate(v=>{v.playbackRate=4})
   await p.waitForSelector('#giftNext')
+  assert.equal(await p.getAttribute('#fullStory','href'),'/watch/avery/')
   await layout()
   await shot('call')
   await p.click('#giftNext')
@@ -69,5 +84,5 @@ try{
   await p.waitForLoadState('networkidle')
   console.log(events,errors)
   assert.deepEqual(errors,[])
-  assert.deepEqual(events.sort(),['certificate_created','certificate_created','certificate_downloaded','gift_cta_clicked','name_preview_played','order_inquiry_started'].map(e=>e+'|certificate|pinterest').concat(['call_answered','call_completed','gift_cta_clicked'].map(e=>e+'|call|pinterest')).sort())
+  assert.deepEqual(events.sort(),['certificate_created','certificate_created','certificate_downloaded','gift_cta_clicked','name_preview_played','order_inquiry_started'].map(e=>e+'|certificate|pinterest').concat(['call_answered','call_completed','gift_cta_clicked','gift_cta_clicked'].map(e=>e+'|call|pinterest')).sort())
 }finally{await b.close()}

@@ -59,6 +59,14 @@
 #end footer button{margin:0;padding:12px;font-size:15px}
 #end footer .primary{background:transparent;box-shadow:none;border:1px solid #ffffff55}
 @media(max-height:680px){#end .portrait,#end>b{display:none}#end{gap:9px;padding:10px 14px}#end h1{margin:0}#end h1 br{display:none}#end footer button{padding:10px 7px}}
+#parentPreview,.fullSamples a,#fullStory{color:#ffe4a7;text-underline-offset:3px;font:600 14px/1.4 system-ui}
+#parentPreview{display:block;padding:10px 0 2px}
+.fullSamples{font:14px/1.45 system-ui;color:#fff4d9;margin:10px 0 0}
+.fullSamples a{display:inline-block;padding:6px}
+#fullStory{display:block;text-align:center;color:#174b40;padding:10px 0 0}
+#end #giftOffer h3{font-size:22px}
+@media(min-height:821px){#home{padding-top:3vh;padding-bottom:max(2vh,env(safe-area-inset-bottom))}#home .portrait{width:min(16vh,140px);height:min(16vh,140px)}#home h1{font-size:min(6vh,50px)}}
+@media(max-height:700px){#end{gap:8px;padding:12px}#end .portrait{display:none}#end h1{font-size:28px;margin:0}#end h1 br{display:none}#end #giftOffer{padding:12px}#end footer button{padding:9px}}
 </style>
 <meta property="og:title" content="Free Video Call from Santa for Kids (No App) | Wonderpost">
 <meta property="og:description" content="Simulate a free call from Santa in your browser. Choose a 20-second prerecorded video for Mia or Avery and set a ring delay. No app or phone number needed.">
@@ -77,6 +85,7 @@
 <svg style="position:absolute;width:0"><symbol id="phone" viewBox="0 0 24 24"><path d="M6.6 10.8a15.4 15.4 0 006.6 6.6l2.2-2.2a1 1 0 011-.24 11.4 11.4 0 003.6.58 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.3.2 2.5.58 3.6a1 1 0 01-.24 1z"/></symbol></svg>
 <section id="home"><a style="color:#ffeac3;text-decoration:none" href="/">Wonderpost home</a><header><img class="portrait" alt="Santa"><h1>Santa’s calling <br>for Mia</h1><div class="sample-info">A free simulated call for Mia or Avery with a 20-second prerecorded video.</div><div id="samples" role="group" aria-label="Choose a sample"><button aria-pressed="false" id="avery">Avery · 20s</button><button aria-pressed="true" id="mia">Mia · 20s</button></div></header>
 <footer><p>When should the phone ring?</p><div class="options"><button aria-pressed="false" data-s="0">Now</button><button aria-pressed="true" data-s="10">10 sec</button><button aria-pressed="false" data-s="30">30 sec</button></div><button class="primary" id="start">Start free Santa call</button><button id="preview">▷　Preview video only</button><br><small>No app, phone number, camera or mic<br>Keep this page open with sound on.</small>
+<a id="parentPreview" data-gift href="/#personalize">Hear Santa say 7 names for free</a>
 <details id="parents"><summary>How does the Santa call work?</summary>
 <p>The call rings right in this browser. No app or phone number is needed. Choose a name and tap <strong>Preview video only</strong> to check the story first.</p>
 <p><strong>Mia</strong> · “I heard you read your little sister a bedtime story.”</p>
@@ -84,14 +93,15 @@
 <p>Choose Now, 10 sec or 30 sec, then tap Start free Santa call. Keep the page open with sound on. When it rings, tap Accept to play the recording.</p>
 <p><strong>No sound?</strong> Turn up the media volume while the preview plays. Check whether the sound is going to Bluetooth headphones or a speaker. If you see <strong>Tap to play</strong>, tap it.</p>
 <p>Santa can’t hear or reply. Each demo includes a matching certificate. For a different nickname, <a href="/nice-list-certificate/">make a free printable Nice List certificate</a>. The two videos stay the same.</p>
-<p><strong>Looking for another name?</strong> On the <a href="/">personalized Santa video gift page</a>, watch two free 35-second samples, hear Santa say Mia, Avery, Oliver, Emma, Noah, Olivia or Liam, and print a free letter. Ask for a quote for other names.</p>
+<p><strong>Looking for another name?</strong> On the <a data-gift href="/#personalize">personalized Santa video gift page</a>, watch two free 35-second samples, hear Santa say Mia, Avery, Oliver, Emma, Noah, Olivia or Liam, and print a free letter. Ask for a quote for other names.</p>
 <p>After payment, we check each gift by hand and email the adult buyer a private link to a simulated call plus MP4 and PDF downloads. The links expire 30 days after we create the gift.</p>
-</details></footer></section>
+</details>
+<div class="fullSamples">Free 35-second Santa videos<br><a href="/watch/mia/">Mia · Helping</a> <a href="/watch/avery/">Avery · Courage</a></div></footer></section>
 <section id="wait" hidden><b>✦　NORTH POLE　✦</b><div><h1 id="count" aria-live="off"></h1><p>Pass the phone to Mia</p></div><button class="back">Cancel</button></section>
 <section id="ring" hidden><header><p>Incoming video call</p><h1>Santa Claus</h1><b>NORTH POLE</b></header><img class="portrait" alt="Santa"><div class="row"><button class="back"><span class="round red"><svg viewBox="0 0 24 24"><use href="#phone"/></svg></span>Decline</button><button id="answer"><span class="round green"><svg viewBox="0 0 24 24"><use href="#phone"/></svg></span>Accept</button></div></section>
 <section id="call" hidden><video id="movie" playsinline preload="metadata" src="/mia.mp4"></video><div id="clock">Santa　00:00</div><button id="resume" hidden>Tap to play</button><button id="hang" aria-label="End call"><span class="round red"><svg viewBox="0 0 24 24"><use href="#phone"/></svg></span></button></section>
-<section id="end" hidden><b>✦　WONDERPOST　✦</b><header><img class="portrait" alt="Santa"><h1>Merry Christmas,<br>Mia!</h1><button id="gift">✦ Open your Nice List certificate</button></header><aside id="giftOffer" aria-label="Optional gift for parents"><small>FOR GROWN-UPS · $4.99 FOR ONE</small><h3>Make a video to keep</h3><p>Choose from 7 names and 6 stories for a 35‑second video and a printable PDF card.</p><a id="giftNext" href="/#personalize">Try a free name preview</a></aside><footer><button class="primary" id="again">Replay video</button><button class="back">Set up another call</button></footer></section><section hidden id="giftpage"><canvas id="card" role="img"></canvas><footer><button class="primary" id="saveCard">Save certificate</button><button id="closeCard">Back to call summary</button></footer></section></main>
-<script src="/funnel.js"></script><script>function keepsake(name){
+<section id="end" hidden><b>✦　WONDERPOST　✦</b><header><img class="portrait" alt="Santa"><h1>Merry Christmas,<br>Mia!</h1><button id="gift">✦ Open your Nice List certificate</button></header><aside id="giftOffer" aria-label="Optional gift for parents"><small>FOR GROWN-UPS · 7 NAMES · 6 STORIES</small><h3>A Santa video for your child</h3><p>Hear a name for free, then pick a story. The $4.99 gift includes a 35-second MP4 and a printable card by email.</p><a id="giftNext" href="/#personalize">Try a free name preview</a><a id="fullStory" href="/watch/mia/">Watch Mia’s other story free (35s)</a></aside><footer><button class="primary" id="again">Replay video</button><button class="back">Set up another call</button></footer></section><section hidden id="giftpage"><canvas id="card" role="img"></canvas><footer><button class="primary" id="saveCard">Save certificate</button><button id="closeCard">Back to call summary</button></footer></section></main>
+<script src="/funnel.js?v=1217b"></script><script>function keepsake(name){
  const c=$('card'),ctx=c.getContext('2d');c.width=1500;c.height=2100;ctx.scale(1.5,1.5);
  const green='#103f37',red='#98212c',gold='#c89647',cream='#fff6de';
  function rect(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(x,y,w,h)}
@@ -154,8 +164,10 @@ function choose(name){
  document.querySelector('#wait p').textContent='Pass the phone to '+name;
  document.querySelector('#end h1').innerHTML='Merry Christmas,<br>'+name+'!';
  document.querySelector('#home small').innerHTML='No app, phone number, camera or mic<br>Keep this page open with sound on.';
- $('giftNext').dataset.option=name==='Avery'?1:0;
- $('giftNext').textContent='Preview '+name+' for free';
+ document.querySelectorAll('#giftNext,[data-gift]').forEach(link=>link.dataset.option=name==='Avery'?1:0);
+ $('giftNext').textContent='Try '+name+' or another name free';
+ $('fullStory').href='/watch/'+name.toLowerCase()+'/';
+ $('fullStory').textContent='Watch '+name+'’s other story free (35s)';
  keepsake(name);
  if(v.getAttribute('src')!==samples[name]||v.error){v.src=samples[name];v.load()}
 }

@@ -47,6 +47,8 @@ async function checkHTML(origin){
   }
   const links=(html,path)=>tags(html,'a').filter(a=>a.href).map(a=>new URL(a.href,canonical+path).href.split('#')[0])
   const [sitemap,gift]=await Promise.all(['/sitemap.xml','/gift/'].map(async path=>(await get(path)).text()))
+  const call=await (await get('/call/')).text()
+  assert(sitemap.includes('xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"'))
   const locations=[...sitemap.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/gi)].map(m=>m[1])
   const titles=new Set()
   for(const {name,path,video} of samples){
@@ -72,6 +74,11 @@ async function checkHTML(origin){
       .filter(obj=>[obj['@type']].flat().includes('VideoObject'))
     assert.equal(data.length,1,path+' VideoObject count')
     const schema=data[0]
+    assert(links(call,'/call/').includes(url),path+' missing link from call setup')
+    const item=sitemap.split('<url>').find(x=>x.includes('<loc>'+url+'</loc>')).split('</url>')[0]
+    for(const [field,value] of Object.entries({thumbnail_loc:schema.thumbnailUrl[0],content_loc:schema.contentUrl,duration:35,publication_date:schema.uploadDate})){
+      assert(item.includes('<video:'+field+'>'+value+'</video:'+field+'>'),path+' video sitemap '+field)
+    }
     assert(schema.name?.includes(name)&&schema.description?.trim(),path+' VideoObject name and description')
     assert(Number.isFinite(Date.parse(schema.uploadDate)),path+' uploadDate')
     assert.equal(schema.duration,'PT35S',path+' duration')
