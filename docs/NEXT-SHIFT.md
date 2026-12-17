@@ -1,5 +1,14 @@
 # Wonderpost · 下一次到公司后做什么
 
+## 2026-12-17 · 搜索与分享优化已合入，尚未部署
+
+[代码 0447a07](https://github.com/wangqingyi98/holiday-video/commit/0447a07800a7435e858d226c17864095e1072c31) 已通过本地验收。正式站仍是礼物首页版本 3fb324aa（store.js?v=20261217home）。Cloudflare Pages 手动发布，GitHub 推送不会上线。上次的 Wrangler 登录已退出。
+
+先核对最新 main 和线上版本。待本人完成 Cloudflare 授权后，从 cloudflare-site 仅上传 public 到 trywonderpost 的预览分支。对预览地址运行 node check-seo.mjs <URL>、WATCH_ORIGIN 指定地址的 check-watch.mjs，并检查手机端、分享图、视频和 Google 验证。通过后才发 main 并复测正式域名。不要切换支付或修改私有交付服务。
+
+[改动及观测计划](SEO-LOG.md) · 本次仅更新网站搜索与分享内容，未新增真实订单。
+
+
 ## 12 月 17 日 · 礼物制作页已成为正式首页
 
 [正式首页](https://trywonderpost.com/) 已直接展示试听、接听演练、信件、家庭版和定制。预览 42d23364、生产 3fb324aa，源码 a2c014f。保留 /gift/，两个入口规范网址均是根域名。/#certificate 在浏览器跳转到独立证书页，/call/ 保留 20 秒版本。保留 Google 验证标签，已带上 e01916a 的两条视频时间修复。地图现有 5 条规范地址，取代下方旧版 6 条的说明。无需重复发布。
