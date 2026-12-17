@@ -1,7 +1,7 @@
 // Local-only. All provider traffic is intercepted.
 import assert from 'node:assert/strict'
 import {DatabaseSync} from 'node:sqlite'
-import {generateKeyPairSync,verify} from 'node:crypto'
+import {generateKeyPairSync,verify,sign} from 'node:crypto'
 import {pay,products,record,selection} from './payments.mjs'
 const sql=new DatabaseSync(':memory:')
 const db={prepare(s){return {bind(...args){return {run:()=>sql.prepare(s).run(...args),first:()=>sql.prepare(s).get(...args)}},run:()=>sql.prepare(s).run()}}}
@@ -42,7 +42,15 @@ assert.equal((await start(single)).data.orderMerchantExternalId,a.data.orderMerc
 assert.equal((await record(db,{...a,mode:'test'})).status,403)
 assert.equal((await record(db,{...a,storeId:'other'})).status,403)
 assert.equal(await state(single),'pending')
-await record(db,a);await record(db,a)
+// Ephemeral public key overrides the SDK verifier in this offline process only.
+process.env.WAFFO_WEBHOOK_PROD_PUBLIC_KEY=pair.publicKey.export({format:'pem',type:'spki'})
+const t=Date.now()
+const sig=sign('sha256',Buffer.from(t+'.'+JSON.stringify(a)),pair.privateKey).toString('base64')
+const headers={'x-waffo-signature':'t='+t+',v1='+sig}
+assert.equal((await run('waffo',{...a,eventId:'altered'},headers)).status,401)
+assert.equal((await run('waffo',a,headers)).status,200)
+assert.equal((await run('waffo',a,headers)).status,200)
+delete process.env.WAFFO_WEBHOOK_PROD_PUBLIC_KEY
 assert.equal(await state(single),'paid_review')
 assert.equal((await run('checkout',single)).status,409)
 await record(db,{...a,eventType:'refund.succeeded'});await record(db,a)

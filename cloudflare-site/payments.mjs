@@ -88,16 +88,32 @@ export async function pay(request,env){
  const row=await db.prepare('SELECT state,created FROM wp_sales WHERE ref=?').bind(ref).first()
  if(!row)return reply(429)
  if(row.state!=='pending'||Date.now()/1000-row.created>1800)return reply(409)
+ let stage='key'
  try{
    const api=new WaffoPancake({merchantId:merchant,environment:'prod',privateKey:env.WAFFO_CHECKOUT_KEY,
-     fetch:(u,opts)=>fetch(u,{...opts,redirect:'error',signal:AbortSignal.timeout(14000)})})
+     fetch:async(u,opts)=>{
+       stage='network'
+       let res
+       try{
+         res=await globalThis.fetch(u,{...opts,redirect:'manual'})
+       }catch(err){
+         const kind=['internal error','network connection lost','too many','ssl','invalid','not a function','not allowed','not implemented','dns','timed out','disconnected','unreachable'].find(v=>err.message.toLowerCase().includes(v))
+         stage='network-'+(kind||err.name)
+         throw err
+       }
+       stage='gateway-'+res.status
+       return res
+     }})
+   stage='sign'
    const result=await api.checkout.anonymous.create({productId:p.id,currency:'USD',orderMerchantExternalId:ref,
       metadata:{product:p.id,selection:codes},successUrl:origin+'/paid/?r='+suffix,expiresInSeconds:1800},{idempotencyKey:ref})
+   stage='redirect'
    const link=new URL(result.checkoutUrl)
    if(link.protocol!=='https:'||link.username||link.password||!['pancake.waffo.ai','checkout.waffo.ai'].includes(link.host)||link.searchParams.has('test'))throw Error()
    return reply(200,{url:link.href,returnId:suffix})
  }catch(e){
    // Keep provider error bodies, signatures and checkout sessions out of logs.
-   return reply(502,{reason:Number.isInteger(e.status)?'gateway-'+e.status:'checkout-unavailable'})
+   const code=e.errors?.[0]?.code
+   return reply(424,{reason:stage,code:typeof code==='string'&&/^[A-Z_]{2,48}$/.test(code)?code:undefined})
  }
 }

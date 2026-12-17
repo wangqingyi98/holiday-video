@@ -127,3 +127,5 @@ button:not([hidden]) + .sampleLink,#stock[hidden] + #nameHelp{display:none}
  #compare tr>:last-child{width:21%}
  #compare .themes{grid-template-columns:1fr}
 }
+
+#payNow{width:100%;min-height:48px;font-size:17px}#payNow:disabled{opacity:.72;cursor:wait}#payNow+small{display:block;line-height:1.45}#panel .orderRequest #orderEmail{padding-bottom:0}

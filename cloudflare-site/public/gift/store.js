@@ -174,6 +174,12 @@ function closePanel(){
   else $('panel').close()
 }
 $('close').onclick=closePanel
+window.addEventListener('pageshow',event=>{
+  if(event.persisted&&$('payNow')?.disabled){
+    $('panel').close()
+    report('Returning from checkout? Check your Waffo receipt before starting another payment.')
+  }
+})
 $('panel').oncancel=e=>{e.preventDefault();closePanel()}
 $('mini').onclick=$('zoom').onclick=()=>showLetter(active(),null)
 function focusForm(){
@@ -200,11 +206,41 @@ function orderRequest(list){
   const body='Hello Wonderpost,\r\n\r\nI would like the '+plans[plan][0]+' gift ('+plans[plan][1]+' USD), selection '+code+'. Please confirm the selection, delivery time and payment link.\r\n\r\nThank you!'
   const box=add($('body'),'div','','orderRequest')
   add(box,'strong','Your selection · '+code).id='choiceCode'
-  add(box,'p','Send '+(plan==='single'?'this code':'both codes')+' from an adult’s email. We’ll reply with a delivery time and Waffo payment link. Pay with the same email. After payment, we’ll check and email '+(plan==='single'?'one 35-second MP4 and one PDF card.':'two 35-second MP4s and two PDF cards.'))
-  const link=add(box,'a','Request this gift by email','cta')
+  add(box,'p','Use an adult’s email at checkout. We check and email '+(plan==='single'?'one 35-second video and one PDF card':'two 35-second videos and two PDF cards')+' by hand. Delivery is not instant. Need it by a specific time? Ask us first.')
+  const submit=add(box,'button','Pay '+plans[plan][1]+' with Waffo','cta')
+  submit.id='payNow'
+  submit.type='button'
+  const status=add(box,'small','One-time payment in USD. Any applicable tax is shown at checkout.','hint')
+  status.setAttribute('role','status')
+  let busy=false
+  submit.onclick=async()=>{
+    if(busy)return
+    busy=submit.disabled=true
+    status.textContent='Opening secure checkout…'
+    const key='wpCheckout:'+code
+    try{
+      let order=JSON.parse(sessionStorage.getItem(key)||'null')
+      if(!order||order.until<Date.now()||order.codes.join(',')!==codes.join(',')){
+        order={codes,token:Array.from(crypto.getRandomValues(new Uint8Array(32)),n=>n.toString(16).padStart(2,'0')).join(''),until:Date.now()+1750000}
+        sessionStorage.setItem(key,JSON.stringify(order))
+      }
+      const res=await fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({codes,token:order.token}),referrerPolicy:'no-referrer',credentials:'omit'})
+      if(res.status===409){status.textContent='This checkout is closed or already paid. Check your Waffo receipt before trying again.';return}
+      if(!res.ok)throw Error()
+      const result=await res.json()
+      if(!['https://pancake.waffo.ai','https://checkout.waffo.ai'].includes(new URL(result.url).origin))throw Error()
+      sessionStorage.setItem('wpPending:'+result.returnId,JSON.stringify({codes,token:order.token}))
+      if(!submit.isConnected||!$('panel').open)return
+      location.assign(result.url)
+    }catch{
+      busy=submit.disabled=false
+      status.textContent='Checkout could not open. If you already paid, do not pay again. Otherwise retry or email us with your selection.'
+    }
+  }
+  const link=add(box,'a','Ask about timing or request help by email','link')
   link.id='orderEmail'
   link.href='mailto:'+address+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)
-  add(box,'p','No mail app? Send '+code+' to '+address+'. Each code identifies a name and message. Leave out personal details. Your notes stay in the free letters.','hint')
+  add(box,'p','Your personal note stays in the free letter. It won’t be added to the video or card.','hint')
   const terms=add(box,'div','','orderLinks')
   for(const [label,href] of [['Terms','/terms/'],['Privacy','/privacy/'],['Refunds','/refunds/']]){
     const a=add(terms,'a',label)
@@ -222,7 +258,7 @@ $('review').onclick=()=>{
     back=null
     modal(isCustom()?'Your custom draft':plan==='family'?'Your family set':'Review your gift')
     add($('body'),'p',plans[plan].join(' · ')+(isCustom()?' · By quote':' USD once'))
-    if(!isCustom())add($('body'),'p','Check your selections, then send the email request below. No details have been submitted.')
+    if(!isCustom())add($('body'),'p','Check the names and stories before paying. Your selection codes will be sent to Waffo when you open checkout.')
     else add($('body'),'p','No details have been submitted. Ask about a new name or a short message. We’ll confirm feasibility, price and timing before payment. Your draft stays here.')
     list.forEach((k,i)=>{
       const row=add($('body'),'article','')
