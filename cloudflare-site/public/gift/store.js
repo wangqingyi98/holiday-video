@@ -252,6 +252,7 @@ $('hear').onclick=()=>{
   const video=add($('body'),'video','')
   video.setAttribute('playsinline','')
   video.controls=true
+  video.addEventListener('playing',()=>window.wpTrack?.('name_preview_played'),{once:true})
   video.src='/gift/clips/'+name.toLowerCase()+'.mp4'
   const ok=add($('body'),'button','Yes, that sounds right','cta',()=>{
     if(k!==active()||sampleFor(k)!==name||video.error||ok.disabled)return
@@ -289,6 +290,12 @@ function playSample(k,sample,trial=false){
   const f=document.createElement('iframe')
   f.title='Recorded sample for '+sample
   f.src='/gift/player.html?v=20261216b'
+  f.addEventListener('load',()=>{
+    const movie=f.contentDocument?.getElementById('movie')
+    movie?.addEventListener('playing',()=>{
+      if(movie.currentSrc.includes('/clips/'))window.wpTrack?.('name_preview_played')
+    },{once:true})
+  })
   $('theater').append(f)
   $('theater').showModal()
 }
@@ -327,5 +334,18 @@ $('averySample').hidden=false
 $('averySample').onclick=()=>watchFull(1)
 $('picker').hidden=false
 document.querySelector('.checkout').hidden=false
+document.addEventListener('click',e=>{
+  if(e.target.closest('#orderEmail,#custom a.btn'))window.wpTrack?.('order_inquiry_started')
+})
+try{
+  const saved=JSON.parse(sessionStorage.getItem('wpChoice'))
+  sessionStorage.removeItem('wpChoice')
+  if(saved && saved.until>Date.now() && saved.entry===new URLSearchParams(location.search).get('via') &&
+    Number.isInteger(saved.index) && giftNames[saved.index]){
+    const name=giftNames[saved.index]
+    kids[0]=kid(name,name==='Avery'?'brave':'help')
+    if(name==='Avery')kids[1]=kid('Mia','help')
+  }
+}catch{}
 select('single')
 if(['#picker','#personalize','#build'].includes(location.hash))$(location.hash.slice(1)).scrollIntoView()

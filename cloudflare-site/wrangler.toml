@@ -1,0 +1,8 @@
+name = "trywonderpost"
+compatibility_date = "2026-12-13"
+pages_build_output_dir = "./public"
+
+[[d1_databases]]
+binding = "FUNNEL"
+database_name = "wonderpost-funnel-2026"
+database_id = "2f683ffe-603b-4886-9ca9-176d9d10f681"

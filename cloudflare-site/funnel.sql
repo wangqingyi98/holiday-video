@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS funnel (
+ day TEXT NOT NULL, scope TEXT NOT NULL, entry TEXT NOT NULL,
+ source TEXT NOT NULL, event TEXT NOT NULL, hits INTEGER NOT NULL,
+ PRIMARY KEY(day,scope,entry,source,event)
+) WITHOUT ROWID;

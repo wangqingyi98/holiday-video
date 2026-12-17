@@ -40,6 +40,14 @@ h1{max-width:18ch;text-wrap:balance}
 @media screen{body.ready .maker{display:none}body.ready #result{border-top:0;padding-top:20px;scroll-margin-top:0}}
 @page{size:portrait;margin:10mm}
 @media print{body.ready{background:white}body.ready :is(nav,.maker,#guide,footer,#result>div){display:none}body.ready main{width:auto;max-width:none}body.ready #result{padding:0;border:0;display:block}body.ready #card{width:175mm;max-width:100%;height:auto;box-shadow:none;margin:auto}}
+
+#giftOffer{margin:20px auto 0;padding:20px;text-align:left;background:#f7efdc;color:#123d34;border-radius:16px;border:1px solid #d5be91;max-width:440px}
+#giftOffer h3{font:normal 26px/1.1 Georgia;margin:6px 0 8px;color:inherit}
+#giftOffer small{font:700 11px/1.4 system-ui;letter-spacing:1.6px;color:#922330}
+#giftOffer p{font:15px/1.45 system-ui;color:inherit;margin:8px 0 14px}
+#giftNext{display:block;text-align:center;background:#98212c;color:white;text-decoration:none;border-radius:28px;padding:13px 10px;font:650 16px/1.3 system-ui}
+#giftNext:focus-visible{outline:3px solid #127367;outline-offset:3px}
+@media print{#giftOffer{display:none}}
 </style>
 <meta property="og:title" content="Free Printable Nice List Certificate from Santa | Wonderpost">
 <meta property="og:description" content="Add a nickname and a kind deed to a free Nice List certificate. Download a PNG or print at home on A4 or US Letter. No email or account required.">
@@ -78,7 +86,7 @@ h1{max-width:18ch;text-wrap:balance}
 <canvas id="card" role="img"></canvas>
 <div><h2 id="ready">Your certificate is ready</h2><p id="note"></p>
 <button id="saveCard">Download PNG</button><button id="print">Print certificate</button>
-<p><a href="#form" id="edit">Change the wording</a></p></div>
+<p><a href="#form" id="edit">Change the wording</a></p><aside id="giftOffer" aria-label="Optional gift for parents"><small>FOR GROWN-UPS · $4.99 FOR ONE</small><h3>Could Santa say their name?</h3><p>Choose from 7 names and 6 stories for a 35‑second video and a printable PDF card. The words on your certificate stay on the certificate.</p><a id="giftNext" href="/#personalize">Try a free name preview</a></aside></div>
 </section>
 <div id="guide">
 <section><h2>How to make a Nice List certificate</h2><ol><li>Enter a nickname and one kind deed. Leave out schools, addresses and contact details.</li><li>Choose Create my free certificate and check the wording.</li><li>Select Print certificate or Download PNG.</li></ol></section>
@@ -92,7 +100,7 @@ h1{max-width:18ch;text-wrap:balance}
 </div>
 </main>
 <footer><a href="/">Wonderpost</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/use/">Acceptable use</a></footer>
-<script src="/note.js"></script>
+<script src="/gift/catalog.js"></script><script src="/funnel.js"></script><script src="/note.js?v=20261217cro"></script>
 <script>
 keepsake('Mia','You read your little sister a bedtime story.');
 $('sample').src=$('card').toDataURL('image/png');
@@ -101,6 +109,10 @@ $('example').hidden=false;
 $('form').addEventListener('submit',()=>{
   if (!$('result').hidden) {
     document.body.classList.add('ready');
+    window.wpTrack?.('certificate_created');
+    const option=window.matchedChoice?.($('name').value) ?? -1;
+    $('giftNext').dataset.option=option;
+    $('giftNext').textContent=option<0?'Explore 7 names for free':'Preview '+giftNames[option]+' for free';
     $('example').hidden=true;
     window.scrollTo(0,0);
     $('card').setAttribute('aria-label','Nice List certificate for '+$('name').value.trim()+'. '+$('detail').value.trim());

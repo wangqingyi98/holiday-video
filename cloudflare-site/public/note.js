@@ -30,7 +30,7 @@ function keepsake(name,detail){
  for(let i=0;i<6;i++)dot(80+i*171,1623+rand()*34,395,'#ebdfc0');
  ctx.restore();label('W O N D E R P O S T    •    2 0 2 6',500,1288,21,green,'Arial','bold');
  c.setAttribute('aria-label',name+'’s Nice List certificate');
- $('saveCard').onclick=()=>{let link=document.createElement('a');link.href=c.toDataURL();link.download=name+'-Nice-List.png';link.click()}
+ $('saveCard').onclick=()=>{let link=document.createElement('a');link.href=c.toDataURL();link.download=name+'-Nice-List.png';link.click();window.wpTrack?.('certificate_downloaded')}
 }
 
 

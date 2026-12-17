@@ -8,6 +8,7 @@ const site=new URL('./public/',import.meta.url)
 const shots=process.env.QA_DIR
 const server=createServer((req,res)=>{
  const url=new URL(req.url,'http://localhost')
+ if(url.pathname==='/events'&&req.method==='POST'){res.writeHead(204).end();return}
  const f=new URL('.'+url.pathname+(url.pathname.endsWith('/')?'index.html':''),site)
  if(!f.href.startsWith(site.href)||!existsSync(f)){res.writeHead(404).end();return}
  const buf=readFileSync(f),type={html:'text/html; charset=utf-8',mp4:'video/mp4',css:'text/css',js:'text/javascript',webp:'image/webp',svg:'image/svg+xml'}[f.href.split('.').pop()]
@@ -45,7 +46,7 @@ try{
  await goto('/gift/')
  assert.equal(await p.locator('#stock option').count(),7)
  await goto('/')
- assert.equal(await p.locator('#questions details').count(),13)
+ assert.equal(await p.locator('#questions details').count(),16)
  assert(!/orders are closed|their name/i.test(await p.innerText('main')))
  assert(await p.evaluate(()=>document.querySelector('#plans').getBoundingClientRect().top>=document.querySelector('#trial').getBoundingClientRect().bottom))
  const faq=await p.evaluate(()=>JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent).mainEntity)
@@ -80,7 +81,7 @@ try{
  }
  console.log('Both 35-second calls played through to letters, preview first, FAQ matches schema')
  const requests=[]
- const trackGift=r=>requests.push(r)
+ const trackGift=r=>{if(r.url()!==origin+'/events')requests.push(r)}
  p.on('request',trackGift)
 
 
@@ -175,7 +176,7 @@ try{
  for(const route of ['/nice-list-certificate/']){
   await goto(route)
   const requests=[]
-  const track=r=>requests.push(r.url())
+  const track=r=>{if(r.url()!==origin+'/events')requests.push(r.url())}
   p.on('request',track)
   await p.fill('#name','Wren')
   await p.fill('#detail','You helped a friend.')
