@@ -2,15 +2,21 @@
 
 2026-12-17，北京时间。回家先用发帖账号登录 [Reddit 通知](https://www.reddit.com/notifications)，再点下面的评论直链。只统计我们评论下的直接回复。主帖有新评论、点赞或打开链接都不算接受赠送。GitHub 记录是手工快照，不会自动抓取 Reddit。
 
+## 17:25 公开复核 · 五条均不可见
+
+未登录读取下表五个评论直链（加 ?context=1），均显示 Comment removed by moderator。两条新评论在作者账号里仍显示正文，公开原帖没有查到对应正文。旧链接部分早期快照仍显示发布后 1 分钟的内容，更新的 7 小时快照显示移除。不能据此断定从未有人看到。
+
+账号通知、消息存档和聊天未见具体理由。无法确定人工操作、自动审核或账号状态。不补发、不转私信，不计入有效触达或赠送。后续记录应分别核对作者视图和公开视图。若要了解具体原因，可先询问版主，本次未联系。
+
 ## 逐条核对
 
 | 主题和原帖 | 我们的评论直链 | 最近检查 | 处理 |
 | --- | --- | --- | --- |
-| [低预算幼儿圣诞礼物](https://www.reddit.com/r/ChristmasGiftIdeas/comments/1ym6dn3/cheap_diy_gifts_for_kids_5_under/) | [三颗星留言](https://www.reddit.com/r/ChristmasGiftIdeas/comments/1ym6dn3/comment/19u935q291tk2/) | 17:23 登录后可读，未见直接回复 | 已免费提供可朗读版本，可赠 [Three-Stars.pdf](reddit-1217/Three-Stars.pdf) |
-| [女儿希望全家过得开心](https://www.reddit.com/r/ChristmasGiftIdeas/comments/1yecwn6/gift_from_santa_for_my_8_year_old_daughter/) | [心愿留言](https://www.reddit.com/r/ChristmasGiftIdeas/comments/1yecwn6/comment/19u93monr10g2/) | 17:23 限速结束后发布，登录后可读，未见直接回复 | [Christmas-Wish.pdf](reddit-1217/Christmas-Wish.pdf) 配家人写的小纸条 |
-| [AI 电话隐私顾虑](https://www.reddit.com/r/ChristmasGiftIdeas/comments/1ykw5g1/are_ai_santa_calls_weird/) | [隐私帖留言](https://www.reddit.com/r/ChristmasGiftIdeas/comments/1ykw5g1/comment/19u8ll8p3rk03/) | 17:14 Reddit 已移除评论 | 停止跟进，不补发 |
-| [为孩子制作视频](https://www.reddit.com/r/freetoolsAI/comments/1xt6zzw/best_option_to_make_a_video_from_santa/) | [脚本帖留言](https://www.reddit.com/r/freetoolsAI/comments/1xt6zzw/comment/19u8lm7itt1lu/) | 17:14 Reddit 已移除评论 | 停止跟进，不去同一作者的跨版帖重复留言 |
-| [育儿工具创作者展示](https://www.reddit.com/r/parenting_tech/comments/1yabs1i/) | [免费来电邀请](https://www.reddit.com/r/parenting_tech/comments/1yabs1i/comment/19u7wxbzp8qck/) | 17:14 登录后可读，未见直接回复 | 已邀请家长先自行体验，勿重复发布 |
+| [低预算幼儿圣诞礼物](https://www.reddit.com/r/ChristmasGiftIdeas/comments/1ym6dn3/cheap_diy_gifts_for_kids_5_under/) | [三颗星留言](https://www.reddit.com/r/ChristmasGiftIdeas/comments/1ym6dn3/comment/19u935q291tk2/) | 17:25 仅作者端可读，公开显示移除 | 赠信未确认送达，保留 [Three-Stars.pdf](reddit-1217/Three-Stars.pdf) |
+| [女儿希望全家过得开心](https://www.reddit.com/r/ChristmasGiftIdeas/comments/1yecwn6/gift_from_santa_for_my_8_year_old_daughter/) | [心愿留言](https://www.reddit.com/r/ChristmasGiftIdeas/comments/1yecwn6/comment/19u93monr10g2/) | 17:25 仅作者端可读，公开显示移除 | [Christmas-Wish.pdf](reddit-1217/Christmas-Wish.pdf) 配家人写的小纸条 |
+| [AI 电话隐私顾虑](https://www.reddit.com/r/ChristmasGiftIdeas/comments/1ykw5g1/are_ai_santa_calls_weird/) | [隐私帖留言](https://www.reddit.com/r/ChristmasGiftIdeas/comments/1ykw5g1/comment/19u8ll8p3rk03/) | 17:25 作者端和公开页均显示移除 | 停止跟进，不补发 |
+| [为孩子制作视频](https://www.reddit.com/r/freetoolsAI/comments/1xt6zzw/best_option_to_make_a_video_from_santa/) | [脚本帖留言](https://www.reddit.com/r/freetoolsAI/comments/1xt6zzw/comment/19u8lm7itt1lu/) | 17:25 作者端和公开页均显示移除 | 停止跟进，不去同一作者的跨版帖重复留言 |
+| [育儿工具创作者展示](https://www.reddit.com/r/parenting_tech/comments/1yabs1i/) | [免费来电邀请](https://www.reddit.com/r/parenting_tech/comments/1yabs1i/comment/19u7wxbzp8qck/) | 17:25 公开显示移除 | 已邀请家长先自行体验，勿重复发布 |
 
 ## 新留言内容
 
