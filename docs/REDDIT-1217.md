@@ -6,8 +6,8 @@
 
 | 主题和原帖 | 我们的评论直链 | 最近检查 | 处理 |
 | --- | --- | --- | --- |
-| [低预算幼儿圣诞礼物](https://www.reddit.com/r/ChristmasGiftIdeas/comments/1ym6dn3/cheap_diy_gifts_for_kids_5_under/) | [三颗星留言](https://www.reddit.com/r/ChristmasGiftIdeas/comments/1ym6dn3/comment/19u935q291tk2/) | 17:14 登录后可读，未见直接回复 | 已免费提供可朗读版本，可赠 [Three-Stars.pdf](reddit-1217/Three-Stars.pdf) |
-| [女儿希望全家过得开心](https://www.reddit.com/r/ChristmasGiftIdeas/comments/1yecwn6/gift_from_santa_for_my_8_year_old_daughter/) | 待确认 | 17:13 提交遇到限速，未计入已发 | [Christmas-Wish.pdf](reddit-1217/Christmas-Wish.pdf) 配家人写的小纸条 |
+| [低预算幼儿圣诞礼物](https://www.reddit.com/r/ChristmasGiftIdeas/comments/1ym6dn3/cheap_diy_gifts_for_kids_5_under/) | [三颗星留言](https://www.reddit.com/r/ChristmasGiftIdeas/comments/1ym6dn3/comment/19u935q291tk2/) | 17:23 登录后可读，未见直接回复 | 已免费提供可朗读版本，可赠 [Three-Stars.pdf](reddit-1217/Three-Stars.pdf) |
+| [女儿希望全家过得开心](https://www.reddit.com/r/ChristmasGiftIdeas/comments/1yecwn6/gift_from_santa_for_my_8_year_old_daughter/) | [心愿留言](https://www.reddit.com/r/ChristmasGiftIdeas/comments/1yecwn6/comment/19u93monr10g2/) | 17:23 限速结束后发布，登录后可读，未见直接回复 | [Christmas-Wish.pdf](reddit-1217/Christmas-Wish.pdf) 配家人写的小纸条 |
 | [AI 电话隐私顾虑](https://www.reddit.com/r/ChristmasGiftIdeas/comments/1ykw5g1/are_ai_santa_calls_weird/) | [隐私帖留言](https://www.reddit.com/r/ChristmasGiftIdeas/comments/1ykw5g1/comment/19u8ll8p3rk03/) | 17:14 Reddit 已移除评论 | 停止跟进，不补发 |
 | [为孩子制作视频](https://www.reddit.com/r/freetoolsAI/comments/1xt6zzw/best_option_to_make_a_video_from_santa/) | [脚本帖留言](https://www.reddit.com/r/freetoolsAI/comments/1xt6zzw/comment/19u8lm7itt1lu/) | 17:14 Reddit 已移除评论 | 停止跟进，不去同一作者的跨版帖重复留言 |
 | [育儿工具创作者展示](https://www.reddit.com/r/parenting_tech/comments/1yabs1i/) | [免费来电邀请](https://www.reddit.com/r/parenting_tech/comments/1yabs1i/comment/19u7wxbzp8qck/) | 17:14 登录后可读，未见直接回复 | 已邀请家长先自行体验，勿重复发布 |
