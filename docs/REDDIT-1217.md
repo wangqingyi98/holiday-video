@@ -1,0 +1,33 @@
+# Wonderpost · Reddit 家长反馈跟进
+
+2026-12-17，北京时间。回家先用发帖账号登录 [Reddit 通知](https://www.reddit.com/notifications)，再点下面的评论直链。只统计我们评论下的直接回复。主帖有新评论、点赞或打开链接都不算接受赠送。GitHub 记录是手工快照，不会自动抓取 Reddit。
+
+## 逐条核对
+
+| 主题和原帖 | 我们的评论直链 | 最近检查 | 处理 |
+| --- | --- | --- | --- |
+| [低预算幼儿圣诞礼物](https://www.reddit.com/r/ChristmasGiftIdeas/comments/1ym6dn3/cheap_diy_gifts_for_kids_5_under/) | [三颗星留言](https://www.reddit.com/r/ChristmasGiftIdeas/comments/1ym6dn3/comment/19u935q291tk2/) | 17:14 登录后可读，未见直接回复 | 已免费提供可朗读版本，可赠 [Three-Stars.pdf](reddit-1217/Three-Stars.pdf) |
+| [女儿希望全家过得开心](https://www.reddit.com/r/ChristmasGiftIdeas/comments/1yecwn6/gift_from_santa_for_my_8_year_old_daughter/) | 待确认 | 17:13 提交遇到限速，未计入已发 | [Christmas-Wish.pdf](reddit-1217/Christmas-Wish.pdf) 配家人写的小纸条 |
+| [AI 电话隐私顾虑](https://www.reddit.com/r/ChristmasGiftIdeas/comments/1ykw5g1/are_ai_santa_calls_weird/) | [隐私帖留言](https://www.reddit.com/r/ChristmasGiftIdeas/comments/1ykw5g1/comment/19u8ll8p3rk03/) | 17:14 Reddit 已移除评论 | 停止跟进，不补发 |
+| [为孩子制作视频](https://www.reddit.com/r/freetoolsAI/comments/1xt6zzw/best_option_to_make_a_video_from_santa/) | [脚本帖留言](https://www.reddit.com/r/freetoolsAI/comments/1xt6zzw/comment/19u8lm7itt1lu/) | 17:14 Reddit 已移除评论 | 停止跟进，不去同一作者的跨版帖重复留言 |
+| [育儿工具创作者展示](https://www.reddit.com/r/parenting_tech/comments/1yabs1i/) | [免费来电邀请](https://www.reddit.com/r/parenting_tech/comments/1yabs1i/comment/19u7wxbzp8qck/) | 17:14 登录后可读，未见直接回复 | 已邀请家长先自行体验，勿重复发布 |
+
+## 新留言内容
+
+### Three little stars
+
+I'd use the back of an envelope to draw three big stars and tape them around the living room where the kids can spot them. No wrapping or shopping. The five-year-old can lead the hunt, the three-year-old can point, and the baby can join in from your arms. You could read this out in the morning: “Three stars slipped out of my pocket as I flew over your house! Can you find them together? Give each one a big smile so I can see it shining from my sleigh. Love, Santa.”
+
+I make Santa letters and videos at Wonderpost. I made a one-page version of this letter and you're welcome to it free if you'd like it. No names, photos or review needed. The read-aloud version works just as well if you don't have a printer.
+
+### The wish I remembered
+
+I'd give her a little envelope of happy moments. Ask each person in the family to write down one thing they'd love to do with her on Christmas Day. “I'll make pancakes with you in our pajamas.” “You pick the song and I'll dance with you in the kitchen.” Tuck those slips inside a note from Santa: “When I got to your wish, I put down my pencil and read it twice. You included everyone in your wish. I made sure that included you, too.”
+
+I make Santa letters and videos at Wonderpost, and her wish really stuck with me. I wrote a full one-page letter to go with the slips. Happy to give it to you for free if you'd like it. No personal details or review needed.
+
+## 家长愿意体验后
+
+先核对原帖和版规。只在对方需要时提供对应信件，私仓链接不可直接发给家长。可把信件正文放在公开回复里，不索取孩子资料、邮箱或照片。若愿意谈体验，只问一个可选问题，例如 “Was there anything you’d change to make this easier to use at home?” 不要求好评或转发。把反馈匿名概括在本页，区分信件反馈、视频体验和实际付费。
+
+不联系 [r/Parenting 定制视频求助](https://www.reddit.com/r/Parenting/comments/1ylszu7/any_recommendations_on_a_custom_santa_video_for/)（版规禁止自荐和征集反馈）、[Tin Can 来电求助](https://www.reddit.com/r/tincanphone/comments/1yl5bc2/christmas_magic_from_the_community/)（家庭明确反对 AI）、[驯鹿枕头求助](https://www.reddit.com/r/christmas/comments/1ymrihm/help_santa_situation/)（禁止免费自荐）。X 和外链投稿由 Cyrene 负责。

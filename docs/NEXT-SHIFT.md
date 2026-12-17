@@ -1,5 +1,9 @@
 # Wonderpost · 下一次到公司后做什么
 
+## 12 月 17 日 · 回家先查 Reddit
+
+打开 [评论直链、状态与赠信文件](REDDIT-1217.md)，登录 Reddit 查看通知和评论下的回复。已移除的旧评论不要补发。不要把私有 GitHub 链接直接发给家长。
+
 ## 12 月 17 日 16:45 · 正式订单工作台上线
 
 已核实[店主后台](https://wonderpost-order-desk.pebblyimage65.chatgpt.site/desk.html)顶部读取正式站数据，当时无付款或退款记录。官网 1207e2b0，代码 c45ac63，私有 Sites 源码 d38bfa8。后台底部仍是模拟单。首笔真实成交请按 [人工交付说明](ORDERS-LIVE.md) 核对邮件、选项、付款邮箱和退款状态。尚未启用自动发货。
