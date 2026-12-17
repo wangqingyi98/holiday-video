@@ -108,3 +108,22 @@ footer{display:flex;flex-wrap:wrap;gap:14px 22px;justify-content:center}
 button:not([hidden]) + .sampleLink,#stock[hidden] + #nameHelp{display:none}
 #nameHelp{display:block;margin-top:7px;color:#465e53}
 @media (scripting:none){#try{display:none}}
+
+#compare{border-top:1px solid var(--line);max-width:840px}
+#compare table{width:100%;border-collapse:collapse;text-align:left;font-size:1rem}
+#compare th,#compare td{padding:14px 12px;vertical-align:top;border-bottom:1px solid var(--line)}
+#compare thead{background:var(--green);color:#fffaf0}
+#compare th:first-child{width:24%}
+#compare tr>:last-child{text-align:right;font-weight:700;width:16%}
+#compare a{text-decoration:underline;text-underline-offset:3px}
+#compare h3{margin:26px 0 8px;font-size:1.6rem}
+#compare .themes{display:grid;grid-template-columns:1fr 1fr;gap:6px 20px;padding:0 0 0 20px;margin:16px 0}
+#compare .themes li::marker{color:var(--red)}
+#compare p{max-width:70ch}
+@media(max-width:600px){
+ #compare table{font-size:.9rem;line-height:1.45}
+ #compare th,#compare td{padding:12px 5px;overflow-wrap:anywhere}
+ #compare th:first-child{width:31%;overflow-wrap:normal}
+ #compare tr>:last-child{width:21%}
+ #compare .themes{grid-template-columns:1fr}
+}

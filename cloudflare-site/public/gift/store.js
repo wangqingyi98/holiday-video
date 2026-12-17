@@ -48,8 +48,8 @@ function fit(svg){
     if(width>590)t.setAttribute('font-size',Math.floor(+t.getAttribute('font-size')*590/width))
   }
 }
-giftNames.forEach(n=>$('stock').add(new Option(n,n)))
-giftMessages.forEach(m=>$('moment').add(new Option(m.label,m.id)))
+if (!$('stock').options.length) giftNames.forEach(n=>$('stock').add(new Option(n,n)))
+if (!$('moment').options.length) giftMessages.forEach(m=>$('moment').add(new Option(m.label,m.id)))
 function refresh(){
   const k=active()
   $('confirmEve').hidden=k.moment!=='eve'
