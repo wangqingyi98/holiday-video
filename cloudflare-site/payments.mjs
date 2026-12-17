@@ -24,6 +24,15 @@ async function setup(db){
  bucket TEXT NOT NULL,state TEXT NOT NULL DEFAULT 'pending',ord TEXT UNIQUE,payment TEXT UNIQUE,
  event TEXT UNIQUE,changed INTEGER)`).run()
  await db.prepare('CREATE INDEX IF NOT EXISTS wp_sales_limit ON wp_sales(bucket,created)').run()
+ await db.prepare('CREATE TABLE IF NOT EXISTS wp_delivery_contact(ref TEXT PRIMARY KEY,ord TEXT NOT NULL,email TEXT NOT NULL)').run()
+}
+export async function sales(db){
+ await setup(db)
+ const {results}=await db.prepare(`SELECT s.ord,s.state,s.codes,s.plan,s.changed,
+ CASE WHEN s.state='paid_review' THEN c.email END AS email
+ FROM wp_sales s LEFT JOIN wp_delivery_contact c ON c.ref=s.ref AND c.ord=s.ord
+ WHERE s.state IN ('paid_review','check','refunded') ORDER BY s.changed DESC,s.ord DESC LIMIT 201`).all()
+ return reply(200,{orders:results.slice(0,200),more:results.length>200})
 }
 export async function record(db,event){
  const d=event?.data,ref=d?.orderMerchantExternalId
@@ -46,12 +55,22 @@ export async function record(db,event){
  const ok=d.paymentStatus==='succeeded'&&d.orderStatus==='completed'&&d.currency==='USD'&&
    d.productName===p.title&&(!d.productId||d.productId===p.id)&&m?.product===p.id&&m?.selection===row.codes&&
    base===p.price&&total===base+tax&&money(d.chargedAmount??d.amount)===total&&ident(d.paymentId)
+ // Link to the verified order before changing state. A retry can finish an interrupted write.
+ const email=typeof d.buyerEmail==='string'?d.buyerEmail.trim():''
+ if(ok&&email.length<=254&&/^[^\s@\x00-\x1f]+@[^\s@\x00-\x1f]+\.[^\s@\x00-\x1f]+$/.test(email)){
+   await db.prepare("INSERT OR IGNORE INTO wp_delivery_contact(ref,ord,email) SELECT ref,?,? FROM wp_sales WHERE ref=? AND state='pending'").bind(d.orderId,email,ref).run()
+ }
  await db.prepare("UPDATE wp_sales SET state=?,ord=?,payment=?,event=?,changed=unixepoch() WHERE ref=? AND state='pending'")
    .bind(ok?'paid_review':'check',d.orderId,ident(d.paymentId)?d.paymentId:null,event.eventId,ref).run()
  return reply(200,{received:true})
 }
 export async function pay(request,env){
  const url=new URL(request.url),db=env.FUNNEL
+ if(url.origin===origin&&url.pathname==='/api/desk-sales'&&!url.search&&request.method==='GET'){
+   const auth=request.headers.get('authorization')||''
+   if(!/^Bearer [a-f0-9]{64}$/.test(auth)||await digest(auth.slice(7))!=='c03774c09c46b0af3b24514c9f71899e99e166534310b3e3cae610f0cff90c9f')return reply(401)
+   return sales(db)
+ }
  if(url.origin!==origin||url.search||request.method!=='POST')return reply(404)
  const hook=url.pathname==='/api/waffo'
  if(!hook&&(!['/api/checkout','/api/payment-status'].includes(url.pathname)||request.headers.get('origin')!==origin||request.headers.get('content-type')!=='application/json'))return reply(403)

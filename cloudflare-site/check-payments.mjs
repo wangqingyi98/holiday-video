@@ -2,9 +2,9 @@
 import assert from 'node:assert/strict'
 import {DatabaseSync} from 'node:sqlite'
 import {generateKeyPairSync,verify,sign} from 'node:crypto'
-import {pay,products,record,selection} from './payments.mjs'
+import {pay,products,record,selection,sales} from './payments.mjs'
 const sql=new DatabaseSync(':memory:')
-const db={prepare(s){return {bind(...args){return {run:()=>sql.prepare(s).run(...args),first:()=>sql.prepare(s).get(...args)}},run:()=>sql.prepare(s).run()}}}
+const db={prepare(s){return {bind(...args){return {run:()=>sql.prepare(s).run(...args),first:()=>sql.prepare(s).get(...args)}},run:()=>sql.prepare(s).run(),all:()=>({results:sql.prepare(s).all()})}}}
 const pair=generateKeyPairSync('rsa',{modulusLength:2048})
 const env={FUNNEL:db,WAFFO_CHECKOUT_KEY:pair.privateKey.export({format:'der',type:'pkcs8'}).toString('base64')}
 const origin='https://trywonderpost.com'
@@ -44,6 +44,7 @@ assert.equal((await record(db,{...a,storeId:'other'})).status,403)
 assert.equal(await state(single),'pending')
 // Ephemeral public key overrides the SDK verifier in this offline process only.
 process.env.WAFFO_WEBHOOK_PROD_PUBLIC_KEY=pair.publicKey.export({format:'pem',type:'spki'})
+a.data.buyerEmail='parent+one@example.org'
 const t=Date.now()
 const sig=sign('sha256',Buffer.from(t+'.'+JSON.stringify(a)),pair.privateKey).toString('base64')
 const headers={'x-waffo-signature':'t='+t+',v1='+sig}
@@ -52,9 +53,14 @@ assert.equal((await run('waffo',a,headers)).status,200)
 assert.equal((await run('waffo',a,headers)).status,200)
 delete process.env.WAFFO_WEBHOOK_PROD_PUBLIC_KEY
 assert.equal(await state(single),'paid_review')
+const list=async()=> (await (await sales(db)).json()).orders
+assert.equal((await list())[0].email,a.data.buyerEmail)
+assert.equal((await pay(new Request(origin+'/api/desk-sales'),env)).status,401)
+assert.equal(JSON.stringify(await (await run('payment-status',single)).json()).includes('@'),false)
 assert.equal((await run('checkout',single)).status,409)
 await record(db,{...a,eventType:'refund.succeeded'});await record(db,a)
 assert.equal(await state(single),'refunded')
+assert.equal((await list())[0].email,null)
 const b=await start(family)
 b.data.amount='4.99'
 await record(db,b)
@@ -65,6 +71,8 @@ assert.equal(await state(c),'refunded')
 const d={...family,token:'4'.repeat(64)},ed=await start(d)
 ed.data.listPrice={total:'8.79',subtotal:'7.99',taxAmount:'0.80'}
 ed.data.chargedAmount='8.79'
+ed.data.buyerEmail='family@example.org'
 await record(db,ed)
 assert.equal(await state(d),'paid_review')
+assert.equal((await list()).find(x=>x.email===ed.data.buyerEmail).codes,d.codes.join(','))
 console.log('OK: signed checkouts, catalog, scope, webhook rejection, payment checks, retries, refunds, tax')
