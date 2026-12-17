@@ -1,6 +1,14 @@
 # Wonderpost · Reddit 家长反馈跟进
 
-**已暂停推广。** 12 月 17 日检查 [官方申诉页](https://www.reddit.com/appeals)，当前账号可填写垃圾内容、虚假活动或封禁规避申诉。本人登录可看个人页，未登录抓取未获得可信的账号状态提示。结合跨三个社区的五条评论均不可见，怀疑账号级过滤，未确认具体原因。未提交申诉或联系版主。用户明确恢复前不做推广或测试发帖。
+**已暂停推广。** 12 月 17 日检查 [官方申诉页](https://www.reddit.com/appeals)，当前账号可填写垃圾内容、虚假活动或封禁规避申诉。本人登录可看个人页，未登录抓取未获得可信的账号状态提示。结合跨三个社区的五条评论均不可见，怀疑账号级过滤，未确认具体原因。未联系版主。用户明确恢复前不做推广或测试发帖。
+
+## 12 月 17 日 17:38 北京时间 · 申诉待确认
+
+按用户授权，在官方申诉页点击提交一次。表单仍保留文字，未见成功或失败提示，重新打开页面及检查通知也未确认收件。不要重复提交。后续只读检查 Reddit 通知，收到回复再更新。即使解除限制，推广也继续暂停，直到用户明确恢复。
+
+原稿超过 250 字符，仅将称呼缩为 Hi team, 。表单显示 250/250，实际填写内容如下。
+
+> Hi team, I used AI to help write and post comments about my Christmas project, Wonderpost. I offered free Santa letters and videos to help families. I'm sorry if this came across as spam. I've stopped promoting it. Could you please review my account?
 
 2026-12-17，北京时间。回家先用发帖账号登录 [Reddit 通知](https://www.reddit.com/notifications)，再点下面的评论直链。只统计我们评论下的直接回复。主帖有新评论、点赞或打开链接都不算接受赠送。GitHub 记录是手工快照，不会自动抓取 Reddit。
 
