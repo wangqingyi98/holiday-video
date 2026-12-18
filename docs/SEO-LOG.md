@@ -1,5 +1,24 @@
 # SEO 实验记录
 
+## 2026-12-18 10:00–10:01 北京时间 · Bing 首次提交
+
+通过 Cloudflare 新增仅 DNS 的验证 CNAME，Bing 确认添加 https://trywonderpost.com/ 成功。没有授权导入其他 GSC 站点。线上 robots.txt 允许抓取并声明 [sitemap.xml](https://trywonderpost.com/sitemap.xml)。
+
+- [Sitemaps](https://www.bing.com/webmasters/sitemaps?siteUrl=https://trywonderpost.com/) 已收到站点地图，复核时为 Processing，暂无解析结果。
+- [URL Submission](https://www.bing.com/webmasters/submiturl?siteUrl=https://trywonderpost.com/) 返回成功，历史列表逐条匹配，今日提交 6，剩余 94。
+- [URL Inspection](https://www.bing.com/webmasters/urlinspection?siteUrl=https://trywonderpost.com/) 逐页读取 Bing Index。以下 6 个 URL 访问均直接返回 HTTP 200，未见 HTML noindex。
+
+| 页面 | Bing 状态 |
+| --- | --- |
+| [首页](https://trywonderpost.com/) | 已收录，可展示。报告提示 Title too long，待核对抓取版本 |
+| [免费来电](https://trywonderpost.com/call/) | 已发现，未抓取 |
+| [免费证书](https://trywonderpost.com/nice-list-certificate/) | 已发现，未抓取 |
+| [Mia 样片](https://trywonderpost.com/watch/mia/) | 已发现，未抓取 |
+| [Avery 样片](https://trywonderpost.com/watch/avery/) | 已发现，未抓取 |
+| [来电对比](https://trywonderpost.com/compare/santa-calls/) | 已发现，未抓取 |
+
+首页收录时间未知。后台提示新站报表可能需要 48 小时才有数据，不代表 48 小时内一定收录。后续先查解析、抓取和索引状态，再看曝光和点击。
+
 ## 2026-12-17 · 约 14:24 北京时间正式发布 cb237ce4
 
 [正式站](https://trywonderpost.com/) · [手机预览](https://gift-preview-1217.trywonderpost.pages.dev/) · [转化计数与查询方法](FUNNEL-1217.md)。已上线证书与来电结束推荐、7 类汇总事件、16 组 FAQ。上版 7d307def。Cloudflare 临时登录已退出，支付和订单服务未改。

@@ -1,5 +1,11 @@
 # Wonderpost · 下一次到公司后做什么
 
+## 12 月 18 日 · Bing 与跨电脑版本差异
+
+1. [Bing 已接收 6 个 URL](SEO-LOG.md)。后续查 Sitemap 处理状态及 5 页抓取进度，不要重复提交。保留 Cloudflare 的 Bing 验证 CNAME。
+2. 线上已有 /compare/santa-calls/，main 在 6838eae 时未包含该页，仓库站点地图仅 5 项。回家先核查本地未推送的修改并合并，避免直接用旧版本覆盖生产。此次只更新文档，没有重新部署网站。
+3. 回家优先核实 42 套素材验收及自动交付实际进度，完成后同步 GitHub。Reddit 继续暂停，X 与外链投稿仍由 Cyrene 负责。
+
 ## 2026-12-17 晚 · 回家接手获客调查（待做）
 
 **先查 [AISanta.fun](https://aisanta.fun/) 和 [Cirrela](https://cirrela.com/) 如何接触第一批家长。** 先读 [AISanta 既有拆解](seo-1217/AISanta.md) 和 [Cirrela 页面对比](STORE-GAPS-1216.md)，这次重点查获客，不重复拆解购买页。
