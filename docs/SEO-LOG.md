@@ -1,5 +1,9 @@
 # SEO 实验记录
 
+## 12 月 18 日 10:45 · 六页优化已正式发布
+
+[美国市场 19 问覆盖表、正式站复测和版本记录](geo-1218/coverage.md)。当前生产版本 75174d6f。下方只读诊断与原报告是发布前基线。后续复查抓取、曝光、品牌识别。外链交给 Cyrene，Reddit 暂停。
+
 ## 2026-12-18 10:21 北京时间 · Wonderpost 品牌与首页
 
 发布前用 Chrome 无痕、Google 英语、gl=us、pws=0 单次抽查，非美国本地固定排名。Wonderpost Santa video 未见官网首屏结果，Google AI Mode 单问品牌时混淆其他服务，带 trywonderpost.com 时能解释产品和价格。免费无 App 视频来电、5 美元以内的个性化视频和免费证书等非品牌查询未见本站进入本次首页。未测 ChatGPT 或 Perplexity。

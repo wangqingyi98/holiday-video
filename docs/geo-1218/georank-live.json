@@ -1,0 +1,593 @@
+{
+  "revision": "424a0cf92b37ad63c94ae9dc6f39745189ab7c94",
+  "date": "2026-12-18",
+  "engine": "Local GEORank deterministic checks only, no LLM",
+  "weights": {
+    "schema": 0.3,
+    "content": 0.3,
+    "meta": 0.2,
+    "citation": 0.2
+  },
+  "pages": [
+    {
+      "url": "https://trywonderpost.com/",
+      "canonical": "https://trywonderpost.com/",
+      "title": "Wonderpost | Personalized Santa Videos & Free Santa Calls",
+      "h1": "Wonderpost Santa videos",
+      "metaRobots": [
+        "index,follow,max-image-preview:large,max-video-preview:-1"
+      ],
+      "mobileSameText": true,
+      "internalTargets": [
+        "/",
+        "/call/",
+        "/cdn-cgi/l/email-protection",
+        "/compare/santa-calls/",
+        "/gift/letter-sample.svg",
+        "/gift/samples/avery-brave.mp4",
+        "/gift/samples/mia-help.mp4",
+        "/nice-list-certificate/",
+        "/privacy/",
+        "/refunds/",
+        "/terms/",
+        "/use/",
+        "/watch/avery/",
+        "/watch/mia/"
+      ],
+      "main": true,
+      "sameAs": false,
+      "overall": 78,
+      "schema": {
+        "found_types": [
+          "FAQPage",
+          "Organization",
+          "Product",
+          "WebSite",
+          "WebPage"
+        ],
+        "missing_recommended": [
+          "Article",
+          "BreadcrumbList"
+        ],
+        "schema_count": 2,
+        "score": 80,
+        "coverage_ratio": 60,
+        "has_faq": true,
+        "has_org": true,
+        "has_article": false,
+        "has_breadcrumb": false,
+        "has_product": true,
+        "has_website": true
+      },
+      "content": {
+        "h1_count": 1,
+        "h2_count": 7,
+        "h3_count": 5,
+        "paragraph_count": 36,
+        "word_count": 1844,
+        "character_count": 8245,
+        "reading_time_minutes": 18,
+        "has_single_h1": true,
+        "has_h2_structure": true,
+        "first_para_quality": true,
+        "heading_hierarchy_ok": true,
+        "list_count": 2,
+        "table_count": 1,
+        "image_count": 1,
+        "image_with_alt_count": 1,
+        "image_alt_ratio": 100,
+        "faq_like_sections": 0,
+        "cta_count": 0,
+        "score": 100
+      },
+      "meta": {
+        "checks": {
+          "title": true,
+          "title_length": 57,
+          "html_lang": true,
+          "meta_description": true,
+          "meta_description_length": 163,
+          "canonical": true,
+          "viewport": true,
+          "robots": true,
+          "favicon": true,
+          "og_title": true,
+          "og_description": true,
+          "og_image": true,
+          "og_type": true,
+          "og_locale": true,
+          "twitter_card": true
+        },
+        "missing": [],
+        "score": 100,
+        "preview_score": 100
+      },
+      "outboundCitation": {
+        "external_link_count": 1,
+        "authority_link_count": 0,
+        "internal_link_count": 0,
+        "social_link_count": 0,
+        "authority_links": [],
+        "social_links": [],
+        "score": 20
+      }
+    },
+    {
+      "url": "https://trywonderpost.com/call/",
+      "canonical": "https://trywonderpost.com/call/",
+      "title": "Free Simulated Santa Video Call (No App) | Wonderpost",
+      "h1": "Santa’s calling for Mia",
+      "metaRobots": [
+        "index,follow,max-image-preview:large,max-video-preview:-1"
+      ],
+      "mobileSameText": true,
+      "internalTargets": [
+        "/",
+        "/compare/santa-calls/",
+        "/nice-list-certificate/",
+        "/watch/avery/",
+        "/watch/mia/"
+      ],
+      "main": true,
+      "sameAs": false,
+      "overall": 57,
+      "schema": {
+        "found_types": [
+          "WebApplication",
+          "FAQPage"
+        ],
+        "missing_recommended": [
+          "WebSite",
+          "Organization",
+          "Article",
+          "BreadcrumbList"
+        ],
+        "schema_count": 1,
+        "score": 32,
+        "coverage_ratio": 20,
+        "has_faq": true,
+        "has_org": false,
+        "has_article": false,
+        "has_breadcrumb": false,
+        "has_product": false,
+        "has_website": false
+      },
+      "content": {
+        "h1_count": 1,
+        "h2_count": 4,
+        "h3_count": 1,
+        "paragraph_count": 14,
+        "word_count": 454,
+        "character_count": 1953,
+        "reading_time_minutes": 4,
+        "has_single_h1": true,
+        "has_h2_structure": true,
+        "first_para_quality": true,
+        "heading_hierarchy_ok": true,
+        "list_count": 0,
+        "table_count": 0,
+        "image_count": 3,
+        "image_with_alt_count": 3,
+        "image_alt_ratio": 100,
+        "faq_like_sections": 0,
+        "cta_count": 0,
+        "score": 90
+      },
+      "meta": {
+        "checks": {
+          "title": true,
+          "title_length": 53,
+          "html_lang": true,
+          "meta_description": true,
+          "meta_description_length": 155,
+          "canonical": true,
+          "viewport": true,
+          "robots": true,
+          "favicon": true,
+          "og_title": true,
+          "og_description": true,
+          "og_image": true,
+          "og_type": true,
+          "og_locale": true,
+          "twitter_card": true
+        },
+        "missing": [],
+        "score": 100,
+        "preview_score": 100
+      },
+      "outboundCitation": {
+        "external_link_count": 0,
+        "authority_link_count": 0,
+        "internal_link_count": 0,
+        "social_link_count": 0,
+        "authority_links": [],
+        "social_links": [],
+        "score": 0
+      }
+    },
+    {
+      "url": "https://trywonderpost.com/nice-list-certificate/",
+      "canonical": "https://trywonderpost.com/nice-list-certificate/",
+      "title": "Free Printable Nice List Certificate from Santa | Wonderpost",
+      "h1": "Free printable Nice List certificate",
+      "metaRobots": [
+        "index,follow,max-image-preview:large,max-video-preview:-1"
+      ],
+      "mobileSameText": true,
+      "internalTargets": [
+        "/",
+        "/call/",
+        "/compare/santa-calls/",
+        "/nice-list-certificate/",
+        "/privacy/",
+        "/terms/",
+        "/use/"
+      ],
+      "main": true,
+      "sameAs": false,
+      "overall": 60,
+      "schema": {
+        "found_types": [
+          "WebApplication",
+          "HowTo"
+        ],
+        "missing_recommended": [
+          "WebSite",
+          "Organization",
+          "FAQPage",
+          "Article",
+          "BreadcrumbList"
+        ],
+        "schema_count": 1,
+        "score": 32,
+        "coverage_ratio": 0,
+        "has_faq": false,
+        "has_org": false,
+        "has_article": false,
+        "has_breadcrumb": false,
+        "has_product": false,
+        "has_website": false
+      },
+      "content": {
+        "h1_count": 1,
+        "h2_count": 4,
+        "h3_count": 1,
+        "paragraph_count": 8,
+        "word_count": 315,
+        "character_count": 1501,
+        "reading_time_minutes": 3,
+        "has_single_h1": true,
+        "has_h2_structure": true,
+        "first_para_quality": true,
+        "heading_hierarchy_ok": true,
+        "list_count": 2,
+        "table_count": 0,
+        "image_count": 1,
+        "image_with_alt_count": 1,
+        "image_alt_ratio": 100,
+        "faq_like_sections": 0,
+        "cta_count": 0,
+        "score": 100
+      },
+      "meta": {
+        "checks": {
+          "title": true,
+          "title_length": 60,
+          "html_lang": true,
+          "meta_description": true,
+          "meta_description_length": 145,
+          "canonical": true,
+          "viewport": true,
+          "robots": true,
+          "favicon": true,
+          "og_title": true,
+          "og_description": true,
+          "og_image": true,
+          "og_type": true,
+          "og_locale": true,
+          "twitter_card": true
+        },
+        "missing": [],
+        "score": 100,
+        "preview_score": 100
+      },
+      "outboundCitation": {
+        "external_link_count": 0,
+        "authority_link_count": 0,
+        "internal_link_count": 0,
+        "social_link_count": 0,
+        "authority_links": [],
+        "social_links": [],
+        "score": 0
+      }
+    },
+    {
+      "url": "https://trywonderpost.com/watch/mia/",
+      "canonical": "https://trywonderpost.com/watch/mia/",
+      "title": "Free Santa Video for Mia – Helping at Home | Wonderpost",
+      "h1": "Santa video for Mia",
+      "metaRobots": [
+        "index,follow,max-image-preview:large,max-video-preview:-1"
+      ],
+      "mobileSameText": true,
+      "internalTargets": [
+        "/",
+        "/call/",
+        "/compare/santa-calls/",
+        "/gift/samples/mia-help.mp4",
+        "/nice-list-certificate/",
+        "/privacy/",
+        "/terms/",
+        "/watch/avery/"
+      ],
+      "main": true,
+      "sameAs": false,
+      "overall": 57,
+      "schema": {
+        "found_types": [
+          "VideoObject",
+          "BreadcrumbList"
+        ],
+        "missing_recommended": [
+          "WebSite",
+          "Organization",
+          "FAQPage",
+          "Article"
+        ],
+        "schema_count": 2,
+        "score": 32,
+        "coverage_ratio": 20,
+        "has_faq": false,
+        "has_org": false,
+        "has_article": false,
+        "has_breadcrumb": true,
+        "has_product": false,
+        "has_website": false
+      },
+      "content": {
+        "h1_count": 1,
+        "h2_count": 2,
+        "h3_count": 0,
+        "paragraph_count": 7,
+        "word_count": 230,
+        "character_count": 1027,
+        "reading_time_minutes": 2,
+        "has_single_h1": true,
+        "has_h2_structure": true,
+        "first_para_quality": true,
+        "heading_hierarchy_ok": true,
+        "list_count": 0,
+        "table_count": 0,
+        "image_count": 0,
+        "image_with_alt_count": 0,
+        "image_alt_ratio": 100,
+        "faq_like_sections": 0,
+        "cta_count": 0,
+        "score": 90
+      },
+      "meta": {
+        "checks": {
+          "title": true,
+          "title_length": 55,
+          "html_lang": true,
+          "meta_description": true,
+          "meta_description_length": 134,
+          "canonical": true,
+          "viewport": true,
+          "robots": true,
+          "favicon": true,
+          "og_title": true,
+          "og_description": true,
+          "og_image": true,
+          "og_type": true,
+          "og_locale": true,
+          "twitter_card": true
+        },
+        "missing": [],
+        "score": 100,
+        "preview_score": 100
+      },
+      "outboundCitation": {
+        "external_link_count": 0,
+        "authority_link_count": 0,
+        "internal_link_count": 0,
+        "social_link_count": 0,
+        "authority_links": [],
+        "social_links": [],
+        "score": 0
+      }
+    },
+    {
+      "url": "https://trywonderpost.com/watch/avery/",
+      "canonical": "https://trywonderpost.com/watch/avery/",
+      "title": "Free Santa Video for Avery – Trying Something New | Wonderpost",
+      "h1": "Santa video for Avery",
+      "metaRobots": [
+        "index,follow,max-image-preview:large,max-video-preview:-1"
+      ],
+      "mobileSameText": true,
+      "internalTargets": [
+        "/",
+        "/call/",
+        "/compare/santa-calls/",
+        "/gift/samples/avery-brave.mp4",
+        "/nice-list-certificate/",
+        "/privacy/",
+        "/terms/",
+        "/watch/mia/"
+      ],
+      "main": true,
+      "sameAs": false,
+      "overall": 57,
+      "schema": {
+        "found_types": [
+          "VideoObject",
+          "BreadcrumbList"
+        ],
+        "missing_recommended": [
+          "WebSite",
+          "Organization",
+          "FAQPage",
+          "Article"
+        ],
+        "schema_count": 2,
+        "score": 32,
+        "coverage_ratio": 20,
+        "has_faq": false,
+        "has_org": false,
+        "has_article": false,
+        "has_breadcrumb": true,
+        "has_product": false,
+        "has_website": false
+      },
+      "content": {
+        "h1_count": 1,
+        "h2_count": 2,
+        "h3_count": 0,
+        "paragraph_count": 7,
+        "word_count": 227,
+        "character_count": 1040,
+        "reading_time_minutes": 2,
+        "has_single_h1": true,
+        "has_h2_structure": true,
+        "first_para_quality": true,
+        "heading_hierarchy_ok": true,
+        "list_count": 0,
+        "table_count": 0,
+        "image_count": 0,
+        "image_with_alt_count": 0,
+        "image_alt_ratio": 100,
+        "faq_like_sections": 0,
+        "cta_count": 0,
+        "score": 90
+      },
+      "meta": {
+        "checks": {
+          "title": true,
+          "title_length": 62,
+          "html_lang": true,
+          "meta_description": true,
+          "meta_description_length": 178,
+          "canonical": true,
+          "viewport": true,
+          "robots": true,
+          "favicon": true,
+          "og_title": true,
+          "og_description": true,
+          "og_image": true,
+          "og_type": true,
+          "og_locale": true,
+          "twitter_card": true
+        },
+        "missing": [],
+        "score": 100,
+        "preview_score": 100
+      },
+      "outboundCitation": {
+        "external_link_count": 0,
+        "authority_link_count": 0,
+        "internal_link_count": 0,
+        "social_link_count": 0,
+        "authority_links": [],
+        "social_links": [],
+        "score": 0
+      }
+    },
+    {
+      "url": "https://trywonderpost.com/compare/santa-calls/",
+      "canonical": "https://trywonderpost.com/compare/santa-calls/",
+      "title": "Free Santa Calls and Videos Compared for 2026 | Wonderpost",
+      "h1": "Free Santa calls and videos",
+      "metaRobots": [
+        "index,follow,max-image-preview:large,max-video-preview:-1"
+      ],
+      "mobileSameText": true,
+      "internalTargets": [
+        "/",
+        "/call/",
+        "/cdn-cgi/l/email-protection",
+        "/nice-list-certificate/",
+        "/privacy/",
+        "/refunds/",
+        "/terms/",
+        "/watch/avery/",
+        "/watch/mia/"
+      ],
+      "main": true,
+      "sameAs": false,
+      "overall": 67,
+      "schema": {
+        "found_types": [
+          "Article",
+          "BreadcrumbList"
+        ],
+        "missing_recommended": [
+          "WebSite",
+          "Organization",
+          "FAQPage"
+        ],
+        "schema_count": 1,
+        "score": 40,
+        "coverage_ratio": 40,
+        "has_faq": false,
+        "has_org": false,
+        "has_article": true,
+        "has_breadcrumb": true,
+        "has_product": false,
+        "has_website": false
+      },
+      "content": {
+        "h1_count": 1,
+        "h2_count": 2,
+        "h3_count": 4,
+        "paragraph_count": 8,
+        "word_count": 694,
+        "character_count": 3251,
+        "reading_time_minutes": 7,
+        "has_single_h1": true,
+        "has_h2_structure": true,
+        "first_para_quality": true,
+        "heading_hierarchy_ok": true,
+        "list_count": 0,
+        "table_count": 1,
+        "image_count": 1,
+        "image_with_alt_count": 1,
+        "image_alt_ratio": 100,
+        "faq_like_sections": 0,
+        "cta_count": 0,
+        "score": 90
+      },
+      "meta": {
+        "checks": {
+          "title": true,
+          "title_length": 58,
+          "html_lang": true,
+          "meta_description": true,
+          "meta_description_length": 139,
+          "canonical": true,
+          "viewport": true,
+          "robots": true,
+          "favicon": true,
+          "og_title": true,
+          "og_description": true,
+          "og_image": true,
+          "og_type": true,
+          "og_locale": true,
+          "twitter_card": true
+        },
+        "missing": [],
+        "score": 100,
+        "preview_score": 100
+      },
+      "outboundCitation": {
+        "external_link_count": 9,
+        "authority_link_count": 0,
+        "internal_link_count": 0,
+        "social_link_count": 0,
+        "authority_links": [],
+        "social_links": [],
+        "score": 40
+      }
+    }
+  ]
+}
