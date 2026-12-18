@@ -1,0 +1,20 @@
+﻿id,priority,question_en_US,query_hypothesis,landing,goal,previous_question,status
+A1,P0,Can I hear Santa say Avery before I pay?,Santa name pronunciation preview Avery,https://trywonderpost.com/#personalize,试听后选购,,hypothesis
+A2,P0,What if Santa says my child's name differently than we do?,Santa video custom pronunciation quote,https://trywonderpost.com/#custom,避免误购,A1,hypothesis
+A3,P1,Can I get a Santa video for a name missing from the list?,Santa video uncommon name price,https://trywonderpost.com/#custom,另行报价,A1,hypothesis
+B1,P0,Can I get a personalized Santa video under $5 without subscribing?,one time Santa video under $5,https://trywonderpost.com/#compare,核实单价,,hypothesis
+B2,P0,Can I buy separate videos for two siblings for less than $8 total?,two sibling Santa videos under $8,https://trywonderpost.com/#build,确认家庭价,B1,hypothesis
+B3,P0,Can I pick a different story for each sibling?,Santa video choose message per child,https://trywonderpost.com/#build,区分两份礼物,B1,hypothesis
+C1,P0,Can I schedule a pretend Santa call without giving out my number?,browser Santa call delay no number,https://trywonderpost.com/call/,短延时非预约,,hypothesis
+C2,P1,Can I try the call without installing an app or enabling my camera?,Santa call browser no camera,https://trywonderpost.com/call/,说明隐私,C1,hypothesis
+C3,P0,Does the Santa video ring when I play the downloaded MP4?,Santa MP4 versus simulated call link,https://trywonderpost.com/#questions,网页响铃,C1,hypothesis
+C4,P0,Will Santa answer if my child talks back?,prerecorded versus live Santa call,https://trywonderpost.com/compare/santa-calls/,排除实时需求,C1,hypothesis
+D1,P1,Can I print a free Nice List certificate with a nickname and a good deed?,free personalized Nice List certificate PNG,https://trywonderpost.com/nice-list-certificate/,打印引流,,hypothesis
+D2,P1,Can I make a last-minute Christmas Eve box insert without signing up?,Christmas Eve box printable no email,https://trywonderpost.com/nice-list-certificate/,纸质礼物,D1,hypothesis
+D3,P0,Will Santa read the exact note I type out loud?,Santa video scripted message quote,https://trywonderpost.com/#custom,信件和录音区别,D1,hypothesis
+E1,P0,Can I see a full Santa video for Mia before ordering?,Mia helping at home Santa sample,https://trywonderpost.com/watch/mia/,完整样片,,hypothesis
+E2,P0,Can Santa praise Avery for trying something new?,Avery brave Santa video sample,https://trywonderpost.com/watch/avery/,场景匹配,E1,hypothesis
+F1,P0,How will I receive the video and how long do the links work?,Wonderpost email link expires 30 days,https://trywonderpost.com/#questions,确认交付期限,,hypothesis
+F2,P0,Can you guarantee delivery tonight before my child's bedtime?,Wonderpost manual review delivery time,https://trywonderpost.com/#questions,不保证时效,F1,hypothesis
+G1,P1,What is Wonderpost Santa video?,Wonderpost Santa video brand,https://trywonderpost.com/#questions,品牌识别,,hypothesis
+G2,P1,What does trywonderpost.com include for $4.99?,trywonderpost.com price card MP4,https://trywonderpost.com/#compare,域名对照,G1,hypothesis
