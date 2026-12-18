@@ -1,4 +1,8 @@
 # SEO 实验记录
+## 12 月 18 日 15:23 · 正式发布更新
+
+[六页发布保护、IndexNow、AI 来源和 GSC 机会说明](SEO-PROTECTED-PAGES.md)。当前生产 c683158c，代码 fe0e96c。私有后台已验证。IndexNow 首批六页返回 202。主页可见内容不变。接入自动交付时保留已付款归因，避免更改付款状态导致历史收入消失。
+
 ## 12 月 18 日 14:11 北京时间 · 收工复查
 
 逐页使用 GSC URL 检查和 Bing Webmaster Tools 的 Bing Index，范围为 Sitemap 的六页。

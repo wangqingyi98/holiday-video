@@ -1,5 +1,7 @@
 # Wonderpost public deployment
 
+正式发布使用 [六页保护与 IndexNow 流程](../docs/SEO-PROTECTED-PAGES.md)。直接运行 Wrangler 不会触发保护或通知。
+
 ## 2026-12-18 · Canonical Wonderpost homepage
 
 Pages 65c5191c serves the gift builder at / only. Keep public/_redirects exact. Never redirect /gift/* as the player, CSS, scripts and media still live there. The sitemap contains six URLs including /compare/santa-calls/. The old duplicate-page instructions below are historical. Run node check-seo.mjs against both preview and production origins to check the redirects and query string preservation.
