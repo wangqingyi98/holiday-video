@@ -1,4 +1,23 @@
 # SEO 实验记录
+## 12 月 18 日 14:11 北京时间 · 收工复查
+
+逐页使用 GSC URL 检查和 Bing Webmaster Tools 的 Bing Index，范围为 Sitemap 的六页。
+
+| 页面 | Google | Bing |
+|---|---|---|
+| / | 已收录 | 已收录，提示标题过长 |
+| /call/ | 已收录 | 已发现未抓取 |
+| /nice-list-certificate/ | 已收录 | 已发现未抓取 |
+| /watch/mia/ | 已收录 | 已发现未抓取 |
+| /watch/avery/ | 已发现未收录 | 已发现未抓取 |
+| /compare/santa-calls/ | 未知网址 | 已发现未抓取 |
+
+- Bing Sitemap 成功，发现 6 页，收录 1 页。概览仍在处理，曝光和点击未知。后续复查五页抓取和首页已抓取版本的标题。
+- GSC 收录 4 页，首页上次抓取显示 12 月 18 日 11:56:49。Web (text) 近 24 小时 1 次曝光、0 点击、平均位置 8，查询 fake santa call free online。近 7 天 3 次曝光、0 点击、平均位置 38.7。报表距更新约 3.5 小时。两种窗口不可相加，单次曝光不足以判断排名趋势。
+- Ahrefs DR 0，GSC 外部链接报告 0。未取得新的 Ahrefs 外链明细。投稿、已发布、报告发现分别记录。
+- 正式站 check-seo 和 check-watch 通过，含旧 /gift/ 跳转与样片视频标记。GEORank 按上表顺序为 78、57、60、57、57、67，与上午发布后相同，只衡量站内规则。
+- Google AI Mode 英文美国参数、当前浏览器单次测试。What is Wonderpost Santa video? 本次正确描述模拟来电和信件，引用 https://trywonderpost.com/ ，上午曾混淆品牌。Where can I simulate a Santa video call for my kids in a browser without an app or camera? 回答正文未出现 Wonderpost。下次用相同问句复测，不能据此认定稳定推荐或归因给改版。
+- [今晚优先验收 42 套素材并接入自动交付](NEXT-SHIFT.md) · [当日脱敏对话](https://github.com/wangqingyi98/holiday-video-notes/blob/main/2026-12-18.md)
 
 ## 12 月 18 日 10:45 · 六页优化已正式发布
 
