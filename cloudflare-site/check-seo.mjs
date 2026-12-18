@@ -25,6 +25,10 @@ for(const path of paths){
   }
   if(path==='/') meta('google-site-verification')
   assert.equal(meta('og:url'),canonical)
+  assert.equal(meta('og:locale'),'en_US')
+  assert.match(meta('robots'),/^index,follow,/)
+  assert.equal((html.match(/<h1[ >]/g)||[]).length,1,path+' H1')
+  if(path.startsWith('/watch/')||path==='/call/')assert((html.match(/<h2[ >]/g)||[]).length>=2,path+' sections')
   for(const key of ['title','description','image','image:alt'])assert.equal(meta('og:'+key),meta('twitter:'+key))
   const image=meta('og:image')
   assert(image.startsWith(base+'/share-'))
@@ -39,6 +43,11 @@ for(const path of paths){
     const obj=JSON.parse(m[1])
     return obj['@graph']||[obj]
   })
+  if(path!=='/')for(const item of graph.filter(o=>o['@type']!=='BreadcrumbList')){
+    assert.equal(item.publisher['@id'],base+'/#wonderpost')
+    assert.equal(item.isPartOf['@id'],base+'/#website')
+    if(item['@type']==='VideoObject') assert(item.transcript.includes('Santa') && item.transcript.length>130)
+  }
   const types=graph.map(x=>x['@type'])
   if(canonical===base+'/'){
     for(const t of ['Organization','WebSite','WebPage','FAQPage','Product'])assert(types.includes(t),t)

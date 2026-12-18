@@ -47,7 +47,7 @@ try{
  await goto('/gift/')
  assert.equal(await p.locator('#stock option').count(),7)
  await goto('/')
- assert.equal(await p.locator('#questions details').count(),17)
+ assert.equal(await p.locator('#questions details').count(),18)
  assert(!/orders are closed|their name/i.test(await p.innerText('main')))
  assert(await p.evaluate(()=>document.querySelector('#plans').getBoundingClientRect().top>=document.querySelector('#trial').getBoundingClientRect().bottom))
  const faq=await p.evaluate(()=>JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent).mainEntity)

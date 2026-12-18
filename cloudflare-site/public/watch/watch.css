@@ -38,3 +38,5 @@ footer{font-size:.94rem;border-top:1px solid #f5d59644;padding:20px 0 28px}
  .next{display:block;text-align:center}
  footer{justify-content:center}
 }
+
+.copy h2{font:normal 1.35rem/1.2 Georgia,serif;color:var(--gold);margin:1.1em 0 .25em}
