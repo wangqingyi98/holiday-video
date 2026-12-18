@@ -1,5 +1,10 @@
 # Wonderpost public deployment
 
+## 2026-12-18 · Canonical Wonderpost homepage
+
+Pages 65c5191c serves the gift builder at / only. Keep public/_redirects exact. Never redirect /gift/* as the player, CSS, scripts and media still live there. The sitemap contains six URLs including /compare/santa-calls/. The old duplicate-page instructions below are historical. Run node check-seo.mjs against both preview and production origins to check the redirects and query string preservation.
+
+
 ## 2026-12-17 · Live checkout with manual fulfillment
 
 Production Pages 4d091458 runs 1463957. Preserve functions/, public/_routes.json, wrangler.toml with nodejs_compat, D1 FUNNEL (wp_sales) and the encrypted production binding WAFFO_CHECKOUT_KEY. Checkout and the Raw webhook at https://trywonderpost.com/api/waffo are restricted to the production host. Keep order.completed and refund.succeeded enabled. Never publish a static-only copy over this release.

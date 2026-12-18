@@ -1,5 +1,16 @@
 # SEO 实验记录
 
+## 2026-12-18 10:21 北京时间 · Wonderpost 品牌与首页
+
+发布前用 Chrome 无痕、Google 英语、gl=us、pws=0 单次抽查，非美国本地固定排名。Wonderpost Santa video 未见官网首屏结果，Google AI Mode 单问品牌时混淆其他服务，带 trywonderpost.com 时能解释产品和价格。免费无 App 视频来电、5 美元以内的个性化视频和免费证书等非品牌查询未见本站进入本次首页。未测 ChatGPT 或 Perplexity。
+
+代码 8203212，Cloudflare Pages 预览 2e2821d8，生产 65c5191c（前版 b3ef9b8d）。从线上补齐 compare/santa-calls、分享图、内链及第六条 sitemap，去掉边缘邮箱混淆后恢复原始邮件链接。首页统一 title、H1、简介、分享信息和可见 FAQ。WebSite、WebPage 通过稳定 ID 连接 Organization、两个 Product 和 FAQPage。/gift、/gift/、/gift/index.html 精确 301 到 /，保留查询参数。保留 /gift/ 下全部播放器、样片和脚本。没有变更支付和交付代码。
+
+本地 40 组布局、模拟结账、支付规则、证书与两段完整样片通过。预览与生产均通过 check-seo、check-watch 远程检查和 check-funnel。生产漏斗测试拦截事件，没有真实下单。临时 Wrangler 授权已注销。
+
+GSC 网址检查显示首页已收录。发布后请求 https://trywonderpost.com/ 重新编入索引，得到 Indexing requested 和优先抓取队列回执。不要提交已重定向的旧地址。下次先看首页最近抓取时间是否晚于发布，再复查品牌词、旧摘要、AI Mode 带域名和不带域名的差异。队列回执不代表摘要已更新或获得推荐。
+
+
 ## 2026-12-18 10:00–10:01 北京时间 · Bing 首次提交
 
 通过 Cloudflare 新增仅 DNS 的验证 CNAME，Bing 确认添加 https://trywonderpost.com/ 成功。没有授权导入其他 GSC 站点。线上 robots.txt 允许抓取并声明 [sitemap.xml](https://trywonderpost.com/sitemap.xml)。
