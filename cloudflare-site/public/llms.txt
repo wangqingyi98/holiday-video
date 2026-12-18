@@ -1,27 +1,48 @@
 # Wonderpost
 
-> [Wonderpost](https://trywonderpost.com/) offers personalized Santa videos, free simulated Santa calls and printable letters. Calls use prerecorded AI video. Santa cannot hear or respond. No app, camera, microphone, phone number or child photo is needed.
+> [Wonderpost](https://trywonderpost.com/) sells personalized, prerecorded Santa videos and matching printable PDF cards for families. A private browser link makes the video ring like an incoming call. The video is AI-generated. Santa cannot see, hear or respond to a child.
 
-## Choosing a Santa experience
+## What does it cost?
 
-- [Compare Santa calls and videos](https://trywonderpost.com/compare/santa-calls/) — How a simulated call works and how it differs from a video you can save.
+[Compare gift options](https://trywonderpost.com/#compare). All prices are one-time payments in US dollars. There is no subscription or physical shipment. Check the final total, including any applicable taxes, at checkout.
 
-## Free experiences
+- One child — $4.99 for one 35-second MP4 video and one matching printable PDF card.
+- Family set — $7.99 total for two children with different first names. Each child gets a separate 35-second MP4 and matching PDF card. Choose a message for each child.
+- Custom gift — from $9.99 for one prerecorded video and one matching PDF card. A different name, pronunciation or short spoken message requires a quote. Wonderpost confirms what is possible, the exact price and delivery timing in writing before payment.
 
-- [Name previews and printable letter](https://trywonderpost.com/#personalize) — Hear a 10-second clip for Mia, Avery, Oliver, Emma, Noah, Olivia or Liam. A personal note goes in the free 5 × 7 inch letter. It does not change the recorded speech.
-- [Simulated call](https://trywonderpost.com/call/) — A 20-second recording for Mia or Avery with a ring delay.
-- [Mia](https://trywonderpost.com/watch/mia/) — 35-second sample about helping at home.
-- [Avery](https://trywonderpost.com/watch/avery/) — 35-second sample about trying something new.
-- [Nice List certificate](https://trywonderpost.com/nice-list-certificate/) — Use a nickname and kind deed, then print or download a PNG.
+## How do I buy a gift?
 
-## Video gifts
+1. [Build a standard gift](https://trywonderpost.com/#build). Choose one child or Family set. Listen to the free pronunciation preview for each name before paying. Choose Mia, Avery, Oliver, Emma, Noah, Olivia or Liam.
+2. Choose one of six recorded messages per child. The choices are helping at home, putting toys away, trying something new, keeping at it, Christmas Eve bedtime and taking turns. Text typed into a free letter or certificate does not change the recording.
+3. Select “Review gift” and check the names and messages. Choose the Waffo payment button and use an adult’s email address at checkout.
 
-- [Prices and options](https://trywonderpost.com/#compare) — USD $4.99 for one child or $7.99 for two. Each gets a 35-second MP4, a PDF keepsake card and a private simulated call link. Choose one of seven names and six recorded messages per child.
-- [Custom inquiries](https://trywonderpost.com/#custom) — A different name or spoken message starts at $9.99. Request a quote and confirm timing before payment.
-- [Ordering and delivery](https://trywonderpost.com/#questions) — An adult can pay for catalog gifts through Waffo checkout. Custom gifts require an email quote. After payment and manual checks, the buyer receives the links by email. Links expire 30 days after gift creation. The downloaded MP4 does not include the ringing screen.
+For a [custom gift](https://trywonderpost.com/#custom), email support@trywonderpost.com for a free quote before paying. Describe the request in general terms. Leave names, photos, recordings and payment details out of the inquiry. Your browser draft is not attached.
 
-## Support
+## How is the gift delivered?
 
-- [Privacy](https://trywonderpost.com/privacy/) — Preview drafts stay in the browser. Media file requests can reveal the chosen sample in delivery logs.
+Wonderpost verifies payment, checks the files by hand and emails the adult buyer a private simulated call link and MP4 and PDF download links for each child. Delivery is not instant. If you have a deadline, confirm timing before paying.
+
+Open the private link and keep the browser tab open for the ringing screen. The downloaded MP4 starts with the video and does not ring. Download the files before the links expire, 30 days after Wonderpost creates the gift.
+
+## How do cancellations, replacements and refunds work?
+
+- Before payment, leave the payment link unused to cancel an email request.
+- After payment, reply to the order email or write to [Wonderpost support](mailto:support@trywonderpost.com) from the checkout email address. Include the order reference and a brief description of the issue. For cancellation before delivery, contact support as soon as possible so the team can review the request.
+- If files are missing after the agreed delivery window, damaged or different from the confirmed selection, contact support for a replacement or a refund. If Wonderpost cannot supply the agreed gift, it will offer a full refund.
+- Wonderpost reviews other requests based on what was delivered and applicable consumer rights. Waffo Pancake processes refunds. Your payment provider determines when the credit appears. Your statutory rights are unaffected.
+- For an unexpected charge, send the transaction date, amount and receipt reference if available. Do not send card numbers, banking credentials or children’s details.
+
+## What can I try for free?
+
+- [Name previews and printable letter](https://trywonderpost.com/#personalize) — Hear a 10-second greeting for any of the seven names. Print a separate 5 × 7 inch letter with your own note.
+- [Simulated call](https://trywonderpost.com/call/) — Set a ring delay and answer a 20-second recording for Mia or Avery. No app, account, camera, microphone or phone number is needed.
+- [Mia](https://trywonderpost.com/watch/mia/) and [Avery](https://trywonderpost.com/watch/avery/) — Watch full 35-second samples about helping at home and trying something new.
+- [Nice List certificate](https://trywonderpost.com/nice-list-certificate/) — Enter a nickname and kind deed, then print or download a PNG.
+
+## Official pages
+
+- [Ordering and delivery FAQ](https://trywonderpost.com/#questions)
+- [Compare Santa calls and videos](https://trywonderpost.com/compare/santa-calls/)
 - [Refund policy](https://trywonderpost.com/refunds/)
-- [Contact Wonderpost](mailto:support@trywonderpost.com)
+- [Terms of service](https://trywonderpost.com/terms/) — Personal, noncommercial family use only.
+- [Privacy](https://trywonderpost.com/privacy/) — Letter and certificate drafts stay in the browser tab. Playing a sample can reveal the selected name and scene in delivery logs.
