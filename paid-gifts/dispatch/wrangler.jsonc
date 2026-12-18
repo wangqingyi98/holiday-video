@@ -1,0 +1,21 @@
+{
+  "name": "wonderpost-dispatch",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-06-01",
+  "workers_dev": true,
+  "build": {"command":"python make_templates.py"},
+  "preview_urls": false,
+  "observability": {"enabled": false},
+  "vars": {"LIVE": "off"},
+  "d1_databases": [{
+    "binding": "FUNNEL",
+    "database_name": "wonderpost-funnel-2026",
+    "database_id": "2f683ffe-603b-4886-9ca9-176d9d10f681"
+  }],
+  "services": [{"binding":"DELIVERY","service":"wonderpost-delivery"}],
+  "durable_objects": {"bindings": [
+    {"name":"STOCK","class_name":"Inventory"},
+    {"name":"CONTROL","class_name":"Dispatch"}
+  ]},
+  "migrations": [{"tag":"v1","new_sqlite_classes":["Inventory","Dispatch"]}]
+}

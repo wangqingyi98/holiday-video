@@ -1,0 +1,175 @@
+"""Owner-only dispatch controls. Does not print addresses, IDs or private URLs."""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import secrets
+import subprocess
+import sys
+import time
+
+import requests
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.path[:0] = [str(HERE.parent), str(ROOT/'fulfillment')]
+import credential
+import gift_pick
+
+ORIGIN = 'https://wonderpost-dispatch.reeeevw0722.workers.dev'
+OP = credential.STATE / 'dispatch.key.dpapi'
+CONFIG = HERE / 'wrangler.jsonc'
+
+
+def owner():
+    line = next(s for s in (ROOT/'.env.local').read_text(encoding='utf-8-sig').splitlines()
+                if s.startswith('WONDERPOST_TEST_EMAIL='))
+    value = line.partition('=')[2].strip().strip('"').strip("'")
+    if not re.fullmatch(r'[A-Za-z0-9._+-]+@gmail\.com', value):
+        raise ValueError('Missing owner Gmail')
+    return value
+
+
+def op_key():
+    return credential.protect(OP.read_bytes(), True).decode('ascii')
+
+
+def install(stage):
+    # Secret material is passed through a pipe, never argv, logs or a JSON file.
+    if stage == 'storage' and not OP.exists():
+        credential.STATE.mkdir(parents=True, exist_ok=True)
+        with OP.open('xb') as f:
+            f.write(credential.protect(secrets.token_urlsafe(32).encode()))
+    values = {'OP_HASH': hashlib.sha256(op_key().encode()).hexdigest()}
+    if stage in ('delivery', 'owner-test'):
+        mail = (ROOT/'.wonderpost/resend.key').read_text(encoding='utf-8-sig').strip()
+        if not re.fullmatch(r're_[A-Za-z0-9_-]+', mail):
+            raise ValueError('Bad email configuration')
+        values.update(DELIVERY_KEY=credential.key(), RESEND_KEY=mail)
+        values['TEST_TO_HASH'] = (hashlib.sha256(owner().encode()).hexdigest()
+                                  if stage == 'owner-test' else 'disabled')
+    wr = os.environ['WRANGLER_JS']
+    run = subprocess.run(['node', wr, 'secret', 'bulk', '--config', str(CONFIG)],
+                         input=json.dumps(values).encode(), capture_output=True, cwd=HERE,
+                         timeout=180, env={**os.environ, 'CI':'true', 'WRANGLER_LOG':'error',
+                                           'WRANGLER_SEND_METRICS':'false'})
+    if run.returncode:
+        codes = re.findall(rb'code:\s*(\d+)', run.stderr + run.stdout)
+        raise RuntimeError('Secret configuration failed, codes ' + ','.join(c.decode() for c in codes))
+    print('Configured encrypted bindings:', ', '.join(sorted(values)))
+
+
+def request(path, method='POST', payload=None, timeout=120):
+    headers = {'Authorization': 'Bearer ' + op_key()}
+    if method == 'POST':
+        headers['Content-Type'] = 'application/json'
+        payload = json.dumps(payload or {}).encode()
+    with requests.Session() as client:
+        client.trust_env = False
+        return client.request(method, ORIGIN+path, data=payload, headers=headers,
+                              timeout=(15,timeout), allow_redirects=False)
+
+
+def seed(code, manifest, verify):
+    name, scene = gift_pick.CHOICES[code]
+    pair = gift_pick.verified_pair(code, manifest)
+    for path, expected in pair.items():
+        suffix = 'video' if path.name == 'video.mp4' else 'card'
+        route = '/stock/'+code+'/'+suffix
+        error = None
+        for attempt in range(4):
+            try:
+                r = request(route, 'HEAD')
+                if r.status_code == 404 and not verify:
+                    data = path.read_bytes()
+                    if hashlib.sha256(data).hexdigest() != expected:
+                        raise ValueError('File changed')
+                    r = request(route, 'PUT', data)
+                    if r.status_code == 204:
+                        r = request(route, 'HEAD')
+                if (r.status_code == 200 and r.headers.get('X-File-SHA256') == expected and
+                        int(r.headers.get('Content-Length', '0')) == path.stat().st_size):
+                    error = None
+                    break
+                error = 'HTTP ' + str(r.status_code)
+                if 400 <= r.status_code < 500 and r.status_code not in (408,429):
+                    break
+            except requests.RequestException:
+                error = 'transport'
+            time.sleep(2**attempt)
+        if error:
+            print('HOLD', code, suffix, error, flush=True)
+            return False
+    print('VERIFIED', code, name, scene, flush=True)
+    return True
+
+
+def action(command, args):
+    if command == 'install':
+        return install(args.stage)
+    if command in ('seed', 'verify'):
+        manifest = json.loads(gift_pick.MANIFEST.read_text(encoding='utf-8'))
+        pinned = hashlib.sha256(json.dumps(manifest, sort_keys=True, separators=(',',':')).encode()).hexdigest()
+        if pinned != '0aa368226d61c51b8b0937ed62fca98b91252a579fbf2ad9b720ad7cb42d92d3':
+            raise ValueError('Inventory changed. Re-run full acceptance first.')
+        codes = args.codes or list(gift_pick.CHOICES)
+        with ThreadPoolExecutor(3) as pool:
+            results = list(pool.map(lambda code: seed(code, manifest, command == 'verify'), codes))
+        print('Verified', sum(results), 'of', len(codes))
+        if not all(results):
+            raise SystemExit(1)
+        return
+    payload = {}
+    if command == 'draft':
+        from getpass import getpass
+        from recovery import prepare_draft
+        order = getpass('Order ID (hidden): ').strip()
+        recipient = getpass('Verified payment email (hidden): ').strip()
+        draft = prepare_draft(order, recipient, request, checked=args.checked_unsent)
+        print('Verified draft only. No email was sent. Opening the local recovery folder.')
+        os.startfile(str(draft.parent))
+        return
+    if command == 'probe':
+        payload = {'plan':args.plan, 'email':owner()}
+    if command in ('inspect','hold','revoke'):
+        from getpass import getpass
+        payload = {'order':getpass('Order ID (hidden): ')}
+    if command == 'enable':
+        payload = {'confirm':args.confirm}
+    result = request('/'+command, payload=payload)
+    if not result.ok or result.status_code != 200:
+        raise RuntimeError('No confirmation, HTTP '+str(result.status_code))
+    data = result.json()
+    # These endpoints only return aggregate counts / a finite set of phase and reason codes.
+    print(json.dumps({k:v for k,v in data.items() if k in (
+        'connected','live','active','configured','stage','outcome','counts','reasons',
+        'reason','expires','receipt','attempts','revoked','issued','wait','slots','since','probeEnabled')},
+        ensure_ascii=True, sort_keys=True))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    cmd = parser.add_subparsers(dest='command', required=True)
+    cmd.add_parser('install').add_argument('stage', choices=['storage','owner-test','delivery'])
+    for command in ('seed','verify'):
+        cmd.add_parser(command).add_argument('codes', nargs='*')
+    for command in ('status','inspect','pause','hold','revoke'):
+        cmd.add_parser(command)
+    cmd.add_parser('draft').add_argument('--checked-unsent', required=True, action='store_true',
+        help='I verified the payment, recipient, no refund and no prior mail in the provider dashboard.')
+    cmd.add_parser('probe').add_argument('plan', choices=['single','family'])
+    cmd.add_parser('enable').add_argument('--confirm', required=True, choices=['new-paid-orders-only'])
+    args = parser.parse_args()
+    try:
+        action(args.command, args)
+    except RuntimeError as exc:
+        raise SystemExit(str(exc)) from None
+    except Exception as exc:
+        raise SystemExit('Stopped safely: '+type(exc).__name__) from None
+
+
+if __name__ == '__main__':
+    main()
