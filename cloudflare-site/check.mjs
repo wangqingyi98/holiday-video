@@ -8,6 +8,7 @@ const site=new URL('./public/',import.meta.url)
 const shots=process.env.QA_DIR
 const server=createServer((req,res)=>{
  const url=new URL(req.url,'http://localhost')
+ if(url.pathname==='/gift/'){res.writeHead(301,{Location:'/'+url.search}).end();return}
  if(url.pathname==='/events'&&req.method==='POST'){res.writeHead(204).end();return}
  const f=new URL('.'+url.pathname+(url.pathname.endsWith('/')?'index.html':''),site)
  if(!f.href.startsWith(site.href)||!existsSync(f)){res.writeHead(404).end();return}
@@ -46,7 +47,7 @@ try{
  await goto('/gift/')
  assert.equal(await p.locator('#stock option').count(),7)
  await goto('/')
- assert.equal(await p.locator('#questions details').count(),16)
+ assert.equal(await p.locator('#questions details').count(),17)
  assert(!/orders are closed|their name/i.test(await p.innerText('main')))
  assert(await p.evaluate(()=>document.querySelector('#plans').getBoundingClientRect().top>=document.querySelector('#trial').getBoundingClientRect().bottom))
  const faq=await p.evaluate(()=>JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent).mainEntity)
@@ -161,7 +162,7 @@ try{
  assert(familyLink.includes('WB-36 + WB-23')&&!/Oliver|Avery|dance|laundry/.test(familyLink))
  assert((await p.innerText('#body')).includes('$7.99'))
  const family=await p.innerText('#body')
- assert(family.includes('Oliver')&&family.includes('Avery')&&family.includes('No details have been submitted'))
+ assert(family.includes('Oliver')&&family.includes('Avery')&&family.includes('Your selection codes will be sent to Waffo when you open checkout.') && await p.isVisible('#payNow'))
  await p.getByRole('button',{name:'Read letter'}).last().click()
  assert((await p.locator('#proof').textContent()).includes('Avery tried a new dance.'))
  const letterPdf=await p.pdf({preferCSSPageSize:true,printBackground:true})

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?><urlset xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://trywonderpost.com/</loc><lastmod>2026-12-17</lastmod></url>
+<url><loc>https://trywonderpost.com/</loc><lastmod>2026-12-18</lastmod></url>
 <url><loc>https://trywonderpost.com/call/</loc><lastmod>2026-12-17</lastmod></url>
 <url><loc>https://trywonderpost.com/nice-list-certificate/</loc><lastmod>2026-12-17</lastmod></url>
 <url><loc>https://trywonderpost.com/watch/mia/</loc><lastmod>2026-12-17</lastmod>
@@ -26,4 +26,5 @@
     <video:requires_subscription>no</video:requires_subscription>
   </video:video>
 </url>
+<url><loc>https://trywonderpost.com/compare/santa-calls/</loc><lastmod>2026-12-17</lastmod></url>
 </urlset>

@@ -46,7 +46,7 @@ async function checkHTML(origin){
         .map(([,k,a,b,c])=>[k.toLowerCase(),a??b??c??''])))
   }
   const links=(html,path)=>tags(html,'a').filter(a=>a.href).map(a=>new URL(a.href,canonical+path).href.split('#')[0])
-  const [sitemap,gift]=await Promise.all(['/sitemap.xml','/gift/'].map(async path=>(await get(path)).text()))
+  const [sitemap,gift]=await Promise.all(['/sitemap.xml','/'].map(async path=>(await get(path)).text()))
   const call=await (await get('/call/')).text()
   assert(sitemap.includes('xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"'))
   const locations=[...sitemap.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/gi)].map(m=>m[1])
@@ -54,7 +54,7 @@ async function checkHTML(origin){
   for(const {name,path,video} of samples){
     const url=canonical+path
     assert(locations.includes(url),path+' missing from sitemap')
-    assert(links(gift,'/gift/').includes(url),'/gift/ is missing a link to '+path)
+    assert(links(gift,'/').includes(url),'/ is missing a link to '+path)
     const html=(await (await get(path)).text()).replace(/<!--[\s\S]*?-->/g,'')
     const markup=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'')
     const canonicals=tags(markup,'link').filter(l=>l.rel==='canonical')

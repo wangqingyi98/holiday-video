@@ -41,7 +41,7 @@ try{
    await p.goto(origin+'/paid/?r=unknown')
    await p.getByText('Check your Waffo receipt').waitFor()
  }
- await p.goto(origin+'/gift/')
+ await p.goto(origin+'/')
  await p.click('[data-plan="custom"]')
  assert.equal(await p.locator('#payNow').count(),0)
  assert.equal(orders.length,2)

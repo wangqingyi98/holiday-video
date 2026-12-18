@@ -1,6 +1,10 @@
 # Wonderpost
 
-> Parents can stage a simulated Santa call using prerecorded AI video. Santa cannot hear or respond. No app, camera, microphone, phone number or child photo is needed.
+> [Wonderpost](https://trywonderpost.com/) offers personalized Santa videos, free simulated Santa calls and printable letters. Calls use prerecorded AI video. Santa cannot hear or respond. No app, camera, microphone, phone number or child photo is needed.
+
+## Choosing a Santa experience
+
+- [Compare Santa calls and videos](https://trywonderpost.com/compare/santa-calls/) — How a simulated call works and how it differs from a video you can save.
 
 ## Free experiences
 

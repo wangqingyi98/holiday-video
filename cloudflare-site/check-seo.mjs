@@ -9,14 +9,14 @@ async function get(path){
   assert.equal(response.status,200,path)
   return Buffer.from(await response.arrayBuffer())
 }
-const paths=['/','/call/','/nice-list-certificate/','/watch/mia/','/watch/avery/']
+const paths=['/','/call/','/nice-list-certificate/','/watch/mia/','/watch/avery/','/compare/santa-calls/']
 const sitemap=String(await get('/sitemap.xml'))
 assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]).sort(),paths.map(p=>base+p).sort())
 const catalog=[...String(await get('/gift/catalog.js')).matchAll(/= (\[.*?\]);/gs)].map(m=>JSON.parse(m[1]))
 const cards=new Set()
-for(const path of [...paths,'/gift/']){
+for(const path of paths){
   const html=String(await get(path))
-  const canonical=base+(path==='/gift/'?'/':path)
+  const canonical=base+path
   assert(html.includes('rel="canonical" href="'+canonical+'"'),path)
   function meta(key){
     const values=[...html.matchAll(new RegExp('(?:name|property)="'+key+'" content="([^"]+)"','g'))]
@@ -41,13 +41,30 @@ for(const path of [...paths,'/gift/']){
   })
   const types=graph.map(x=>x['@type'])
   if(canonical===base+'/'){
-    for(const t of ['Organization','FAQPage','Product'])assert(types.includes(t),t)
+    for(const t of ['Organization','WebSite','WebPage','FAQPage','Product'])assert(types.includes(t),t)
+    const site=graph.find(o=>o['@type']==='WebSite')
+    const home=graph.find(o=>o['@type']==='WebPage')
+    const org=graph.find(o=>o['@type']==='Organization')
+    assert.equal(site.name,'Wonderpost')
+    assert.equal(site.url,canonical)
+    assert.equal(site.publisher['@id'],org['@id'])
+    assert.equal(home.isPartOf['@id'],site['@id'])
+    assert.equal(home.name,meta('og:title').replaceAll('&amp;','&'))
+    assert.equal(home.description,meta('description'))
+    assert.match(html,/<h1>Wonderpost\s*<br>.*Santa videos/i)
     assert.deepEqual(graph.filter(o=>o['@type']==='Product').map(o=>o.offers.price),['4.99','7.99'])
     const table=html.split('id="compare"')[1].split('</section>')[0]
     for(const item of [...catalog[0],...catalog[1].map(x=>x.label),'$4.99','$7.99','$9.99'])assert(table.includes(item),item)
     for(const m of html.matchAll(/href="#([^"]+)"/g))assert(html.includes('id="'+m[1]+'"'),m[1])
-  }else for(const t of path.startsWith('/watch/')?['VideoObject','BreadcrumbList']:['WebApplication',path==='/call/'?'FAQPage':'HowTo'])assert(types.includes(t),t)
+  }else if(path==='/compare/santa-calls/')assert(types.includes('Article')&&types.includes('BreadcrumbList'))
+  else for(const t of path.startsWith('/watch/')?['VideoObject','BreadcrumbList']:['WebApplication',path==='/call/'?'FAQPage':'HowTo'])assert(types.includes(t),t)
   console.log(path,types.join(', '))
 }
-assert.equal(cards.size,5)
+assert.equal(cards.size,6)
 for(const path of ['/llms.txt','/favicon.ico','/icon-48.png','/icon-192.png','/apple-touch-icon.png'])assert((await get(path)).length>0)
+
+if(origin)for(const old of ['/gift','/gift/','/gift/index.html']){
+  const r=await fetch(new URL(old+'?utm_source=legacy',origin),{redirect:'manual'})
+  assert.equal(r.status,301,old)
+  assert.equal(new URL(r.headers.get('location'),origin).href,new URL('/?utm_source=legacy',origin).href,old)
+}
