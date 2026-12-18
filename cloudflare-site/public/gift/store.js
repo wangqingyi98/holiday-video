@@ -224,7 +224,7 @@ function orderRequest(list){
         order={codes,token:Array.from(crypto.getRandomValues(new Uint8Array(32)),n=>n.toString(16).padStart(2,'0')).join(''),until:Date.now()+1750000}
         sessionStorage.setItem(key,JSON.stringify(order))
       }
-      const res=await fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({codes,token:order.token}),referrerPolicy:'no-referrer',credentials:'omit'})
+      const res=await fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({codes,token:order.token,visit:window.wpVisit}),referrerPolicy:'no-referrer',credentials:'omit'})
       if(res.status===409){status.textContent='This checkout is closed or already paid. Check your Waffo receipt before trying again.';return}
       if(!res.ok)throw Error()
       const result=await res.json()

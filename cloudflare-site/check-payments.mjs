@@ -19,8 +19,10 @@ globalThis.fetch=async(url,opts)=>{
   assert.equal(h.get('X-Idempotency-Key'),posted.orderMerchantExternalId)
   return Response.json({data:{checkoutUrl:'https://pancake.waffo.ai/store/example/checkout/mock'}})
 }
-const single={token:'1'.repeat(64),codes:['WB-11']}
-const family={token:'2'.repeat(64),codes:['WB-11','WB-23']}
+import {orderMetrics,validVisit} from './attribution.mjs'
+assert(!validVisit({entry:'home',source:'private@example.org'}))
+const single={visit:{source:'chatgpt',entry:'mia'},token:'1'.repeat(64),codes:['WB-11']}
+const family={visit:{source:'pin6',entry:'home'},token:'2'.repeat(64),codes:['WB-11','WB-23']}
 for(const codes of [[],['WB-11','WB-12'],['WB-99'],['Emma'],['WB-00'],['WB-11','WB-21','WB-31']])assert(!selection(codes))
 assert.equal((await run('checkout',single,{origin:'https://example.org'})).status,403)
 assert.equal((await run('checkout',{...single,codes:['WB-99']})).status,400)
@@ -51,6 +53,11 @@ const headers={'x-waffo-signature':'t='+t+',v1='+sig}
 assert.equal((await run('waffo',{...a,eventId:'altered'},headers)).status,401)
 assert.equal((await run('waffo',a,headers)).status,200)
 assert.equal((await run('waffo',a,headers)).status,200)
+const metric=async event=>(await orderMetrics(db)).filter(r=>r.entry==='mia'&&r.source==='chatgpt'&&r.event===event).reduce((s,r)=>s+r.hits,0)
+assert.equal(await metric('checkout'),1)
+assert.equal(await metric('paid'),1)
+assert.equal(await metric('usd_cents'),499)
+assert(!JSON.stringify(posted).includes('chatgpt'))
 delete process.env.WAFFO_WEBHOOK_PROD_PUBLIC_KEY
 assert.equal(await state(single),'paid_review')
 const list=async()=> (await (await sales(db)).json()).orders
@@ -75,4 +82,7 @@ ed.data.buyerEmail='family@example.org'
 await record(db,ed)
 assert.equal(await state(d),'paid_review')
 assert.equal((await list()).find(x=>x.email===ed.data.buyerEmail).codes,d.codes.join(','))
+const finalRows=await orderMetrics(db)
+assert.equal(finalRows.filter(x=>x.source==='pin6'&&x.event==='usd_cents').reduce((a,x)=>a+x.hits,0),799)
+assert.equal(finalRows.filter(x=>x.source==='pin6'&&x.event==='refunded').reduce((a,x)=>a+x.hits,0),1)
 console.log('OK: signed checkouts, catalog, scope, webhook rejection, payment checks, retries, refunds, tax')

@@ -84,5 +84,5 @@ try{
   await p.waitForLoadState('networkidle')
   console.log(events,errors)
   assert.deepEqual(errors,[])
-  assert.deepEqual(events.sort(),['certificate_created','certificate_created','certificate_downloaded','gift_cta_clicked','name_preview_played','order_inquiry_started'].map(e=>e+'|certificate|pinterest').concat(['call_answered','call_completed','gift_cta_clicked','gift_cta_clicked'].map(e=>e+'|call|pinterest')).sort())
+  assert.deepEqual(events.filter(e=>!e.startsWith('view_')).sort(),['certificate_created','certificate_created','certificate_downloaded','gift_cta_clicked','name_preview_played','order_inquiry_started'].map(e=>e+'|certificate|pinterest').concat(['call_answered','call_completed','gift_cta_clicked','gift_cta_clicked'].map(e=>e+'|call|pinterest')).sort())
 }finally{await b.close()}

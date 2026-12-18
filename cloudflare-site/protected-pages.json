@@ -1,0 +1,174 @@
+{
+  "/": {
+    "title": "Wonderpost | Personalized Santa Videos &amp; Free Santa Calls",
+    "desc": "Try a free simulated Santa call with Wonderpost. Watch two full samples, print a free letter or get a personalized 35-second Santa video from $4.99. No app needed.",
+    "h1": "Wonderpost Santa videos",
+    "words": 1848,
+    "faq": [
+      "What is Wonderpost?",
+      "Can I try a Santa video call for free?",
+      "Can I get a personalized Santa video for under $5?",
+      "Can I call Santa for free without downloading an app?",
+      "Can Santa read the kind deed on my Nice List certificate?",
+      "Is Santa talking to my child live?",
+      "What does the $4.99 gift include?",
+      "Will Santa say the note I type?",
+      "Can I make different gifts for siblings?",
+      "Can I print the letter today?",
+      "Can I get a video before bedtime tonight?",
+      "How do I order and receive a gift?",
+      "What if the name sounds different at home?",
+      "Can I try a name that isn’t listed?",
+      "Will a downloaded video ring like a phone?",
+      "Do I need an app, an account or a photo?",
+      "Why can’t I hear Santa?",
+      "What happens to my draft?"
+    ],
+    "links": [
+      "#build",
+      "#compare",
+      "#custom",
+      "#guide",
+      "#personalize",
+      "#questions",
+      "/",
+      "/apple-touch-icon.png",
+      "/call/",
+      "/compare/santa-calls/",
+      "/favicon.ico",
+      "/gift/letter-sample.svg",
+      "/gift/samples/avery-brave.mp4",
+      "/gift/samples/mia-help.mp4",
+      "/gift/store.css?v=1217checkout1",
+      "/icon-192.png",
+      "/icon-48.png",
+      "/nice-list-certificate/",
+      "/privacy/",
+      "/refunds/",
+      "/terms/",
+      "/use/",
+      "/watch/avery/",
+      "/watch/mia/"
+    ],
+    "schema": "551e26504819bb1527961a89a2c180232187f9629f8e0dcebefb644cd32f1237"
+  },
+  "/call/": {
+    "title": "Free Simulated Santa Video Call (No App) | Wonderpost",
+    "desc": "Simulate a free call from Santa in your browser. Choose a 20-second prerecorded video for Mia or Avery and set a ring delay. No app or phone number needed.",
+    "h1": "Santa’s calling for Mia",
+    "words": 454,
+    "faq": [
+      "How does the Santa call work?"
+    ],
+    "links": [
+      "#phone",
+      "/",
+      "/#personalize",
+      "/apple-touch-icon.png",
+      "/compare/santa-calls/",
+      "/favicon.ico",
+      "/icon-192.png",
+      "/icon-48.png",
+      "/nice-list-certificate/",
+      "/watch/avery/",
+      "/watch/mia/"
+    ],
+    "schema": "d31c2e5968d13ef47a3d7ef2b4e9bf8ac4311d37f640f30acbc6dda041fc956d"
+  },
+  "/nice-list-certificate/": {
+    "title": "Free Printable Nice List Certificate from Santa | Wonderpost",
+    "desc": "Add a nickname and a kind deed to a free Nice List certificate. Download a PNG or print at home on A4 or US Letter. No email or account required.",
+    "h1": "Free printable Nice List certificate",
+    "words": 315,
+    "faq": [],
+    "links": [
+      "#form",
+      "/",
+      "/#personalize",
+      "/apple-touch-icon.png",
+      "/call/",
+      "/compare/santa-calls/",
+      "/favicon.ico",
+      "/icon-192.png",
+      "/icon-48.png",
+      "/privacy/",
+      "/terms/",
+      "/use/"
+    ],
+    "schema": "f9c19293ae7f17d149f0bea11d77492e02c7b4512af1b48c514439f8b7643c6c"
+  },
+  "/watch/mia/": {
+    "title": "Free Santa Video for Mia – Helping at Home | Wonderpost",
+    "desc": "Watch a free 35-second video of Santa saying Mia’s name. Santa tells Mia how much it matters to lend a hand at home. No app or signup.",
+    "h1": "Santa video for Mia",
+    "words": 230,
+    "faq": [
+      "Read the full transcript"
+    ],
+    "links": [
+      "/",
+      "/#personalize",
+      "/apple-touch-icon.png",
+      "/call/",
+      "/compare/santa-calls/",
+      "/favicon.ico",
+      "/gift/samples/mia-help.mp4",
+      "/icon-192.png",
+      "/icon-48.png",
+      "/nice-list-certificate/",
+      "/privacy/",
+      "/terms/",
+      "/watch/avery/",
+      "/watch/watch.css?v=1218"
+    ],
+    "schema": "c0850bfd04dcde1d8f1e08327f95af0a0b8a8ba5fd6b322ddac65df978db2f70"
+  },
+  "/watch/avery/": {
+    "title": "Free Santa Video for Avery – Trying Something New | Wonderpost",
+    "desc": "Watch a free 35-second video of Santa saying Avery’s name. Santa tells Avery that trying something new counts as being brave, even when it feels a little scary. No app or signup.",
+    "h1": "Santa video for Avery",
+    "words": 227,
+    "faq": [
+      "Read the full transcript"
+    ],
+    "links": [
+      "/",
+      "/#personalize",
+      "/apple-touch-icon.png",
+      "/call/",
+      "/compare/santa-calls/",
+      "/favicon.ico",
+      "/gift/samples/avery-brave.mp4",
+      "/icon-192.png",
+      "/icon-48.png",
+      "/nice-list-certificate/",
+      "/privacy/",
+      "/terms/",
+      "/watch/mia/",
+      "/watch/watch.css?v=1218"
+    ],
+    "schema": "79b67a0ec4ae867a7a387a1e2d882f306dd9095d45505eb0d8edd37edbd0c67f"
+  },
+  "/compare/santa-calls/": {
+    "title": "Free Santa Calls and Videos Compared for 2026 | Wonderpost",
+    "desc": "Compare six Santa calls and videos. See which ones ring, say your child’s name or let you download a free video, and which require payment.",
+    "h1": "Free Santa calls and videos",
+    "words": 696,
+    "faq": [],
+    "links": [
+      "/",
+      "/#compare",
+      "/#custom",
+      "/#personalize",
+      "/call/",
+      "/icon-48.png",
+      "/nice-list-certificate/",
+      "/privacy/",
+      "/refunds/",
+      "/terms/",
+      "/watch/avery/",
+      "/watch/mia/"
+    ],
+    "schema": "2eb4a9e8a0284db5ae5c953eb4db5ada92dbdaafc7305dc22a48ec3e157f4ffb"
+  }
+}

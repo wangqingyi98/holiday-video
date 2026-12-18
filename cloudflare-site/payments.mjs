@@ -1,3 +1,4 @@
+import {tagCheckout} from './attribution.mjs'
 import {WaffoPancake,verifyWebhook} from '@waffo/pancake-ts'
 const origin='https://trywonderpost.com'
 const store='STO_3H86uxwPqupHbX0tOJ8WBO'
@@ -129,6 +130,7 @@ export async function pay(request,env){
    stage='redirect'
    const link=new URL(result.checkoutUrl)
    if(link.protocol!=='https:'||link.username||link.password||!['pancake.waffo.ai','checkout.waffo.ai'].includes(link.host)||link.searchParams.has('test'))throw Error()
+   await tagCheckout(db,ref,body.visit)
    return reply(200,{url:link.href,returnId:suffix})
  }catch(e){
    // Keep provider error bodies, signatures and checkout sessions out of logs.

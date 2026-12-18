@@ -35,7 +35,7 @@ try{
    await p.click('#payNow')
    await p.waitForURL('https://pancake.waffo.ai/store/mock')
    assert.deepEqual(orders.at(-1).codes,codes)
-   assert.deepEqual(Object.keys(orders.at(-1)).sort(),['codes','token'])
+   assert.deepEqual(Object.keys(orders.at(-1)).sort(),['codes','token','visit'])
    await p.goto(origin+'/paid/?r=abc')
    await p.getByText('Payment confirmed').waitFor()
    await p.goto(origin+'/paid/?r=unknown')

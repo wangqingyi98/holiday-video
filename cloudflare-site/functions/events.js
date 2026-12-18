@@ -1,4 +1,5 @@
-const events = new Set(['certificate_created','certificate_downloaded','call_answered','call_completed','gift_cta_clicked','name_preview_played','order_inquiry_started'])
+import {entries,validVisit,orderMetrics} from '../attribution.mjs'
+const events = new Set([...entries.map(k=>'view_'+k),'certificate_created','certificate_downloaded','call_answered','call_completed','gift_cta_clicked','name_preview_played','order_inquiry_started'])
 export async function onRequest({request,env}) {
   const url = new URL(request.url)
   const reply = status => new Response(null,{status,headers:{'Cache-Control':'no-store'}})
@@ -8,8 +9,7 @@ export async function onRequest({request,env}) {
   if(!(Number(request.headers.get('Content-Length') || Infinity)<=90)) return reply(413)
   const fields=(await request.text()).split('|')
   const [event,entry,source]=fields
-  if(fields.length!==3 || !events.has(event) || !['call','certificate','home'].includes(entry) ||
-    !['pinterest','search','social','other','direct'].includes(source)) return reply(400)
+  if(fields.length!==3 || !events.has(event) || !validVisit({entry,source})) return reply(400)
   const scope=url.hostname==='trywonderpost.com'?'production':'preview'
   await env.FUNNEL.prepare(
     "INSERT INTO funnel VALUES(date('now'),?,?,?,?,1) ON CONFLICT(day,scope,entry,source,event) DO UPDATE SET hits=hits+1"
@@ -29,5 +29,7 @@ async function readTotals(request,env){
   const {results}=await env.FUNNEL.prepare(
     "SELECT day,entry,source,event,hits FROM funnel WHERE scope='production' AND day BETWEEN date('now','-29 days') AND date('now') ORDER BY day DESC"
   ).all()
-  return Response.json({asOf:new Date().toISOString(),rows:results},{headers})
+  let ordersAvailable=true
+  try{results.push(...await orderMetrics(env.FUNNEL))}catch{ordersAvailable=false}
+  return Response.json({ordersAvailable,asOf:new Date().toISOString(),rows:results},{headers})
 }
