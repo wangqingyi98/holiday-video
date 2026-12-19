@@ -14,9 +14,14 @@ async function digest(s){
  const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))
  return Array.from(new Uint8Array(h),x=>x.toString(16).padStart(2,'0')).join('')
 }
+// A localized stock code is the original SKU plus the audio language.
+// Persist that complete choice in the existing signed order. Never accept free text.
+export function languageOf(code){
+ return code.length===5?'en':code.slice(6).toLowerCase()
+}
 export function selection(codes){
- if(!Array.isArray(codes)||![1,2].includes(codes.length)||!codes.every(c=>typeof c==='string'&&/^WB-[1-7][1-6]$/.test(c)))return
- if(codes.length===2&&codes[0][3]===codes[1][3])return
+ if(!Array.isArray(codes)||![1,2].includes(codes.length)||!codes.every(c=>typeof c==='string'&&/^WB-[1-7][1-6](?:-(?:ES|DE|JA))?$/.test(c)))return
+ if(codes.length===2&&(codes[0][3]===codes[1][3]||languageOf(codes[0])!==languageOf(codes[1])))return
  return codes.length===2?'family':'single'
 }
 async function setup(db){
@@ -38,7 +43,7 @@ export async function sales(db){
 export async function record(db,event){
  const d=event?.data,ref=d?.orderMerchantExternalId
  if(event?.mode!=='prod'||event.storeId!==store)return reply(403)
- if(!['order.completed','refund.succeeded'].includes(event.eventType)||!/^WP-[1-7][1-6](?:-[1-7][1-6])?-[a-f0-9]{32}$/.test(ref))return reply(200,{ignored:true})
+ if(!['order.completed','refund.succeeded'].includes(event.eventType)||!/^WP-[1-7][1-6](-(?:ES|DE|JA))?(?:-[1-7][1-6]\1)?-[a-f0-9]{32}$/.test(ref))return reply(200,{ignored:true})
  if(!ident(d.orderId)||!ident(event.eventId))return reply(400)
  const row=await db.prepare('SELECT * FROM wp_sales WHERE ref=?').bind(ref).first()
  if(!row)return reply(200,{ignored:true})
@@ -95,6 +100,8 @@ export async function pay(request,env){
  if(!plan)return reply(400)
  const codes=body.codes.join(','),p=products[plan]
  const suffix=(await digest(body.token+codes)).slice(0,32)
+ const locale=languageOf(body.codes[0])
+ // Keep the language readable in merchant receipts as well as signed metadata.
  const ref='WP-'+body.codes.map(c=>c.slice(3)).join('-')+'-'+suffix
  await setup(db)
  if(url.pathname==='/api/payment-status'){
@@ -126,7 +133,7 @@ export async function pay(request,env){
      }})
    stage='sign'
    const result=await api.checkout.anonymous.create({productId:p.id,currency:'USD',orderMerchantExternalId:ref,
-      metadata:{product:p.id,selection:codes},successUrl:origin+'/paid/?r='+suffix,expiresInSeconds:1800},{idempotencyKey:ref})
+      metadata:{product:p.id,selection:codes},successUrl:origin+(locale==='en'?'':'/'+locale)+'/paid/?r='+suffix,expiresInSeconds:1800},{idempotencyKey:ref})
    stage='redirect'
    const link=new URL(result.checkoutUrl)
    if(link.protocol!=='https:'||link.username||link.password||!['pancake.waffo.ai','checkout.waffo.ai'].includes(link.host)||link.searchParams.has('test'))throw Error()

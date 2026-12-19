@@ -17,7 +17,8 @@ import time
 import requests
 
 from credential import key, STATE
-from mail import build_mail
+from mail import build_mail, valid_name
+from stock_languages import localized_rows, split_codes
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'fulfillment'))
 import gift_pick as stock
@@ -78,11 +79,20 @@ def files_for(codes,custom):
     if custom is not None:
         if codes or not isinstance(custom,dict):
             raise ValueError('定制订单只能选择已审核的专属文件。')
-        name=custom.get('name','').strip()
-        if not re.fullmatch("[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ' -]{0,23}",name):
-            raise ValueError('定制需填写 1 至 24 个拉丁字符的名字或昵称。')
-        return [(name,'custom',{k:validate_file(Path(custom[k]),k) for k in ('video','card')})]
-    stock.validate_codes(codes)
+        lang=custom.get('lang','en')
+        if lang not in ('en','es','de','ja'):
+            raise ValueError('请选择定制邮件和来电页面的语言。')
+        name=custom.get('name','')
+        if not isinstance(name,str) or not valid_name(name.strip(),lang):
+            raise ValueError('定制仅使用名字或昵称，最长 24 字。日语订单也支持假名和汉字。')
+        assets={k:validate_file(Path(custom[k]),k) for k in ('video','card')}
+        if lang!='en':
+            # The manually reviewed video may have arbitrary timing. Never reuse stock subtitles.
+            assets.update(lang=lang,cues=[])
+        return [(name.strip(),'custom',assets)]
+    language, codes = split_codes(codes, stock)
+    if language != 'en':
+        return localized_rows(language, codes, stock, validate_file)
     manifest=json.loads(stock.MANIFEST.read_text(encoding='utf-8'))
     selected={code:stock.verified_pair(code,manifest) for code in codes}
     stock.check_distinct(codes,selected)
@@ -131,6 +141,9 @@ def prepare(order,rows,secret,expires):
         gifts.append(dict(name=name,url=HOST+'/g/'+token+'/',expiresAt=utc_time(expires)))
         items.append(dict(name=name,scene=scene,hash=sha(token.encode()),
                           video=sha(assets['video']),card=sha(assets['card'])))
+        if 'lang' in assets:
+            gifts[-1]['lang']=assets['lang']
+            items[-1].update(lang=assets['lang'],cues=assets['cues'])
     return '/manage/'+ident+'/',gifts,dict(items=items,expiresAt=utc_time(expires))
 
 
@@ -142,6 +155,8 @@ def issue(order,recipient,codes,*,custom=None,confirmed=False):
     rows=files_for(codes,custom)
     recipient=recipient.strip()
     fp=sha(json.dumps([recipient,[(n,s,sha(a['video']),sha(a['card'])) for n,s,a in rows]]).encode())
+    if 'lang' in rows[0][2]:
+        fp=sha(json.dumps([fp,[(a['lang'],a['cues']) for _,_,a in rows]],ensure_ascii=False).encode())
     now=int(time.time())
     with locked() as db:
         prior=db.execute('SELECT * FROM orders WHERE ref=?',(ref,)).fetchone()
@@ -153,6 +168,9 @@ def issue(order,recipient,codes,*,custom=None,confirmed=False):
         expiry=prior['expires'] if prior else now+TTL_DAYS*86400
         path,gifts,manifest=prepare(order,rows,secret,expiry)
         msg=build_mail(recipient,gifts)
+        payload=json.dumps(manifest,ensure_ascii=False,separators=(',',':')).encode()
+        if len(payload)>4096:
+            raise ValueError('交付信息超出上限，请检查字幕。')
         dest=draft_path(ref)
         if prior and prior['state']=='ready' and dest.exists() and sha(dest.read_bytes())==prior['draft_hash']:
             return dest
@@ -164,9 +182,10 @@ def issue(order,recipient,codes,*,custom=None,confirmed=False):
         if record['state'] not in ('staged','ready') or record['expires']<=int(time.time()):
             raise ValueError('当前无法放行这笔订单。')
         for i,(_,_,files) in enumerate(rows):
-            for kind,blob in files.items():
+            for kind in ('video','card'):
+                blob=files[kind]
                 call('PUT',path+f'file/{i}/{kind}',secret,blob,{'X-File-SHA256':sha(blob)})
-        call('POST',path+'publish',secret,json.dumps(manifest).encode(),{'Content-Type':'application/json'})
+        call('POST',path+'publish',secret,payload,{'Content-Type':'application/json'})
         msg['X-Unsent']='1'
         draft=msg.as_bytes(policy=policy.SMTP)
         dest.parent.mkdir(parents=True,exist_ok=True)

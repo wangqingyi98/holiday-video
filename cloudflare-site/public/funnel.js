@@ -1,7 +1,8 @@
 window.wpTrack = (() => {
   const pages={'/':'home','/call/':'call','/nice-list-certificate/':'certificate',
     '/watch/mia/':'mia','/watch/avery/':'avery','/compare/santa-calls/':'compare'}
-  const page=pages[location.pathname]
+  const prefix=location.pathname.match(/^\/(es|de|ja)(?=\/)/)?.[0]||''
+  const page=pages[location.pathname.slice(prefix.length)]
   if(!page)return ()=>{}
   const params=new URLSearchParams(location.search)
   const ref=document.referrer ? new URL(document.referrer).hostname : ''
@@ -44,7 +45,7 @@ window.wpTrack = (() => {
   }
   track("view_"+page)
   if(["call","certificate"].includes(page))for(const link of document.querySelectorAll('#giftNext,[data-gift]')){
-    link.href='/?via='+page+'&src='+source+'#personalize'
+    link.href=prefix+'/?via='+page+'&src='+source+'#personalize'
     link.addEventListener('click',()=>{
       track('gift_cta_clicked')
       // Only pass an existing catalog option across this same-tab navigation.

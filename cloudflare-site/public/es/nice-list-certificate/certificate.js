@@ -1,0 +1,75 @@
+function keepsake(name,detail){
+ const c=$('card'),ctx=c.getContext('2d');c.width=1500;c.height=2100;ctx.scale(1.5,1.5);
+ const green='#103f37',red='#98212c',gold='#c89647',cream='#fff6de';
+ function rect(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(x,y,w,h)}
+ function dot(x,y,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()}
+ function line(x,y,X,Y,width,color){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(X,Y);ctx.stroke()}
+ function label(t,x,y,size,color,font='Georgia',style=''){ctx.font=style+' '+size+'px '+font;ctx.textAlign='center';ctx.fillStyle=color;ctx.fillText(t,x,y,y===1125?565:(y===375?749:817))}
+ function star(x,y,r,col){ctx.beginPath();for(let i=0;i<10;i++){let a=i*Math.PI/5-Math.PI/2,d=i%2?r*.41:r;ctx.lineTo(x+d*Math.cos(a),y+d*Math.sin(a))}ctx.closePath();ctx.fillStyle=col;ctx.fill()}
+ rect(0,0,1000,1400,green);rect(24,24,952,1352,gold);rect(27,27,946,1346,green);rect(49,49,902,1302,cream);
+ for(let k of [62,70]){ctx.strokeStyle=gold;ctx.lineWidth=k===62?3:1;ctx.strokeRect(k,k,1000-2*k,1400-2*k)}
+ let seed=230;function rand(){seed=(seed*16807)%2147483647;return seed/2147483647}
+ for(let i=0;i<14000;i++)dot(73+rand()*854,73+rand()*1254,rand()*1.4,'#a4682010');
+ for(let side of [0,1]){ctx.save();if(side){ctx.translate(1000,0);ctx.scale(-1,1)}
+ for(let [x,y,h] of [[120,244,33],[205,190,26]]){line(x,50,x,y,2,gold);dot(x,y,h,red);dot(x-7,y-7,h*.72,'#bc3235');star(x,y,h*.52,cream);rect(x-9,y-h-6,18,12,gold)}
+ for(let f=0;f<9;f++){ctx.save();ctx.translate(29,33);ctx.rotate(f*.19);let L=170+rand()*135;line(0,0,L,0,5,green);
+ for(let i=0;i<L;i+=4)for(let j of [-1,1])line(i,0,i+45,i*.02+j*(12+rand()*24)*(1-i/L),3+rand()*2,['#1d5944','#32705a','#104638'][f%3]);ctx.restore()}
+ for(let i=0;i<6;i++){let x=59+rand()*138,y=56+rand()*62;for(let j=0;j<3;j++){dot(x+15*Math.cos(j*2),y+13*Math.sin(j*2),11,red);dot(x+15*Math.cos(j*2)-3,y+13*Math.sin(j*2)-3,3,'#f5936d')}}
+ ctx.restore()}
+ star(500,150,38,gold);for(let d of [-1,1]){star(500+62*d,154,12,gold);line(500+90*d,154,500+158*d,154,2,gold)}
+ label("POLO NORTE",500,239,26,green,'Arial','bold');
+ label("Lista de niños buenos",500,375,88,red,'Georgia','bold');label("DIPLOMA",500,439,27,green,'Arial','bold');
+ line(270,491,730,491,2,gold);label("Esta Navidad me llenas de orgullo,",500,574,42,green,'Georgia','italic');
+ label(name,500,719,Math.min(135,810/Math.max(1,name.length)*1.3),red,'Georgia','italic bold');
+ let lines=[];
+ const lineArray=(size)=>{
+ const list=[];let row='';
+ ctx.font=size+'px '+(wp.locale==='ja'?'"Yu Gothic",Meiryo,sans-serif':'Georgia');
+ for(let w of (wp.locale==='ja'?Array.from(detail):detail.split(/\s+/))){
+  const q=(row && wp.locale!=='ja'?row+' ':row)+w;
+  if(row&&ctx.measureText(q).width>780){list.push(row);row=w}else row=q;
+  if(ctx.measureText(row).width>800){let part='';for(let char of row){if(ctx.measureText(part+char).width>780){list.push(part);part=char}else part+=char}row=part}
+ }
+ if(row)list.push(row);
+ return list
+ };
+ let size=43;do{size--;lines=lineArray(size)}while(lines.length>3&&size>18);
+ lines.forEach((text,i)=>label(text,500,884+(i-(lines.length-1)/2)*Math.min(size*1.3,52),size,green));
+  label("Gracias por tu bondad.",500,995,38,green,'Georgia','italic');
+ label("Papá Noel",500,1125,68,red,'"Segoe Script", cursive','italic bold');
+ ctx.save();ctx.beginPath();ctx.rect(72,72,856,1256);ctx.clip();for(let [x,h] of [[130,220],[207,143],[274,90],[730,90],[818,185],[886,263]]){
+ for(let k=0;k<4;k++){let y=1284-h+k*h*.2,w=h*(.16+.034*k);ctx.fillStyle=k%2?green:'#296052';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-w,y+h*.46);ctx.lineTo(x+w,y+h*.46);ctx.fill();for(let j=0;j<4;j++)dot(x+(rand()-.5)*w*1.2,y+h*.33,4,j%2?cream:gold)}
+ star(x,1284-h,13,gold)}
+ for(let i=0;i<6;i++)dot(80+i*171,1623+rand()*34,395,'#ebdfc0');
+ ctx.restore();label('W O N D E R P O S T    •    2 0 2 6',500,1288,21,green,'Arial','bold');
+ c.setAttribute('aria-label',name+' · '+"Lista de niños buenos");
+ $('saveCard').onclick=()=>{let link=document.createElement('a');link.href=c.toDataURL();link.download='Wonderpost.png';link.click();window.wpTrack?.('certificate_downloaded')}
+}
+
+
+
+const tr={"2":"Llamada gratis","3":"Del taller de Papá Noel","4":"Imprime gratis","5":"Diploma de la lista de niños buenos","6":"Escribe un apodo y una buena acción. Imprime el diploma para la caja de Nochebuena o guárdalo como PNG. No hace falta registrarse ni dar tu correo.","7":"Apodo","8":"¿Qué hizo tu peque?","9":"Para las familias. Usa solo un apodo. Evita datos de contacto, direcciones y colegios. Lo que escribas se queda en tu navegador.","10":"Crear mi diploma gratis","11":"Activa JavaScript para crear y guardar el diploma en tu navegador.","12":"Ejemplo de Mia","13":"Tu diploma está listo","14":"Descargar PNG","15":"Imprimir diploma","16":"Editar el texto","17":"PARA ADULTOS · 4,99 USD POR NIÑO","18":"¿Quieres oír a Papá Noel decir su nombre?","19":"Elige entre siete nombres y seis historias para un vídeo de 35 segundos y una tarjeta en PDF. El texto de este diploma solo aparece aquí.","20":"Escuchar un nombre gratis","21":"Cómo crear el diploma","22":"Escribe un apodo y una buena acción. Omite el colegio, la dirección y los datos de contacto.","23":"Pulsa «Crear mi diploma gratis» y revisa el texto.","24":"Elige «Imprimir diploma» o «Descargar PNG».","25":"¿Qué puedo escribir?","26":"Escribe una frase corta dirigida a tu peque sobre un momento que recuerde.","27":"Le leíste un cuento a tu hermanita antes de dormir.","28":"Compartiste el último lápiz rojo con un amigo.","29":"Ayudaste a tu hermano a hacer un muñeco de nieve.","30":"¿Cómo imprimo solo el diploma?","31":"Cuando lo tengas listo, pulsa","32":"Imprimir diploma","33":". Para imprimirlo más tarde, abre el PNG de 1500 × 2100, elige A4 o Carta, orientación vertical y ajusta a la página.","34":"El apodo y la buena acción solo se imprimen. No cambian el vídeo. La","35":"videollamada gratuita de 20 segundos","36":"siempre dice Mia o Avery.","37":"Para acompañar el diploma,","38":"mira dos vídeos gratis de 35 segundos e imprime una carta","39":"o","40":"compara llamadas y vídeos","41":".","43":"Privacidad","44":"Condiciones","45":"Uso permitido","gift":"Escuchar a @ gratis","all":"Escuchar los siete nombres","alt":"Papá Noel da las gracias a Mia por leerle un cuento a su hermanita.","proud":"Esta Navidad me llenas de orgullo,","placeholder":"Compartiste tus lápices de colores.","note":"¡Feliz Navidad, @! Me llegó una nota a mi taller. Dice «%». Por ese gesto tan bonito, hoy escribo tu nombre en mi gran libro.","short":"Lista de niños buenos","title":"Diploma de Papá Noel para imprimir gratis"}, $=id=>document.getElementById(id);
+keepsake(wp.words.names[0],tr[27]);
+$('sample').src=$('card').toDataURL('image/png');
+$('form').hidden=false;$('example').hidden=false;
+$('form').addEventListener('submit',e=>{
+ e.preventDefault();
+ const name=$('name').value.trim(),detail=$('detail').value.trim();
+ if(!name||!detail){const field=!name?$('name'):$('detail');field.setCustomValidity(wp.ui.printed);field.reportValidity();return}
+ keepsake(name,detail);
+ $('note').textContent=tr.note.split('@').map(x=>x.replace('%',()=>detail)).join(name);
+ $('result').hidden=false;document.body.classList.add('ready');
+ const ix=wp.keys.findIndex((v,i)=>[v,wp.words.names[i]].some(s=>s.toLowerCase()===name.toLowerCase()));
+ $('giftNext').textContent=ix<0?tr.all:tr.gift.replace('@',wp.words.names[ix]);
+ $('giftNext').dataset.option=ix;window.wpTrack?.('certificate_created');
+ $('example').hidden=true;$('result').focus();window.scrollTo(0,0);
+ $('card').setAttribute('aria-label',tr.short+' · '+name+' · '+detail);
+});
+$('form').addEventListener('input',e=>{
+ e.target.setCustomValidity('');document.body.classList.remove('ready');$('example').hidden=false;$('result').hidden=true
+});
+$('edit').onclick=e=>{
+ e.preventDefault();document.body.classList.remove('ready');$('example').hidden=false;$('result').hidden=true;
+ $('name').focus({preventScroll:true});$('form').scrollIntoView({block:'center'});
+};
+$('print').onclick=()=>window.print();

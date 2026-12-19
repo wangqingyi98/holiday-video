@@ -110,6 +110,9 @@ async function checkBrowser(origin){
     page.setDefaultTimeout(12000)
     await page.route('**/*',async route=>{
       const u=new URL(route.request().url())
+      // Never inflate production attribution with browser checks.
+      if(u.pathname==='/events')return route.fulfill({status:204})
+      if(!['GET','HEAD'].includes(route.request().method())||u.pathname.startsWith('/api/'))return route.abort()
       if(u.origin===origin)return route.continue()
       if(u.origin!==canonical)return route.abort()
       // An absolute production asset URL must still use the local fixture.

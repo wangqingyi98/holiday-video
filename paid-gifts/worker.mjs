@@ -32,14 +32,36 @@ function byteRange(text,length){
   const end=match[1]&&match[2]?Math.min(length-1,Number(match[2])):length-1
   return start<length&&start<=end?[start,end]:null
 }
+// A localized stock order carries only the captions for the purchased gift.
+function localized(g,lang){
+  if(g.lang!==lang)return false
+  if(lang===undefined)return g.cues===undefined
+  if(!['es','de','ja'].includes(lang)||!Array.isArray(g.cues))return false
+  if(g.scene==='custom')return g.cues.length===0
+  if(!g.cues.length||g.cues.length>40)return false
+  let end=0
+  for(const row of g.cues){
+    if(!Array.isArray(row)||row.length!==3)return false
+    const [a,b,text]=row
+    if(!Number.isInteger(a)||!Number.isInteger(b)||a<end||a>=b||b>35000||
+       typeof text!=='string'||!text.trim()||text.length>220||/[<>\0\r]/.test(text))return false
+    end=b
+  }
+  return true
+}
+function validCustomName(g){
+  return typeof g.name==='string'&&(
+    /^[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ' -]{0,23}$/.test(g.name)||
+    (g.lang==='ja'&&/^[ぁ-ゖァ-ヺ一-鿿][ぁ-ゖァ-ヺ一-鿿々ー・]{0,23}$/u.test(g.name)))
+}
 function validate(data){
   const until=Date.parse(data?.expiresAt)
   if(!Number.isFinite(until)||until<=Date.now()||until>Date.now()+31*DAY)return false
   const a=data.items
   if(!Array.isArray(a)||a.length<1||a.length>2)return false
   if(a.length===2&&(a[0]?.name===a[1]?.name||a[0]?.hash===a[1]?.hash))return false
-  return a.every(g=>g&&[g.video,g.card,g.hash].every(x=>typeof x==='string'&&hex.test(x))&&
-    (g.scene==='custom'?a.length===1&&typeof g.name==='string'&&/^[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ' -]{0,23}$/.test(g.name):
+  return a.every(g=>g&&localized(g,a[0].lang)&&[g.video,g.card,g.hash].every(x=>typeof x==='string'&&hex.test(x))&&
+    (g.scene==='custom'?a.length===1&&validCustomName(g):
       names.includes(g.name)&&scenes.includes(g.scene)))
 }
 
@@ -105,7 +127,7 @@ export class GiftOrder extends DurableObject {
         let d
         try{d=await req.json()}catch{return reply(400)}
         if(!validate(d))return reply(422)
-        const manifest=JSON.stringify({expiresAt:d.expiresAt,items:d.items.map(({name,scene,hash,video,card})=>({name,scene,hash,video,card}))})
+        const manifest=JSON.stringify({expiresAt:d.expiresAt,items:d.items.map(({name,scene,hash,video,card,lang,cues})=>({name,scene,hash,video,card,lang,cues}))})
         return this.ctx.blockConcurrencyWhile(async()=>{
           const record=this.first('SELECT * FROM release')
           if(record)return reply(record.manifest===manifest?204:409)
@@ -128,8 +150,8 @@ export class GiftOrder extends DurableObject {
     const {items,expiresAt}=JSON.parse(record.manifest)
     const slot=items.findIndex(g=>g.hash===hash)
     if(slot===-1||Date.parse(expiresAt)<=Date.now())return reply(404)
-    const {name,scene}=items[slot]
-    if(action==='details')return json({name,scene,expiresAt})
+    const {name,scene,lang,cues}=items[slot]
+    if(action==='details')return json({name,scene,expiresAt,lang,cues})
     const kind=action==='card.pdf'?'card':'video'
     const file=this.first('SELECT size FROM files WHERE slot=? AND kind=?',slot,kind)
     if(!file)return reply(404)

@@ -86,3 +86,56 @@ const finalRows=await orderMetrics(db)
 assert.equal(finalRows.filter(x=>x.source==='pin6'&&x.event==='usd_cents').reduce((a,x)=>a+x.hits,0),799)
 assert.equal(finalRows.filter(x=>x.source==='pin6'&&x.event==='refunded').reduce((a,x)=>a+x.hits,0),1)
 console.log('OK: signed checkouts, catalog, scope, webhook rejection, payment checks, retries, refunds, tax')
+
+// Same name and same scene can never return a different language, even on retries.
+for (const codes of [['WB-11-EN'],['WB-11-de'],['WB-11-JP'],['WB-11-DE','WB-12-DE'],
+ ['WB-11','WB-23-ES'],['WB-11-ES','WB-23-DE'],['WB-11-DE\n'],['WB-11-ES '],
+ ['WB-11-ES,WB-23-ES'],['WB-11-ZZ'],['WB-11-ES-DE']]) {
+ assert(!selection(codes))
+ assert.equal((await run('checkout',{...single,codes})).status,400)
+}
+const langRefs = new Set()
+let pairCount=0
+for (const locale of ['EN','ES','DE','JA']) {
+ const suffix=locale==='EN'?'':'-'+locale
+ const codes=Array.from({length:42},(_,i)=>'WB-'+(1+Math.floor(i/6))+(1+i%6)+suffix)
+ for (const first of codes) {
+   assert.equal(selection([first]),'single')
+   for (const second of codes) {
+     if (first[3]===second[3]) assert(!selection([first,second]))
+     else {assert.equal(selection([first,second]),'family');pairCount++}
+   }
+ }
+ for(const stock of [['WB-11'],['WB-11','WB-23']]){
+   const item={token:'a'.repeat(64),codes:stock.map(k=>k+suffix),visit:{source:'google',entry:'call'}}
+   const e=await start(item),ref=e.data.orderMerchantExternalId
+   assert.equal(e.data.orderMetadata.selection,item.codes.join(','))
+   assert.equal(ref.slice(0,-33),'WP-'+item.codes.map(c=>c.slice(3)).join('-'))
+   assert.match(ref.slice(-33),/^-[a-f0-9]{32}$/)
+   assert(ref.length<=128)
+   assert(!langRefs.has(ref))
+   langRefs.add(ref)
+   const success=new URL(posted.successUrl)
+   assert.equal(success.origin,origin)
+   assert.equal(success.pathname,(locale==='EN'?'':'/'+locale.toLowerCase())+'/paid/')
+   assert.equal(success.searchParams.get('r'),ref.slice(-32))
+   const retry=await run('checkout',item)
+   assert.equal(retry.status,200)
+   assert.equal(posted.orderMerchantExternalId,ref)
+   e.data.buyerEmail='test@example.org'
+   assert.equal((await record(db,e)).status,200)
+   assert.equal(await state(item),'paid_review')
+   assert((await list()).some(o=>o.ord===e.data.orderId && o.codes===item.codes.join(',')))
+   assert.equal((await run('checkout',item)).status,409)
+   assert.equal((await record(db,{...e,eventType:'refund.succeeded'})).status,200)
+   assert.equal(await state(item),'refunded')
+ }
+}
+const wrongLang={...single,token:'b'.repeat(64),codes:['WB-11-JA']}
+const evt=await start(wrongLang)
+evt.data.orderMetadata.selection='WB-11'
+await record(db,evt)
+assert.equal(await state(wrongLang),'check')
+assert.equal(pairCount,6048)
+assert.equal(langRefs.size,8)
+console.log('OK: 168 single + 6048 ordered family combinations, localized returns, retries, refunds and cross-language mismatch holds')

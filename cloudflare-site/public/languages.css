@@ -1,0 +1,37 @@
+/* Match the public site's deep green and warm paper. Keep links usable without JS. */
+html .wp-langs,html .wp-langs *{box-sizing:border-box}
+html nav.wp-langs{
+ position:relative;z-index:4;isolation:isolate;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+ gap:10px;width:100%;min-height:42px;margin:0;padding:4px max(5vw,calc((100% - 1120px)/2));background:#0a302c;color:#fff8ea;
+ border-bottom:1px solid #fff6d929;font:500 13px/1.25 system-ui,-apple-system,"Yu Gothic","Meiryo",sans-serif;letter-spacing:0;text-transform:none
+}
+html nav.wp-langs .wp-lang-label{font:inherit;color:#f7daa0;letter-spacing:.01em;padding-left:2px}
+html nav.wp-langs .wp-lang-list{display:flex;align-items:center;align-self:center;flex-wrap:wrap;gap:4px;justify-content:center;width:auto}
+html nav.wp-langs .wp-lang-list a{
+ display:flex;align-items:center;justify-content:center;align-self:stretch;min-height:32px;white-space:nowrap;
+ padding:5px 10px;border-radius:18px;color:inherit;font:inherit;font-weight:500;letter-spacing:0;text-decoration:none;
+ background:none;text-transform:none;margin:0;line-height:1.24;border:0;box-shadow:none
+}
+html nav.wp-langs a[aria-current="page"]{color:#ffdfa5;background:#ffffff1c;font-weight:700}
+html nav.wp-langs a:hover{background:#ffffff24;color:#fff}
+html nav.wp-langs a:focus-visible{outline:2px solid #ffdb8f;outline-offset:1px}
+html #home nav.wp-langs{justify-content:center;min-height:32px;margin:0 auto 4px;background:transparent;padding:0;gap:0;border:0;flex:none;color:inherit}
+html #home nav.wp-langs .wp-lang-label{display:none}
+html #home nav.wp-langs a{padding:4px 8px;min-height:30px;font-size:12px}
+html #home nav.wp-langs a[aria-current=page]{background:#f6d89d;color:#113d34}
+html #home nav.wp-langs a:hover{background:#efe6ce;color:#113d34}
+.wp-explainer{font-family:system-ui,sans-serif;color:inherit;font-size:.98rem;line-height:1.6;text-wrap:pretty}
+html .orderRequest .selected-language{font-weight:700;color:#125749}
+html .orderRequest .cta{max-width:100%;height:auto;white-space:normal;text-wrap:balance;line-height:1.26}
+html .orderRequest .orderLinks{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+html .orderRequest .hint{overflow-wrap:anywhere}
+@media(max-width:680px){
+ html nav.wp-langs{padding:3px 8px;justify-content:center;min-height:38px;gap:0}
+ html nav.wp-langs .wp-lang-label{display:none}
+ html nav.wp-langs .wp-lang-list{gap:2px}
+ html nav.wp-langs .wp-lang-list a{font-size:12px;padding:4px 8px;min-height:32px}
+}
+@media(max-width:365px){
+ html nav.wp-langs .wp-lang-list a,html #home nav.wp-langs .wp-lang-list a{font-size:11px;padding:3px 6px}
+}
+@media print{html nav.wp-langs{display:none!important}}

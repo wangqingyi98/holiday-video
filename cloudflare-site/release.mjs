@@ -16,7 +16,13 @@ const urlList=pages.filter(u=>!changes||changes.has('public'+u.pathname+'index.h
 const key=read('indexnow.txt').trim(),keyLocation=origin+'/indexnow.txt'
 assert(/^[a-f0-9]{32}$/.test(key))
 delete process.env.WATCH_ORIGIN
-for(const test of ['protect.mjs','check-seo.mjs','check-watch.mjs','check-payments.mjs','check-attribution.mjs'])run(test)
+for(const test of ['protect.mjs','check-seo.mjs','check-localized.mjs','check-watch.mjs','check-payments.mjs','check-attribution.mjs'])run(test)
+if(mode!=='--notify'){
+ delete process.env.ONLY_READY_VOICES
+ delete process.env.UI_CASES
+ delete process.env.UI_ORIGIN
+ run('check-language-ui.mjs')
+}
 console.log('IndexNow candidates:',urlList)
 if(mode==='--dry-run')process.exit(0)
 assert(!git('status','--porcelain','--','.').trim(),'Commit site changes before release')
@@ -38,6 +44,7 @@ for(let i=0;i<10;i++){
 }
 assert.equal(await live('indexnow.txt'),key)
 run('check-seo.mjs',origin)
+run('check-localized.mjs',origin)
 process.env.WATCH_ORIGIN=origin
 run('check-watch.mjs')
 if(urlList.length){

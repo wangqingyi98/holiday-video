@@ -46,3 +46,40 @@ Open the private link and keep the browser tab open for the ringing screen. The 
 - [Refund policy](https://trywonderpost.com/refunds/)
 - [Terms of service](https://trywonderpost.com/terms/) — Personal, noncommercial family use only.
 - [Privacy](https://trywonderpost.com/privacy/) — Letter and certificate drafts stay in the browser tab. Playing a sample can reveal the selected name and scene in delivery logs.
+
+## Which languages are available?
+
+Wonderpost offers English, Spanish, German and Japanese audio and cards. Open the page in the desired language and listen to the name before paying. The seven catalog names and six story choices are the same in each language. One family order uses one language. The Spanish, German and Japanese editions use Qwen3-TTS speech and LatentSync 1.6 lip sync on edited Muse Video recordings. There is no live conversation.
+
+### Español
+
+En Wonderpost puedes elegir vídeos de Papá Noel en inglés, español, alemán o japonés. La página que elijas determina el idioma del vídeo y de la tarjeta. Escucha el nombre antes de pagar.
+
+- [Vídeos de Papá Noel con nombre y llamada gratis](https://trywonderpost.com/es/)
+- [Llamada gratis de Papá Noel sin instalar una app](https://trywonderpost.com/es/call/)
+- [Diploma gratis de la lista de niños buenos de Papá Noel](https://trywonderpost.com/es/nice-list-certificate/)
+- [Llamadas y vídeos de Papá Noel: seis opciones](https://trywonderpost.com/es/compare/santa-calls/)
+- [Vídeo de Papá Noel para Mia por ayudar en casa](https://trywonderpost.com/es/watch/mia/)
+- [Vídeo de Papá Noel para Avery por probar algo nuevo](https://trywonderpost.com/es/watch/avery/)
+
+### Deutsch
+
+Bei Wonderpost gibt es Videos auf Deutsch, Englisch, Spanisch und Japanisch. Die gewählte Seite bestimmt die Sprache von Video und Karte. Hör dir den Namen vor dem Kauf an.
+
+- [Weihnachtsmann-Videos mit Namen und Gratis-Anruf](https://trywonderpost.com/de/)
+- [Kostenloser Anruf vom Weihnachtsmann ohne App](https://trywonderpost.com/de/call/)
+- [Kostenlose Weihnachtsmann-Urkunde zum Ausdrucken](https://trywonderpost.com/de/nice-list-certificate/)
+- [Anrufe und Videos vom Weihnachtsmann im Vergleich](https://trywonderpost.com/de/compare/santa-calls/)
+- [Weihnachtsmann-Video für Mia: Danke fürs Helfen](https://trywonderpost.com/de/watch/mia/)
+- [Weihnachtsmann-Video für Avery: Mut für Neues](https://trywonderpost.com/de/watch/avery/)
+
+### 日本語
+
+Wonderpostの動画は日本語、英語、スペイン語、ドイツ語から選べます。動画とカードはご注文ページの言語でお届けします。お支払い前にお名前の読み方を試聴できます。
+
+- [サンタさんが名前を呼ぶ動画と無料の着信体験](https://trywonderpost.com/ja/)
+- [サンタさんからの電話を無料体験｜アプリ不要](https://trywonderpost.com/ja/call/)
+- [サンタさんの「いい子リスト」証明書を無料で印刷](https://trywonderpost.com/ja/nice-list-certificate/)
+- [サンタさんからの電話と動画を比較｜無料でできること](https://trywonderpost.com/ja/compare/santa-calls/)
+- [ミアへ、サンタさんからお手伝いのお礼](https://trywonderpost.com/ja/watch/mia/)
+- [エイブリーへ、新しいことに挑戦した勇気をたたえて](https://trywonderpost.com/ja/watch/avery/)

@@ -137,3 +137,35 @@ section:focus{outline:none}
   #home header b{display:inline;font-size:10px}
   #downloads a{padding-block:8px}
 }
+
+/* International call viewer */
+html:not([lang=en]) #cc{position:absolute;right:14px;bottom:15px;z-index:3;color:white;background:#112e27cc;border:1px solid #fff9;border-radius:7px;padding:7px 11px;font-size:.93rem}
+html:not([lang=en]) #cc[aria-pressed=true]{background:#fff1cf;color:#102f28}
+html:not([lang=en]) #cc[hidden]{display:none}
+html:not([lang=en]) #movie::cue{background-color:rgba(4,18,15,.85);font-size:clamp(14px,4vw,19px)}
+html:not([lang=en]) #home header,html:not([lang=en]) #ring header{max-width:100%;min-width:0}
+html:not([lang=en]) #home h1,html:not([lang=en]) #end h1,html:not([lang=en]) #wait p,html:not([lang=en]) #ring h1{line-height:1.11;text-wrap:balance}
+
+html:not([lang=en]) #home #expires{display:block;margin:3px auto 0;color:#f4d69c;font:13px system-ui}
+html:not([lang=en]) #home :is(small,p),html:not([lang=en]) #gift strong,html:not([lang=en]) #end footer button,html:not([lang=en]) #print,html:not([lang=en]) #closeCard,html:not([lang=en]) #wait p{overflow-wrap:anywhere;white-space:normal;line-height:1.32}
+html:not([lang=en]) #home small,html:not([lang=en]) #home footer,html:not([lang=en]) #end footer,html:not([lang=en]) #giftpage footer{max-width:100%}
+html:not([lang=en]) #downloads{width:100%;flex-wrap:wrap}
+html:not([lang=en]) #downloads a{font-size:clamp(12px,3.3vw,14px);margin:0}
+html:not([lang=en]) #home .options{max-width:100%;flex-wrap:wrap;gap:4px}
+html:not([lang=en]) #home .options button{font-size:clamp(13px,3.6vw,15px);padding-inline:clamp(10px,3.6vw,20px)}
+html:not([lang=en]) #home #preview{padding:6px}
+html:not([lang=en]) #home #start{margin:10px auto 6px}
+html:not([lang=en]) #home>footer{width:100%}
+html:not([lang=en]) #home .portrait{width:min(18vh,156px);height:min(18vh,156px)}
+html:not([lang=en]) #home h1,html:not([lang=en]) #end h1{font-size:clamp(27px,5.4dvh,43px);margin:12px auto}
+html:not([lang=en]) #ring h1{font-size:clamp(26px,10vw,43px);letter-spacing:-.03em;white-space:nowrap}
+html[lang=ja] :is(p,button,small,h1,header,footer){font-family:'Yu Gothic',Meiryo,system-ui,sans-serif;line-break:strict}
+html[lang=ja] #home h1,html[lang=ja] #end h1{font-size:clamp(23px,7vw,32px);line-height:1.3}
+html:not([lang=en]) #wait h1{line-height:1}
+html:not([lang=en]) #end #gift{max-width:100%}
+html:not([lang=en]) #gift strong{max-width:100%;font-size:clamp(15px,4.5vw,19px)}
+@media(max-height:710px){html:not([lang=en]) #home .portrait{width:min(13vh,100px);height:min(13vh,100px)}html:not([lang=en]) #home h1{font-size:26px}}
+@media(max-height:595px) and (max-width:519px){html:not([lang=en]) #home .portrait{display:inline-block;width:72px;height:72px}html:not([lang=en]) #home #downloads a{padding-block:6px}html:not([lang=en]) #home{gap:2px}html:not([lang=en]) #home #preview{margin:0 auto}}
+@media(max-height:475px) and (min-width:520px){html:not([lang=en]) #home .options button{padding-inline:9px;font-size:13px}html:not([lang=en]) #home>footer{width:59%}html:not([lang=en]) #home .portrait{width:min(36dvh,140px);height:min(36dvh,140px)}}
+
+#cc[hidden]{display:none}

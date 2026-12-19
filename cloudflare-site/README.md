@@ -1,6 +1,10 @@
 # Wonderpost public deployment
 
-正式发布使用 [六页保护与 IndexNow 流程](../docs/SEO-PROTECTED-PAGES.md)。直接运行 Wrangler 不会触发保护或通知。
+正式发布使用 [四语言页面保护与 IndexNow 流程](../docs/SEO-PROTECTED-PAGES.md)。直接运行 Wrangler 不会触发保护或通知。
+
+## 2026-12-20 · Spanish, German and Japanese
+
+Each language has six search pages and four policy pages. Keep localized videos and subtitles paired by name and language. The public directory contains the free calls, short name previews and two full samples for each language. Paid inventory stays private. Run `node check-localized.mjs` and `node check-language-ui.mjs` with the release checks. The browser tests intercept checkout and analytics requests. See [manual order handling](../docs/ORDERS-LIVE.md) for language suffixes.
 
 ## 2026-12-18 · Canonical Wonderpost homepage
 

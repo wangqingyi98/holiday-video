@@ -16,11 +16,14 @@ except (Exception, SystemExit):
 
 
 PLANS = {"single": "单份 Single · $4.99", "family": "家庭 Family · $7.99",
-         "custom": "定制 Custom · $9.99"}
+         "custom": "定制 Custom · $9.99 起"}
 NAMES = ("Mia", "Avery", "Oliver", "Emma", "Noah", "Olivia", "Liam")
 SCENES = ("在家帮忙", "收拾玩具", "勇敢尝试", "坚持努力", "平安夜", "轮流玩耍")
 LABELS = {f"WB-{i}{j}": f"{name} · {scene}"
           for i, name in enumerate(NAMES, 1) for j, scene in enumerate(SCENES, 1)}
+LANGUAGES = {"": "英语", "-ES": "西语", "-DE": "德语", "-JA": "日语"}
+LABELS = {code + suffix: f"{lang} · {text}"
+          for code, text in LABELS.items() for suffix, lang in LANGUAGES.items()}
 ERRORS = {
     "issue": "生成未确认。请核对付款和文件，先查找已有草稿，避免重复上传。",
     "lookup": "无法读取有效草稿。请核对正式订单号、文件和交付状态。",
@@ -87,12 +90,13 @@ class Desk:
         self.controls = []
         self.order, self.email = tk.StringVar(), tk.StringVar()
         self.plan = tk.StringVar(value="single")
+        self.custom_lang = tk.StringVar(value="en")
         self.codes = [tk.StringVar(), tk.StringVar()]
         self.name, self.video, self.card = tk.StringVar(), tk.StringVar(), tk.StringVar()
         self.checked = tk.BooleanVar()
         self.status, self.summary = tk.StringVar(), tk.StringVar()
         self.build()
-        for var in (self.order, self.email, self.plan, *self.codes, self.name, self.video, self.card):
+        for var in (self.order, self.email, self.plan, self.custom_lang, *self.codes, self.name, self.video, self.card):
             var.trace_add("write", self.changed)
         self.checked.trace_add("write", self.buttons)
         self.changed()
@@ -139,9 +143,15 @@ class Desk:
             frame.grid(row=5, column=0, columnspan=4, sticky="ew")
         self.entry(self.stock, self.codes[0], "选择码 1  Code", 0)
         self.second = self.entry(self.stock, self.codes[1], "选择码 2  Code", 1)
-        ttk.Label(self.stock, text="例如 WB-11。家庭套装请填写两个不同名字的选择码。",
+        ttk.Label(self.stock, text="英语 WB-11，西语 -ES，德语 -DE，日语 -JA。请保留完整后缀。",
                   style="Hint.TLabel").grid(row=2, column=0, columnspan=2, sticky="w", pady=4)
-        self.entry(self.custom, self.name, "定制名  Name", 0, span=2)
+        self.entry(self.custom, self.name, "定制名  Name", 0)
+        langs = ttk.Frame(self.custom)
+        langs.grid(row=0, column=2, padx=(10, 0))
+        for code, label in (("en", "英"), ("es", "西"), ("de", "德"), ("ja", "日")):
+            option = ttk.Radiobutton(langs, text=label, variable=self.custom_lang, value=code)
+            option.pack(side="left", padx=(0, 4))
+            self.controls.append(option)
         for row, var, ext in ((1, self.video, "mp4"), (2, self.card, "pdf")):
             label = "成片  MP4" if row == 1 else "卡片  PDF"
             self.entry(self.custom, var, label, row, readonly=True)
@@ -198,7 +208,8 @@ class Desk:
         if plan == "custom":
             self.stock.grid_remove()
             self.custom.grid()
-            detail = self.name.get().strip() or "请选择定制成片和卡片"
+            label = {"en": "英语", "es": "西语", "de": "德语", "ja": "日语"}[self.custom_lang.get()]
+            detail = f"{label}邮件与来电页 · " + (self.name.get().strip() or "自行选取同语言视频和卡片")
         else:
             self.custom.grid_remove()
             self.stock.grid()
@@ -223,6 +234,7 @@ class Desk:
         if not self.busy:
             for v in (self.order, self.email, *self.codes, self.name, self.video, self.card):
                 v.set("")
+            self.custom_lang.set("en")
             self.plan.set("single")
 
     def order_id(self):
@@ -259,12 +271,19 @@ class Desk:
                 self.status.set("请选择本机已审核的 MP4 视频和 PDF 卡片。")
                 return
             codes = []
-            custom = {"name": name, "video": str(video), "card": str(card)}
-            detail = f"{name}\n{video.name}\n{card.name}"
+            lang = self.custom_lang.get()
+            if not deliver.valid_name(name, lang):
+                self.status.set("请核对语言和名字，最长 24 字。日语还可以使用假名或汉字。")
+                return
+            custom = {"name": name, "video": str(video), "card": str(card), "lang": lang}
+            detail = f"{name} · 邮件和来电页 {lang.upper()}，请确认成片与卡片语言一致\n{video.name}\n{card.name}"
         else:
             codes = self.selected_codes()
             if not all(c in LABELS for c in codes):
-                self.status.set("请核对选择码，例如 WB-11。")
+                self.status.set("请核对完整选择码，例如 WB-11 或 WB-11-JA。")
+                return
+            if len(codes) == 2 and codes[0][5:] != codes[1][5:]:
+                self.status.set("家庭套装请使用同一语言的两个不同名字。")
                 return
             if len(codes) == 2 and codes[0][3] == codes[1][3]:
                 self.status.set("家庭套装的两个名字必须不同。")

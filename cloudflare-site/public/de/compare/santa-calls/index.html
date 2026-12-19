@@ -1,0 +1,180 @@
+<!doctype html>
+
+<html lang="de">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Anrufe und Videos vom Weihnachtsmann im Vergleich | Wonderpost</title>
+<style>
+:root{--ink:#103a32;--paper:#fcf8ef;--gold:#f8d998;--muted:#486259;--wine:#932f30;--line:#d9d4c6}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.52 system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}a:focus-visible,button:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.wrap{width:min(1152px,90%);margin:auto}
+.top{background:var(--ink);color:var(--paper)}
+header,nav,footer,.byline,.actions,.filters{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+header,footer{justify-content:space-between;padding:20px 0;font-size:15px}
+header{border-bottom:1px solid #ffffff31}
+.brand{font:26px Georgia,serif;letter-spacing:-1px;text-decoration:none}
+.brand span,.kicker,.top em{color:var(--gold)}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:6%;align-items:center;padding:48px 0 58px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font:normal clamp(36px,4vw,56px)/1.06 Georgia,serif;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(54px,5.8vw,84px);margin:14px 0 20px;line-height:1.01}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.lede{font-size:clamp(18px,1.48vw,22px);max-width:49ch;line-height:1.5}
+.byline{margin-top:26px;color:#ccded6;gap:8px;font-size:14px}
+.picture{margin:0;position:relative;display:block}
+.picture img{display:block;width:100%;aspect-ratio:1.25;height:auto;object-fit:cover;object-position:54% 40%;border:1px solid #e4c98fba;padding:5px;border-radius:50% 50% 16px 16px / 37% 37% 16px 16px}
+.picture span{position:absolute;bottom:8%;left:50%;transform:translateX(-50%);background:var(--paper);color:var(--ink);font-weight:650;padding:13px 22px;border-radius:3em;white-space:nowrap;box-shadow:0 3px 20px #180c0566;font-size:16px}
+.picture b{color:var(--wine);font-size:.9em;margin-right:.55em}
+.picture:hover span{background:var(--gold)}
+section{padding:55px 0}
+.filters{gap:10px;margin:24px 0 12px}
+button{border:1px solid #9faea0;border-radius:99px;background:none;color:var(--ink);font:600 15px/1.25 system-ui;padding:11px 17px;cursor:pointer;min-height:44px}
+button:hover{background:#efe4cf}button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+button[aria-pressed=true]:focus-visible{outline-color:var(--wine)}
+[hidden]{display:none!important}
+#result{min-height:28px;margin-bottom:19px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;table-layout:fixed}
+th,td{text-align:left;padding:22px 18px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+tr>:first-child{padding-left:0;width:21%}
+tr>:last-child{padding-right:0}
+thead th{color:var(--muted);font-size:14px;padding-block:14px;border-block:1px solid #aaa996}
+tbody th{font:normal 24px/1.2 Georgia,serif;letter-spacing:-.025em}
+th small{display:block;font:600 13px/1.5 system-ui;color:var(--muted);margin-top:.65em;letter-spacing:0}
+td{color:#243e35}td a,section p a,.actions a{color:var(--wine);font-weight:600}
+.method{color:var(--muted);font-size:15px;margin:23px 0 0;max-width:94ch}
+.answers{padding-block:47px;background:#ecf0e6}
+.answers h2{font-size:clamp(35px,4vw,52px)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:33px 7%;padding:32px 0 0}
+.grid h3{font-size:27px;line-height:1.18;margin-bottom:12px;letter-spacing:-.025em}
+.grid p{max-width:54ch}
+footer{padding-block:32px 42px}
+@media(max-width:910px){
+ .hero{gap:4%}.picture span{font-size:14px}body{font-size:16px}th,td{padding:18px 10px}
+ tbody th{font-size:21px}
+}
+@media(max-width:760px){
+ .hero{display:flex;flex-direction:column;align-items:flex-start;gap:23px;padding:32px 0 38px}
+ h1{font-size:clamp(42px,10.5vw,61px)}.picture{width:100%;max-width:515px;align-self:center}
+ .picture img{aspect-ratio:1.92;object-position:center 31%;border-radius:50% 50% 12px 12px / 32% 32% 12px 12px}
+ .picture span{padding:10px 18px}.byline{font-size:13px;margin-top:17px}
+ section{padding:34px 0}.filters{gap:8px;margin-top:18px}
+ button{padding:10px 13px;font-size:14px}header{padding:15px 0;gap:10px}header nav{gap:12px}header nav a:last-child{display:none}
+ thead{position:absolute;height:1px;width:1px;clip-path:inset(50%);overflow:hidden}
+ table,tbody,tr,th,td{display:block}
+ tbody tr{padding:23px 0;border-top:1px solid #b9b7a9}tbody tr:last-child{border-bottom:1px solid var(--line)}
+ tbody tr th:first-child{width:auto;font-size:26px}th small{font-size:14px;margin-top:6px}
+ th,td{border:0;padding:0}td{margin-top:14px}
+ td::before{content:attr(data-label);display:block;font-size:13px;letter-spacing:.03em;color:var(--muted);font-weight:700}
+ .grid{grid-template-columns:1fr}.answers{padding:34px 0}.grid h3{font-size:25px}
+}
+</style>
+<link href="/localized.css?v=20261220-l1" rel="stylesheet"/><link rel="canonical" href="https://trywonderpost.com/de/compare/santa-calls/"><meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1"><meta name="referrer" content="strict-origin-when-cross-origin"><link href="https://trywonderpost.com/compare/santa-calls/" hreflang="en" rel="alternate"/>
+<link href="https://trywonderpost.com/es/compare/santa-calls/" hreflang="es" rel="alternate"/>
+<link href="https://trywonderpost.com/de/compare/santa-calls/" hreflang="de" rel="alternate"/>
+<link href="https://trywonderpost.com/ja/compare/santa-calls/" hreflang="ja" rel="alternate"/>
+<link href="https://trywonderpost.com/compare/santa-calls/" hreflang="x-default" rel="alternate"/><link href="/favicon.ico" rel="icon" sizes="any"/><link href="/icon-48.png" rel="icon" sizes="48x48" type="image/png"/><link href="/apple-touch-icon.png" rel="apple-touch-icon"/><link href="/languages.css?v=20261220-l1" rel="stylesheet"/><meta name="description" content="Sechs Angebote im Vergleich. Wo klingelt das Handy, wo sagt der Weihnachtsmann einen Namen und welche Videos lassen sich kostenlos speichern?"><meta property="og:site_name" content="Wonderpost"><meta property="og:type" content="article"><meta property="og:url" content="https://trywonderpost.com/de/compare/santa-calls/"><meta property="og:locale" content="de_DE"><meta property="og:title" content="Anrufe und Videos vom Weihnachtsmann im Vergleich | Wonderpost"><meta property="og:description" content="Sechs Angebote im Vergleich. Wo klingelt das Handy, wo sagt der Weihnachtsmann einen Namen und welche Videos lassen sich kostenlos speichern?"><meta property="og:image" content="https://trywonderpost.com/de/share-compare.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Wonderpost · Anrufe und Videos im Vergleich"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Anrufe und Videos vom Weihnachtsmann im Vergleich | Wonderpost"><meta name="twitter:description" content="Sechs Angebote im Vergleich. Wo klingelt das Handy, wo sagt der Weihnachtsmann einen Namen und welche Videos lassen sich kostenlos speichern?"><meta name="twitter:image" content="https://trywonderpost.com/de/share-compare.jpg"><meta name="twitter:image:alt" content="Wonderpost · Anrufe und Videos im Vergleich"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="ja_JP"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Anrufe und Videos vom Weihnachtsmann im Vergleich","mainEntityOfPage":"https://trywonderpost.com/de/compare/santa-calls/","image":"https://trywonderpost.com/de/share-compare.jpg","author":{"@id":"https://trywonderpost.com/#wonderpost"},"dateModified":"2026-12-20T06:23:08+08:00","description":"Sechs Angebote im Vergleich. Wo klingelt das Handy, wo sagt der Weihnachtsmann einen Namen und welche Videos lassen sich kostenlos speichern?","publisher":{"@id":"https://trywonderpost.com/#wonderpost"},"isPartOf":{"@id":"https://trywonderpost.com/#website"},"inLanguage":"de"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Wonderpost","item":"https://trywonderpost.com/de/"},{"@type":"ListItem","position":2,"name":"Anrufe und Videos vom Weihnachtsmann im Vergleich","item":"https://trywonderpost.com/de/compare/santa-calls/"}]}]}</script></head>
+<body class="locale3"><nav aria-label="Sprache" class="wp-langs"><span class="wp-lang-label">Sprache</span><span class="wp-lang-list"><a href="/compare/santa-calls/" hreflang="en" lang="en">English</a><a href="/es/compare/santa-calls/" hreflang="es" lang="es">Español</a><a aria-current="page" href="/de/compare/santa-calls/" hreflang="de" lang="de">Deutsch</a><a href="/ja/compare/santa-calls/" hreflang="ja" lang="ja">日本語</a></span></nav>
+<main>
+<div class="top">
+<div class="wrap">
+<header><a class="brand" href="/de/"><span aria-hidden="true">✦</span> Wonderpost</a>
+<nav aria-label="Hauptnavigation"><a href="/de/call/">Anruf kostenlos testen</a><a href="/de/nice-list-certificate/">Urkunde drucken</a></nav>
+</header>
+<div class="hero">
+<div>
+<div class="kicker">Ratgeber für Eltern / Weihnachten 2026</div>
+<h1>Kostenlose Anrufe<br/><em>und Weihnachtsvideos</em></h1>
+<p class="lede">Soll das Handy klingeln? Wonderpost und Cirrela spielen einen Anruf nach. Bei Custom Santa Video oder MerryHoHo kannst du kostenlos ein Video speichern. Prüfe vorher, bei welchen Namen der Weihnachtsmann dein Kind direkt anspricht.</p>
+<p class="byline">Von Wonderpost <span aria-hidden="true">·</span> Geprüft am <time datetime="2026-12-18">18. Dezember 2026</time></p>
+</div>
+<a class="picture" href="/de/watch/mia/"><img alt="Der Weihnachtsmann schreibt am Fenster einen Brief" height="600" src="/santa.webp" width="900"/><span><b aria-hidden="true">▶</b>Mias Beispiel ansehen · 35 Sek.</span></a>
+</div>
+</div>
+</div>
+<section aria-labelledby="compare" class="wrap">
+<h2 id="compare">Was ist wirklich kostenlos?</h2>
+<div aria-label="Angebote filtern" class="filters" hidden="" role="group">
+<button aria-pressed="true" data-filter="all" type="button">Alle sechs</button>
+<button aria-pressed="false" data-filter="ring" type="button">Anruf nachspielen</button>
+<button aria-pressed="false" data-filter="hear" type="button">Namen gratis hören</button>
+<button aria-pressed="false" data-filter="save" type="button">Gratis herunterladen</button>
+<button aria-pressed="false" data-filter="wish" type="button">Wunsch hinterlassen</button>
+</div>
+<p id="result" role="status">Sechs Angebote im Vergleich. Prüfe vor der Auswahl die Angaben des jeweiligen Anbieters.</p>
+<table aria-describedby="method" aria-labelledby="compare">
+<thead><tr><th scope="col">Angebot</th><th scope="col">Kostenlos enthalten</th><th scope="col">Wird ein Name genannt?</th><th scope="col">Kosten und Grenzen</th></tr></thead>
+<tbody>
+<tr data-options="ring hear">
+<th scope="row"><a href="/de/call/">Wonderpost</a><small>Webanruf · Unser Angebot</small></th>
+<td data-label="Kostenlos enthalten">Ein vorab mit KI erstellter 20-Sekunden-Anruf für Mia oder Avery. Wähle die Wartezeit und tippe beim Klingeln auf „Annehmen“.</td>
+<td data-label="Wird ein Name genannt?">Ja, Mia oder Avery. Ein separater <a href="/de/#personalize">10-Sekunden-Gruß</a> bietet sieben Namen zur Auswahl. Ohne Foto, E-Mail oder App.</td>
+<td data-label="Kosten und Grenzen">Die kostenlosen Geschichten sind fest vorgegeben. Das <a href="/de/#compare">35-Sekunden-Geschenk</a> mit privatem Anruflink, MP4 und PDF kostet 4,99 USD für ein Kind oder 7,99 USD für zwei.</td>
+</tr>
+<tr data-options="wish">
+<th scope="row"><a class="" href="https://www.freeconferencecall.com/en/us/santa-hotline" rel="noopener noreferrer">Santa’s Hotline</a><small>FreeConferenceCall</small></th>
+<td data-label="Kostenlos enthalten">Rufe eine Telefonnummer an, höre den aufgenommenen Gruß und sprich einen Wunsch auf die Mailbox.</td>
+<td data-label="Wird ein Name genannt?">Ein persönlicher Gruß wird nicht zugesichert. Nach der Ansage kann dein Kind sprechen.</td>
+<td data-label="Kosten und Grenzen">Der Dienst ist kostenlos. Je nach Tarif können Kosten für Anrufe, SMS oder Daten anfallen. Prüfe die Nummer für dein Land.</td>
+</tr>
+<tr data-options="save hear">
+<th scope="row"><a class="" href="https://customsantavideo.com/free-santa-video/" rel="noopener noreferrer">Custom Santa Video</a><small>Zeichentrickvideo</small></th>
+<td data-label="Kostenlos enthalten">Lade eine Zeichentrickbotschaft herunter, die eine Tat deines Kindes erwähnt. Kein Foto und keine App nötig.</td>
+<td data-label="Wird ein Name genannt?">Ja. Gib den Vornamen und ein Erlebnis ein, etwa das erste Mal Radfahren.</td>
+<td data-label="Kosten und Grenzen">Bestätige deine E-Mail-Adresse. Pro Adresse sind täglich zwei kostenlose Zeichentrickvideos möglich. Die realistische Variante kostet 9,99 GBP.</td>
+</tr>
+<tr data-options="save hear">
+<th scope="row"><a class="" href="https://merryhoho.net/santa/video-from-santa/" rel="noopener noreferrer">MerryHoHo</a><small>Illustriertes Video</small></th>
+<td data-label="Kostenlos enthalten">Erstelle im Browser ein etwa einminütiges Video und lade es herunter. Ohne E-Mail, auf Wunsch mit Foto.</td>
+<td data-label="Wird ein Name genannt?">Nur etwa 50 häufige Mädchennamen. Andere Namen erscheinen als Text. Der Weihnachtsmann sagt dann „my friend“.</td>
+<td data-label="Kosten und Grenzen">Kostenloser Download ohne Wasserzeichen. Hör dir den Gruß zuerst an, wenn dir der gesprochene Name wichtig ist.</td>
+</tr>
+<tr data-options="ring hear">
+<th scope="row"><a class="" href="https://cirrela.com/video-wishes/santa-call" rel="noopener noreferrer">Cirrela</a><small>Webanruf</small></th>
+<td data-label="Kostenlos enthalten">Hör dir den Namen vor dem Kauf kostenlos an. Die Kaufversion entfernt das Wasserzeichen.</td>
+<td data-label="Wird ein Name genannt?">Ja. Prüfe die Aussprache vor dem Bezahlen. Ein Foto ist nicht nötig.</td>
+<td data-label="Kosten und Grenzen">Ein persönlicher Anruf kostet 5,99 USD. Cirrela bietet auch drei Videos für 11,99 USD an. Prüfe die <a class="" href="https://cirrela.com/video-wishes/santa" rel="noopener noreferrer">Videooptionen</a> vor dem Bezahlen.</td>
+</tr>
+<tr data-options="script">
+<th scope="row"><a class="" href="https://aisanta.fun/free-personalized-santa-video" rel="noopener noreferrer">AISanta.fun</a><small>Text und Video</small></th>
+<td data-label="Kostenlos enthalten">Schreibe, bearbeite und kopiere einen Text für den Weihnachtsmann. Kostenlos ist nur der Text.</td>
+<td data-label="Wird ein Name genannt?">Ja, im kostenpflichtigen Video. <a class="" href="https://aisanta.fun/ai-santa-video-generator" rel="noopener noreferrer">Schreibe oder bearbeite den Text</a> mit einem Namen und persönlichen Einzelheiten.</td>
+<td data-label="Kosten und Grenzen">Mit einer einmaligen Zahlung kannst du <a class="" href="https://aisanta.fun/create-santa-video" rel="noopener noreferrer">das Video erstellen</a>. Prüfe den <a class="" href="https://aisanta.fun/pricing" rel="noopener noreferrer">aktuellen Preis</a> vor der Bestellung. Wir konnten den Betrag nicht bestätigen.</td>
+</tr>
+</tbody>
+</table>
+<p class="method" id="method"><strong>So haben wir verglichen.</strong> Wir betreiben Wonderpost. Anhand der verlinkten Anbieterseiten haben wir verglichen, was sich vor dem Bezahlen hören, ansehen und speichern lässt. Wir haben dort weder bestellt noch die Lieferung getestet. Preise und saisonale Grenzen können sich ändern. Prüfe beim Bezahlen die Währung.</p>
+</section>
+<section aria-labelledby="choose" class="answers">
+<div class="wrap">
+<h2 id="choose">Bevor du deinem Kind das Handy gibst</h2>
+<div class="grid">
+<div><h3>Geht der Anruf auch ohne Telefonnummer?</h3>
+<p>Ja. Öffne <a href="/de/call/">Wonderpost</a>, drehe den Ton auf und wähle „Sofort“, 10 oder 30 Sekunden. Starte den Anruf und lass die Seite offen. Tippe beim Klingeln auf „Annehmen“. Die Aufnahme kann dein Kind weder hören noch antworten.</p></div>
+<div><h3>Was, wenn der Name meines Kindes fehlt?</h3>
+<p><a href="/de/#personalize">Hör dir kostenlos</a> Mia, Avery, Oliver, Emma, Noah, Olivia oder Liam an. Für andere Namen kannst du das Zeichentrickangebot nutzen oder <a href="/de/#custom">ein individuelles Angebot</a> bei Wonderpost ab 9,99 USD anfragen. Kläre zuerst die Lieferzeit.</p></div>
+<div><h3>Klingelt es auch beim Abspielen der MP4?</h3>
+<p>Die MP4 beginnt direkt mit dem Video. Öffne für den Klingelton den privaten Link in der E-Mail. Speichere die Datei, bevor der Link 30 Tage nach Erstellung des Geschenks abläuft. Sieh dir die ganzen Beispiele an für <a href="/de/watch/mia/">Mia</a> oder <a href="/de/watch/avery/">Avery</a>.</p></div>
+<div><h3>Kann ich ein Erlebnis von zu Hause einbauen?</h3>
+<p>Als Erinnerung auf Papier kannst du <a href="/de/nice-list-certificate/">eine kostenlose Urkunde drucken</a> und einen Spitznamen und eine gute Tat eintragen. Das ändert nur den gedruckten Text. Für gesprochene Details kommen der Zeichentrickfilm oder ein eigener Text infrage.</p></div>
+</div>
+</div>
+</section>
+</main>
+<footer class="wrap"><a class="brand" href="/de/">Wonderpost</a><nav aria-label="Fußzeile"><a href="/de/privacy/">Datenschutz</a><a href="/de/terms/">Bedingungen</a><a href="/de/refunds/">Erstattungen</a><a class="" href="mailto:support@trywonderpost.com">Hilfe</a></nav></footer>
+<script src="/funnel.js?v=20261220-l1"></script><script>
+const filters=document.querySelector('.filters')
+const rows=[...document.querySelectorAll('tbody tr')]
+const result=document.getElementById('result')
+const messages={"ring":"Zwei Webanrufe mit Klingelton und Aufnahme.","hear":"Bei vier Angeboten kannst du mindestens einen Namen kostenlos hören. Prüfe die Auswahl.","save":"Zwei Angebote mit kostenlosem Download. Eines verlangt eine E-Mail-Bestätigung.","wish":"Bei einer Hotline lässt sich eine Sprachnachricht aufnehmen.","all":"Sechs Angebote im Vergleich. Prüfe vor der Auswahl die Angaben des jeweiligen Anbieters."}
+filters.addEventListener('click',event=>{
+ const selected=event.target.closest('button')
+ if(!selected) return
+ const key=selected.dataset.filter
+ for(const button of filters.children) button.setAttribute('aria-pressed',String(button===selected))
+ for(const row of rows) row.hidden=key!=='all' && !row.dataset.options.split(' ').includes(key)
+ result.textContent=messages[key]
+})
+filters.hidden=false
+</script></body>
+</html>

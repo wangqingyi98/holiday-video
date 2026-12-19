@@ -11,7 +11,7 @@ async function get(path){
 }
 const paths=['/','/call/','/nice-list-certificate/','/watch/mia/','/watch/avery/','/compare/santa-calls/']
 const sitemap=String(await get('/sitemap.xml'))
-assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]).sort(),paths.map(p=>base+p).sort())
+assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]).sort(),['','/es','/de','/ja'].flatMap(prefix=>paths.map(p=>base+prefix+p)).sort())
 const catalog=[...String(await get('/gift/catalog.js')).matchAll(/= (\[.*?\]);/gs)].map(m=>JSON.parse(m[1]))
 const cards=new Set()
 for(const path of paths){

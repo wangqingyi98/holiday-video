@@ -1,0 +1,92 @@
+html{font-family:Georgia,"Yu Mincho",serif}
+html[lang=ja] :is(h1,h2,h3,button,nav,p,small,label,select,input,textarea,.link,.cta,.brand,th,td,summary,.badge,strong,em){letter-spacing:normal;line-break:strict}
+html[lang=ja] :is(h1,h2,h3){font-family:"Yu Mincho","Hiragino Mincho ProN","Yu Gothic",serif;font-weight:600;line-height:1.26}
+html[lang=ja] :is(button,nav,p,small,label,select,input,textarea,.link,.cta,th,td,summary){font-family:"Yu Gothic","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;line-height:1.64}
+:where(h1,h2,h3,p,button,a,th,td,summary,small,b,strong,select,span){overflow-wrap:anywhere}
+:where(h1,h2,h3,dt,button){text-wrap:balance;hyphens:auto}
+
+
+
+
+
+
+
+
+body.locale0 .copy h1{font-size:clamp(53px,5vw,86px);line-height:1.06}
+body.locale0 .nav{min-height:62px;height:auto;gap:14px}
+body.locale0 .nav nav{flex-wrap:wrap;row-gap:6px}
+body.locale0 .miaSample{white-space:normal;min-width:fit-content;max-width:94%;width:max-content;line-height:1.24;justify-content:center;font-size:clamp(14px,1.55vw,19px);text-align:center}
+body.locale0 .unbroken,body.locale0 .trust a{white-space:normal}
+body.locale0 #plans button{min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px}
+body.locale0 #plans button strong{font-size:clamp(22px,2.4vw,29px);line-height:1.13}
+body.locale0 #plans button b{font-size:1rem;white-space:nowrap}
+body.locale0 #plans button small{margin-top:5px;width:100%;display:block}
+body.locale0 .whole{display:block;max-height:58dvh;width:100%;background:#112b24;border-radius:12px}
+body.locale0 .reviewline{display:block;padding:14px 0;border-block-start:1px solid #ba8b4250}
+body.locale0 .summary-price{color:#8b202b;font-weight:bold}
+body.locale0 .reviewline .link{display:block;margin:4px 0;text-align:start}
+body.locale0 :is(#note,#voice,#nameHelp,#problem,.draftHint,select){min-width:0;max-width:100%}
+body.locale0 .offlineInfo{padding:12px 14px;border-left:3px solid #b79149;background:#f8ebcf;border-radius:0 8px 8px 0;font-size:.93rem}
+body.locale0 #panel{max-height:91dvh;overflow:auto}
+body.locale0 #voiceLabel{letter-spacing:.065em}
+body.locale0 #hearRow{flex-wrap:wrap}
+body.locale0 :is(.cta,.link,.badge){line-height:1.3;white-space:normal}
+body.locale0 #picker>*{min-width:0}
+body.locale0 #trialHint{display:block}
+body.locale0 #mini svg{display:block;max-width:100%}
+body.locale0 #compare table tr>:last-child{min-width:85px;white-space:normal}
+body.locale0 #compare td{hyphens:auto}
+body.locale0 #compare th:first-child{overflow-wrap:anywhere}
+body.locale0 .checkout{gap:12px}
+
+
+
+:is(body.locale1,body.locale6) :is(#home,#end,#giftpage,#wait,#ring){overflow-y:auto;overflow-x:hidden}
+:is(body.locale1,body.locale6) #home h1{font-size:clamp(27px,5.5dvh,40px);line-height:1.13}
+:is(body.locale1,body.locale6) :is(#home,#end,#ring,#wait) :is(h1,h2,p,small,b,button,a){hyphens:auto;overflow-wrap:anywhere;white-space:normal;max-width:100%}
+:is(body.locale1,body.locale6) :is(#home,#end) button{height:auto;min-height:43px;line-height:1.3}
+:is(body.locale1,body.locale6) #samples button{min-width:0;flex:1;font-size:clamp(13px,3.6vw,16px)}
+:is(body.locale1,body.locale6) :is(#end,#ring,#wait) h1{font-size:clamp(26px,7vw,42px);line-height:1.2}
+:is(body.locale1,body.locale6) #cc{position:absolute;right:12px;bottom:16px;z-index:6;padding:7px 10px;min-height:34px;border-radius:8px;color:#fff;background:#11241de0;border:1px solid #ffffff80;font:700 14px Arial}
+:is(body.locale1,body.locale6) #cc[aria-pressed=true]{color:#07352b;background:#ffedae}
+video::cue{font-family:Arial,"Yu Gothic",sans-serif;background-color:#0a1919c7;color:white}
+body.locale3 td{hyphens:auto}
+body.locale3 :is(th,td){overflow-wrap:anywhere}
+body.locale3 h1{font-size:clamp(42px,5.7vw,82px);line-height:1.06}
+body.locale3 .filters{flex-wrap:wrap}
+:is(body.locale4,body.locale5) h1{overflow-wrap:anywhere;hyphens:auto}
+body.locale2 h1{font-size:clamp(41px,5.45vw,76px);line-height:1.06}
+body.locale2 form :is(input,button){max-width:100%}
+@media(max-width:780px){
+
+
+
+
+body.locale0 .copy h1{font-size:clamp(39px,10vw,58px)}
+body.locale0 .miaSample{font-size:14px;max-width:95%;min-width:0}
+body.locale0 .checkout button{flex:0 1 47%;font-size:15px}
+body.locale0 .checkout>div{flex:1;min-width:0}
+body.locale0 .checkout b{font-size:25px}
+body.locale0 .nav{gap:5px}
+body.locale0 .badge{font-size:11px;padding:9px 12px}
+body.locale0 .copy h1,body.locale3 h1,body.locale2 h1,body.locale4 h1,body.locale5 h1{letter-spacing:-.025em}
+body.locale2 h1{font-size:clamp(34px,9.2vw,50px)}
+body.locale3 h1{font-size:clamp(32px,9vw,48px)}
+body.locale0 #compare td,body.locale0 #compare th{font-size:14px}
+:is(body.locale2,body.locale3,body.locale4,body.locale5) nav{gap:9px;flex-wrap:wrap;height:auto}
+}
+@media print{html nav.wp-langs{display:none!important}body.locale0 #panel:has(#proof){max-height:none;overflow:visible}body.locale0 #proof svg{display:block;height:7in;width:5in}body.locale0 #panel:has(#proof) #body{max-height:none}}
+
+html[lang=de] body.locale0 .copy h1 em{font-size:.87em;overflow-wrap:normal;hyphens:none}
+@media(min-width:781px){html[lang=de] body.locale0 .copy h1{font-size:clamp(39px,4.5vw,76px)}}
+@media(max-width:780px){html[lang=de] body.locale0 .copy h1{font-size:clamp(35px,10vw,50px)}}
+html[lang=ja] #video-title em{display:block}
+html[lang=ja] body.locale1 #home h1{font-size:clamp(24px,7.15vw,31px)}
+body.locale1 #samples button{white-space:nowrap;padding-inline:6px;font-size:clamp(12px,3.5vw,15px)}
+body.locale1 #samples{width:100%;max-width:336px;display:flex}
+@media(max-width:400px){html[lang=ja] body.locale1 #samples button{font-size:12px}html[lang=ja] body.locale1 #home h1{line-height:1.25}}:is(body.locale1,body.locale6) #ring header{width:100%;min-width:0}
+html[lang="de"] :is(body.locale1,body.locale6) #ring header h2{white-space:nowrap;letter-spacing:-.03em;hyphens:none;font-size:clamp(26px,10.1vw,45px);line-height:1.17}
+html[lang="ja"] :is(body.locale1,body.locale6) #ring header h2{white-space:nowrap;font-size:clamp(26px,10.2vw,45px)}
+html[lang="ja"] :is(body.locale1,body.locale6) #end h2{font-size:clamp(24px,7.5vw,33px)}
+html[lang="es"] :is(body.locale1,body.locale6) #ring header h2{font-size:clamp(32px,13.5vw,54px)}
+html[lang="de"] body.locale1 #home h1{font-size:clamp(24px,8.9vw,36px);line-height:1.1}

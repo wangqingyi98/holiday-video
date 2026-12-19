@@ -1,0 +1,180 @@
+<!doctype html>
+
+<html lang="ja">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>サンタさんからの電話と動画を比較｜無料でできること | Wonderpost</title>
+<style>
+:root{--ink:#103a32;--paper:#fcf8ef;--gold:#f8d998;--muted:#486259;--wine:#932f30;--line:#d9d4c6}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.52 system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}a:focus-visible,button:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.wrap{width:min(1152px,90%);margin:auto}
+.top{background:var(--ink);color:var(--paper)}
+header,nav,footer,.byline,.actions,.filters{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+header,footer{justify-content:space-between;padding:20px 0;font-size:15px}
+header{border-bottom:1px solid #ffffff31}
+.brand{font:26px Georgia,serif;letter-spacing:-1px;text-decoration:none}
+.brand span,.kicker,.top em{color:var(--gold)}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:6%;align-items:center;padding:48px 0 58px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font:normal clamp(36px,4vw,56px)/1.06 Georgia,serif;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(54px,5.8vw,84px);margin:14px 0 20px;line-height:1.01}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.lede{font-size:clamp(18px,1.48vw,22px);max-width:49ch;line-height:1.5}
+.byline{margin-top:26px;color:#ccded6;gap:8px;font-size:14px}
+.picture{margin:0;position:relative;display:block}
+.picture img{display:block;width:100%;aspect-ratio:1.25;height:auto;object-fit:cover;object-position:54% 40%;border:1px solid #e4c98fba;padding:5px;border-radius:50% 50% 16px 16px / 37% 37% 16px 16px}
+.picture span{position:absolute;bottom:8%;left:50%;transform:translateX(-50%);background:var(--paper);color:var(--ink);font-weight:650;padding:13px 22px;border-radius:3em;white-space:nowrap;box-shadow:0 3px 20px #180c0566;font-size:16px}
+.picture b{color:var(--wine);font-size:.9em;margin-right:.55em}
+.picture:hover span{background:var(--gold)}
+section{padding:55px 0}
+.filters{gap:10px;margin:24px 0 12px}
+button{border:1px solid #9faea0;border-radius:99px;background:none;color:var(--ink);font:600 15px/1.25 system-ui;padding:11px 17px;cursor:pointer;min-height:44px}
+button:hover{background:#efe4cf}button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+button[aria-pressed=true]:focus-visible{outline-color:var(--wine)}
+[hidden]{display:none!important}
+#result{min-height:28px;margin-bottom:19px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;table-layout:fixed}
+th,td{text-align:left;padding:22px 18px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+tr>:first-child{padding-left:0;width:21%}
+tr>:last-child{padding-right:0}
+thead th{color:var(--muted);font-size:14px;padding-block:14px;border-block:1px solid #aaa996}
+tbody th{font:normal 24px/1.2 Georgia,serif;letter-spacing:-.025em}
+th small{display:block;font:600 13px/1.5 system-ui;color:var(--muted);margin-top:.65em;letter-spacing:0}
+td{color:#243e35}td a,section p a,.actions a{color:var(--wine);font-weight:600}
+.method{color:var(--muted);font-size:15px;margin:23px 0 0;max-width:94ch}
+.answers{padding-block:47px;background:#ecf0e6}
+.answers h2{font-size:clamp(35px,4vw,52px)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:33px 7%;padding:32px 0 0}
+.grid h3{font-size:27px;line-height:1.18;margin-bottom:12px;letter-spacing:-.025em}
+.grid p{max-width:54ch}
+footer{padding-block:32px 42px}
+@media(max-width:910px){
+ .hero{gap:4%}.picture span{font-size:14px}body{font-size:16px}th,td{padding:18px 10px}
+ tbody th{font-size:21px}
+}
+@media(max-width:760px){
+ .hero{display:flex;flex-direction:column;align-items:flex-start;gap:23px;padding:32px 0 38px}
+ h1{font-size:clamp(42px,10.5vw,61px)}.picture{width:100%;max-width:515px;align-self:center}
+ .picture img{aspect-ratio:1.92;object-position:center 31%;border-radius:50% 50% 12px 12px / 32% 32% 12px 12px}
+ .picture span{padding:10px 18px}.byline{font-size:13px;margin-top:17px}
+ section{padding:34px 0}.filters{gap:8px;margin-top:18px}
+ button{padding:10px 13px;font-size:14px}header{padding:15px 0;gap:10px}header nav{gap:12px}header nav a:last-child{display:none}
+ thead{position:absolute;height:1px;width:1px;clip-path:inset(50%);overflow:hidden}
+ table,tbody,tr,th,td{display:block}
+ tbody tr{padding:23px 0;border-top:1px solid #b9b7a9}tbody tr:last-child{border-bottom:1px solid var(--line)}
+ tbody tr th:first-child{width:auto;font-size:26px}th small{font-size:14px;margin-top:6px}
+ th,td{border:0;padding:0}td{margin-top:14px}
+ td::before{content:attr(data-label);display:block;font-size:13px;letter-spacing:.03em;color:var(--muted);font-weight:700}
+ .grid{grid-template-columns:1fr}.answers{padding:34px 0}.grid h3{font-size:25px}
+}
+</style>
+<link href="/localized.css?v=20261220-l1" rel="stylesheet"/><link rel="canonical" href="https://trywonderpost.com/ja/compare/santa-calls/"><meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1"><meta name="referrer" content="strict-origin-when-cross-origin"><link href="https://trywonderpost.com/compare/santa-calls/" hreflang="en" rel="alternate"/>
+<link href="https://trywonderpost.com/es/compare/santa-calls/" hreflang="es" rel="alternate"/>
+<link href="https://trywonderpost.com/de/compare/santa-calls/" hreflang="de" rel="alternate"/>
+<link href="https://trywonderpost.com/ja/compare/santa-calls/" hreflang="ja" rel="alternate"/>
+<link href="https://trywonderpost.com/compare/santa-calls/" hreflang="x-default" rel="alternate"/><link href="/favicon.ico" rel="icon" sizes="any"/><link href="/icon-48.png" rel="icon" sizes="48x48" type="image/png"/><link href="/apple-touch-icon.png" rel="apple-touch-icon"/><link href="/languages.css?v=20261220-l1" rel="stylesheet"/><meta name="description" content="サンタさんからの着信を体験できるサービスや、名前を呼ぶ動画を作れるサービスを6つ比較。無料で楽しめる範囲や保存方法、料金が分かります。"><meta property="og:site_name" content="Wonderpost"><meta property="og:type" content="article"><meta property="og:url" content="https://trywonderpost.com/ja/compare/santa-calls/"><meta property="og:locale" content="ja_JP"><meta property="og:title" content="サンタさんからの電話と動画を比較｜無料でできること | Wonderpost"><meta property="og:description" content="サンタさんからの着信を体験できるサービスや、名前を呼ぶ動画を作れるサービスを6つ比較。無料で楽しめる範囲や保存方法、料金が分かります。"><meta property="og:image" content="https://trywonderpost.com/ja/share-compare.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Wonderpost · サンタさんからの 電話と動画"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="サンタさんからの電話と動画を比較｜無料でできること | Wonderpost"><meta name="twitter:description" content="サンタさんからの着信を体験できるサービスや、名前を呼ぶ動画を作れるサービスを6つ比較。無料で楽しめる範囲や保存方法、料金が分かります。"><meta name="twitter:image" content="https://trywonderpost.com/ja/share-compare.jpg"><meta name="twitter:image:alt" content="Wonderpost · サンタさんからの 電話と動画"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="de_DE"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"サンタさんからの電話と動画を比較｜無料でできること","mainEntityOfPage":"https://trywonderpost.com/ja/compare/santa-calls/","image":"https://trywonderpost.com/ja/share-compare.jpg","author":{"@id":"https://trywonderpost.com/#wonderpost"},"dateModified":"2026-12-20T06:23:08+08:00","description":"サンタさんからの着信を体験できるサービスや、名前を呼ぶ動画を作れるサービスを6つ比較。無料で楽しめる範囲や保存方法、料金が分かります。","publisher":{"@id":"https://trywonderpost.com/#wonderpost"},"isPartOf":{"@id":"https://trywonderpost.com/#website"},"inLanguage":"ja"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Wonderpost","item":"https://trywonderpost.com/ja/"},{"@type":"ListItem","position":2,"name":"サンタさんからの電話と動画を比較｜無料でできること","item":"https://trywonderpost.com/ja/compare/santa-calls/"}]}]}</script></head>
+<body class="locale3"><nav aria-label="言語" class="wp-langs"><span class="wp-lang-label">言語</span><span class="wp-lang-list"><a href="/compare/santa-calls/" hreflang="en" lang="en">English</a><a href="/es/compare/santa-calls/" hreflang="es" lang="es">Español</a><a href="/de/compare/santa-calls/" hreflang="de" lang="de">Deutsch</a><a aria-current="page" href="/ja/compare/santa-calls/" hreflang="ja" lang="ja">日本語</a></span></nav>
+<main>
+<div class="top">
+<div class="wrap">
+<header><a class="brand" href="/ja/"><span aria-hidden="true">✦</span> Wonderpost</a>
+<nav aria-label="メインメニュー"><a href="/ja/call/">着信を無料で試す</a><a href="/ja/nice-list-certificate/">賞状を印刷</a></nav>
+</header>
+<div class="hero">
+<div>
+<div class="kicker">保護者向けガイド ／ 2026年クリスマス</div>
+<h1>サンタさんの無料通話と<br/><em>動画を比較</em></h1>
+<p class="lede">着信音を鳴らしたいならWonderpostとCirrela、名前入り動画を無料で保存したいならCustom Santa VideoとMerryHoHoが候補です。音声で呼べる名前には違いがあります。</p>
+<p class="byline">Wonderpost 編集<span aria-hidden="true">·</span>確認日<time datetime="2026-12-18">2026年12月18日</time></p>
+</div>
+<a class="picture" href="/ja/watch/mia/"><img alt="窓辺で手紙を書くサンタさん" height="600" src="/santa.webp" width="900"/><span><b aria-hidden="true">▶</b>ミアの見本を見る · 35秒</span></a>
+</div>
+</div>
+</div>
+<section aria-labelledby="compare" class="wrap">
+<h2 id="compare">どこまで無料？</h2>
+<div aria-label="機能で絞り込む" class="filters" hidden="" role="group">
+<button aria-pressed="true" data-filter="all" type="button">全6サービス</button>
+<button aria-pressed="false" data-filter="ring" type="button">着信を体験</button>
+<button aria-pressed="false" data-filter="hear" type="button">名前を無料で試聴</button>
+<button aria-pressed="false" data-filter="save" type="button">無料で保存</button>
+<button aria-pressed="false" data-filter="wish" type="button">願い事を録音</button>
+</div>
+<p id="result" role="status">6つのサービスを比較しています。ご利用前に各社の最新情報をご確認ください。</p>
+<table aria-describedby="method" aria-labelledby="compare">
+<thead><tr><th scope="col">サービス</th><th scope="col">無料でできること</th><th scope="col">名前を呼ぶ？</th><th scope="col">費用と条件</th></tr></thead>
+<tbody>
+<tr data-options="ring hear">
+<th scope="row"><a href="/ja/call/">Wonderpost</a><small>ブラウザの着信体験 · 当サイト</small></th>
+<td data-label="無料でできること">ミアかエイブリーに向けた20秒のAI録画です。待ち時間を選び、着信音が鳴ったら「応答」を押します。</td>
+<td data-label="名前を呼ぶ？">ミアまたはエイブリー。ほかに、<a href="/ja/#personalize">10秒のあいさつ</a>で7つの名前を試聴できます。写真・メールアドレス・アプリは不要です。</td>
+<td data-label="費用と条件">無料体験のお話は固定です。<a href="/ja/#compare">35秒のギフト</a>は専用の着信リンク、MP4、PDF付きで、1人分4.99米ドル、2人分7.99米ドルです。</td>
+</tr>
+<tr data-options="wish">
+<th scope="row"><a class="" href="https://www.freeconferencecall.com/en/us/santa-hotline" rel="noopener noreferrer">Santa’s Hotline</a><small>FreeConferenceCall</small></th>
+<td data-label="無料でできること">電話番号にかけて録音されたあいさつを聞き、願い事を留守番電話に残せます。</td>
+<td data-label="名前を呼ぶ？">名前を呼ぶ案内はありません。あいさつの後にお子さまが話せます。</td>
+<td data-label="費用と条件">サービス自体は無料です。通話料やSMS、通信料がかかる場合があります。お住まいの国の電話番号をご確認ください。</td>
+</tr>
+<tr data-options="save hear">
+<th scope="row"><a class="" href="https://customsantavideo.com/free-santa-video/" rel="noopener noreferrer">Custom Santa Video</a><small>アニメ動画</small></th>
+<td data-label="無料でできること">お子さまがしたことを一つ紹介するアニメを保存できます。写真やアプリは不要です。</td>
+<td data-label="名前を呼ぶ？">はい。名前と、自転車に乗れるようになったなどの出来事を入力します。</td>
+<td data-label="費用と条件">メール認証が必要です。1アドレスにつきアニメは1日2本まで無料。実写風の動画は9.99英ポンドです。</td>
+</tr>
+<tr data-options="save hear">
+<th scope="row"><a class="" href="https://merryhoho.net/santa/video-from-santa/" rel="noopener noreferrer">MerryHoHo</a><small>イラスト動画</small></th>
+<td data-label="無料でできること">ブラウザで約1分の動画を作って保存できます。メールアドレスは不要で、写真は任意です。</td>
+<td data-label="名前を呼ぶ？">音声はよくある女の子の名前約50種類のみです。それ以外は画面に名前が出て、音声では「my friend」と呼びます。</td>
+<td data-label="費用と条件">透かしなしで無料保存できます。名前の読み上げが大切な場合は、まず試聴しましょう。</td>
+</tr>
+<tr data-options="ring hear">
+<th scope="row"><a class="" href="https://cirrela.com/video-wishes/santa-call" rel="noopener noreferrer">Cirrela</a><small>ブラウザの着信体験</small></th>
+<td data-label="無料でできること">購入前に名前を無料で試聴できます。有料版では透かしが消えます。</td>
+<td data-label="名前を呼ぶ？">はい。写真なしで、支払い前に発音を確認できます。</td>
+<td data-label="費用と条件">名前入りの通話は5.99米ドル、動画3本のセットは11.99米ドルです。購入前に<a class="" href="https://cirrela.com/video-wishes/santa" rel="noopener noreferrer">動画のプラン</a>をご確認ください。</td>
+</tr>
+<tr data-options="script">
+<th scope="row"><a class="" href="https://aisanta.fun/free-personalized-santa-video" rel="noopener noreferrer">AISanta.fun</a><small>台本と動画</small></th>
+<td data-label="無料でできること">サンタさん用の台本を書いて編集・コピーできます。無料なのは台本までです。</td>
+<td data-label="名前を呼ぶ？">有料動画で呼びます。<a class="" href="https://aisanta.fun/ai-santa-video-generator" rel="noopener noreferrer">台本を作成・編集</a>して、名前やエピソードを入れられます。</td>
+<td data-label="費用と条件">1回の支払いで<a class="" href="https://aisanta.fun/create-santa-video" rel="noopener noreferrer">動画を作成</a>できます。ご注文前に<a class="" href="https://aisanta.fun/pricing" rel="noopener noreferrer">最新の料金</a>をご確認ください。金額は確認できていません。</td>
+</tr>
+</tbody>
+</table>
+<p class="method" id="method"><strong>比較の方法</strong>Wonderpostの運営者が各社の案内を読み、支払い前に聞けるもの、見られるもの、保存できるものを分けました。他社での購入や納品テストはしていません。価格や季節ごとの制限は変わるため、決済時に通貨もご確認ください。</p>
+</section>
+<section aria-labelledby="choose" class="answers">
+<div class="wrap">
+<h2 id="choose">お子さまにスマホを渡す前に</h2>
+<div class="grid">
+<div><h3>電話番号がなくても着信しますか？</h3>
+<p>はい。<a href="/ja/call/">Wonderpost</a>で音量を上げ、「今すぐ」「10秒後」「30秒後」から選んで開始し、画面を開いたままにします。着信時に「応答」を押すと録画が流れます。お子さまの声を聞いたり返事をしたりする機能はありません。</p></div>
+<div><h3>名前が一覧にない場合は？</h3>
+<p><a href="/ja/#personalize">無料試聴</a>はミア、エイブリー、オリバー、エマ、ノア、オリビア、リアムの7つです。ほかの名前には上記のアニメを使うか、Wonderpostに<a href="/ja/#custom">個別の見積もりを依頼</a>できます。9.99米ドルからで、事前に納期をご確認ください。</p></div>
+<div><h3>保存したMP4でも着信音が鳴りますか？</h3>
+<p>MP4は動画から始まります。着信音を鳴らすにはメールの専用リンクを開いてください。リンクはギフト作成から30日間有効です。期限内にファイルを保存しましょう。無料の完全版は<a href="/ja/watch/mia/">ミア</a>と<a href="/ja/watch/avery/">エイブリー</a>です。</p></div>
+<div><h3>家での出来事を追加できますか？</h3>
+<p>紙に残すなら、<a href="/ja/nice-list-certificate/">無料の賞状</a>に呼び名と親切な行いを入れられます。変わるのは印刷する文章だけです。音声にも入れたい場合は、上記のアニメや自由に台本を作れるサービスを比較してください。</p></div>
+</div>
+</div>
+</section>
+</main>
+<footer class="wrap"><a class="brand" href="/ja/">Wonderpost</a><nav aria-label="フッター"><a href="/ja/privacy/">プライバシー</a><a href="/ja/terms/">利用規約</a><a href="/ja/refunds/">返金</a><a class="" href="mailto:support@trywonderpost.com">お問い合わせ</a></nav></footer>
+<script src="/funnel.js?v=20261220-l1"></script><script>
+const filters=document.querySelector('.filters')
+const rows=[...document.querySelectorAll('tbody tr')]
+const result=document.getElementById('result')
+const messages={"ring":"着信音の後に録画が流れるサービスは2つです。","hear":"4つのサービスで名前を無料試聴できます。対象の名前を確認してください。","save":"無料で動画を保存できるサービスは2つ。そのうち1つはメール認証が必要です。","wish":"願い事を録音できる電話サービスが1つあります。","all":"6つのサービスを比較しています。ご利用前に各社の最新情報をご確認ください。"}
+filters.addEventListener('click',event=>{
+ const selected=event.target.closest('button')
+ if(!selected) return
+ const key=selected.dataset.filter
+ for(const button of filters.children) button.setAttribute('aria-pressed',String(button===selected))
+ for(const row of rows) row.hidden=key!=='all' && !row.dataset.options.split(' ').includes(key)
+ result.textContent=messages[key]
+})
+filters.hidden=false
+</script></body>
+</html>

@@ -1,8 +1,95 @@
-<?xml version="1.0" encoding="UTF-8"?><urlset xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://trywonderpost.com/</loc><lastmod>2026-12-18</lastmod></url>
-<url><loc>https://trywonderpost.com/call/</loc><lastmod>2026-12-18</lastmod></url>
-<url><loc>https://trywonderpost.com/nice-list-certificate/</loc><lastmod>2026-12-18</lastmod></url>
-<url><loc>https://trywonderpost.com/watch/mia/</loc><lastmod>2026-12-18</lastmod>
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://trywonderpost.com/</loc><lastmod>2026-12-20</lastmod>
+  <xhtml:link rel="alternate" hreflang="en" href="https://trywonderpost.com/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://trywonderpost.com/es/"/>
+  <xhtml:link rel="alternate" hreflang="de" href="https://trywonderpost.com/de/"/>
+  <xhtml:link rel="alternate" hreflang="ja" href="https://trywonderpost.com/ja/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://trywonderpost.com/"/>
+</url>
+<url><loc>https://trywonderpost.com/es/</loc><lastmod>2026-12-20</lastmod>
+  <xhtml:link rel="alternate" hreflang="en" href="https://trywonderpost.com/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://trywonderpost.com/es/"/>
+  <xhtml:link rel="alternate" hreflang="de" href="https://trywonderpost.com/de/"/>
+  <xhtml:link rel="alternate" hreflang="ja" href="https://trywonderpost.com/ja/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://trywonderpost.com/"/>
+</url>
+<url><loc>https://trywonderpost.com/de/</loc><lastmod>2026-12-20</lastmod>
+  <xhtml:link rel="alternate" hreflang="en" href="https://trywonderpost.com/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://trywonderpost.com/es/"/>
+  <xhtml:link rel="alternate" hreflang="de" href="https://trywonderpost.com/de/"/>
+  <xhtml:link rel="alternate" hreflang="ja" href="https://trywonderpost.com/ja/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://trywonderpost.com/"/>
+</url>
+<url><loc>https://trywonderpost.com/ja/</loc><lastmod>2026-12-20</lastmod>
+  <xhtml:link rel="alternate" hreflang="en" href="https://trywonderpost.com/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://trywonderpost.com/es/"/>
+  <xhtml:link rel="alternate" hreflang="de" href="https://trywonderpost.com/de/"/>
+  <xhtml:link rel="alternate" hreflang="ja" href="https://trywonderpost.com/ja/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://trywonderpost.com/"/>
+</url>
+<url><loc>https://trywonderpost.com/call/</loc><lastmod>2026-12-20</lastmod>
+  <xhtml:link rel="alternate" hreflang="en" href="https://trywonderpost.com/call/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://trywonderpost.com/es/call/"/>
+  <xhtml:link rel="alternate" hreflang="de" href="https://trywonderpost.com/de/call/"/>
+  <xhtml:link rel="alternate" hreflang="ja" href="https://trywonderpost.com/ja/call/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://trywonderpost.com/call/"/>
+</url>
+<url><loc>https://trywonderpost.com/es/call/</loc><lastmod>2026-12-20</lastmod>
+  <xhtml:link rel="alternate" hreflang="en" href="https://trywonderpost.com/call/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://trywonderpost.com/es/call/"/>
+  <xhtml:link rel="alternate" hreflang="de" href="https://trywonderpost.com/de/call/"/>
+  <xhtml:link rel="alternate" hreflang="ja" href="https://trywonderpost.com/ja/call/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://trywonderpost.com/call/"/>
+</url>
+<url><loc>https://trywonderpost.com/de/call/</loc><lastmod>2026-12-20</lastmod>
+  <xhtml:link rel="alternate" hreflang="en" href="https://trywonderpost.com/call/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://trywonderpost.com/es/call/"/>
+  <xhtml:link rel="alternate" hreflang="de" href="https://trywonderpost.com/de/call/"/>
+  <xhtml:link rel="alternate" hreflang="ja" href="https://trywonderpost.com/ja/call/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://trywonderpost.com/call/"/>
+</url>
+<url><loc>https://trywonderpost.com/ja/call/</loc><lastmod>2026-12-20</lastmod>
+  <xhtml:link rel="alternate" hreflang="en" href="https://trywonderpost.com/call/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://trywonderpost.com/es/call/"/>
+  <xhtml:link rel="alternate" hreflang="de" href="https://trywonderpost.com/de/call/"/>
+  <xhtml:link rel="alternate" hreflang="ja" href="https://trywonderpost.com/ja/call/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://trywonderpost.com/call/"/>
+</url>
+<url><loc>https://trywonderpost.com/nice-list-certificate/</loc><lastmod>2026-12-20</lastmod>
+  <xhtml:link rel="alternate" hreflang="en" href="https://trywonderpost.com/nice-list-certificate/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://trywonderpost.com/es/nice-list-certificate/"/>
+  <xhtml:link rel="alternate" hreflang="de" href="https://trywonderpost.com/de/nice-list-certificate/"/>
+  <xhtml:link rel="alternate" hreflang="ja" href="https://trywonderpost.com/ja/nice-list-certificate/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://trywonderpost.com/nice-list-certificate/"/>
+</url>
+<url><loc>https://trywonderpost.com/es/nice-list-certificate/</loc><lastmod>2026-12-20</lastmod>
+  <xhtml:link rel="alternate" hreflang="en" href="https://trywonderpost.com/nice-list-certificate/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://trywonderpost.com/es/nice-list-certificate/"/>
+  <xhtml:link rel="alternate" hreflang="de" href="https://trywonderpost.com/de/nice-list-certificate/"/>
+  <xhtml:link rel="alternate" hreflang="ja" href="https://trywonderpost.com/ja/nice-list-certificate/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://trywonderpost.com/nice-list-certificate/"/>
+</url>
+<url><loc>https://trywonderpost.com/de/nice-list-certificate/</loc><lastmod>2026-12-20</lastmod>
+  <xhtml:link rel="alternate" hreflang="en" href="https://trywonderpost.com/nice-list-certificate/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://trywonderpost.com/es/nice-list-certificate/"/>
+  <xhtml:link rel="alternate" hreflang="de" href="https://trywonderpost.com/de/nice-list-certificate/"/>
+  <xhtml:link rel="alternate" hreflang="ja" href="https://trywonderpost.com/ja/nice-list-certificate/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://trywonderpost.com/nice-list-certificate/"/>
+</url>
+<url><loc>https://trywonderpost.com/ja/nice-list-certificate/</loc><lastmod>2026-12-20</lastmod>
+  <xhtml:link rel="alternate" hreflang="en" href="https://trywonderpost.com/nice-list-certificate/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://trywonderpost.com/es/nice-list-certificate/"/>
+  <xhtml:link rel="alternate" hreflang="de" href="https://trywonderpost.com/de/nice-list-certificate/"/>
+  <xhtml:link rel="alternate" hreflang="ja" href="https://trywonderpost.com/ja/nice-list-certificate/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://trywonderpost.com/nice-list-certificate/"/>
+</url>
+<url><loc>https://trywonderpost.com/watch/mia/</loc><lastmod>2026-12-20</lastmod>
+  <xhtml:link rel="alternate" hreflang="en" href="https://trywonderpost.com/watch/mia/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://trywonderpost.com/es/watch/mia/"/>
+  <xhtml:link rel="alternate" hreflang="de" href="https://trywonderpost.com/de/watch/mia/"/>
+  <xhtml:link rel="alternate" hreflang="ja" href="https://trywonderpost.com/ja/watch/mia/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://trywonderpost.com/watch/mia/"/>
   <video:video>
     <video:thumbnail_loc>https://trywonderpost.com/watch/mia/poster.jpg</video:thumbnail_loc>
     <video:title>Free Santa Video for Mia – Helping at Home</video:title>
@@ -14,7 +101,63 @@
     <video:requires_subscription>no</video:requires_subscription>
   </video:video>
 </url>
-<url><loc>https://trywonderpost.com/watch/avery/</loc><lastmod>2026-12-18</lastmod>
+<url><loc>https://trywonderpost.com/es/watch/mia/</loc><lastmod>2026-12-20</lastmod>
+  <xhtml:link rel="alternate" hreflang="en" href="https://trywonderpost.com/watch/mia/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://trywonderpost.com/es/watch/mia/"/>
+  <xhtml:link rel="alternate" hreflang="de" href="https://trywonderpost.com/de/watch/mia/"/>
+  <xhtml:link rel="alternate" hreflang="ja" href="https://trywonderpost.com/ja/watch/mia/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://trywonderpost.com/watch/mia/"/>
+  <video:video>
+    <video:thumbnail_loc>https://trywonderpost.com/es/watch/mia/poster.jpg</video:thumbnail_loc>
+    <video:title>Vídeo de Papá Noel para Mia por ayudar en casa</video:title>
+    <video:description>Mira los 35 segundos completos en español. Papá Noel saluda a Mia y le da las gracias por ayudar en casa. Gratis, con subtítulos y sin registro.</video:description>
+    <video:content_loc>https://trywonderpost.com/es/gift/samples/mia-help.mp4</video:content_loc>
+    <video:duration>35</video:duration>
+    <video:publication_date>2026-12-20T06:23:08+08:00</video:publication_date>
+    <video:family_friendly>yes</video:family_friendly>
+    <video:requires_subscription>no</video:requires_subscription>
+  </video:video>
+</url>
+<url><loc>https://trywonderpost.com/de/watch/mia/</loc><lastmod>2026-12-20</lastmod>
+  <xhtml:link rel="alternate" hreflang="en" href="https://trywonderpost.com/watch/mia/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://trywonderpost.com/es/watch/mia/"/>
+  <xhtml:link rel="alternate" hreflang="de" href="https://trywonderpost.com/de/watch/mia/"/>
+  <xhtml:link rel="alternate" hreflang="ja" href="https://trywonderpost.com/ja/watch/mia/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://trywonderpost.com/watch/mia/"/>
+  <video:video>
+    <video:thumbnail_loc>https://trywonderpost.com/de/watch/mia/poster.jpg</video:thumbnail_loc>
+    <video:title>Weihnachtsmann-Video für Mia: Danke fürs Helfen</video:title>
+    <video:description>Der Weihnachtsmann bedankt sich bei Mia fürs Helfen zu Hause. Schau das ganze Video auf Deutsch mit Untertiteln an. 35 Sekunden, kostenlos und ohne Anmeldung.</video:description>
+    <video:content_loc>https://trywonderpost.com/de/gift/samples/mia-help.mp4</video:content_loc>
+    <video:duration>35</video:duration>
+    <video:publication_date>2026-12-20T06:23:08+08:00</video:publication_date>
+    <video:family_friendly>yes</video:family_friendly>
+    <video:requires_subscription>no</video:requires_subscription>
+  </video:video>
+</url>
+<url><loc>https://trywonderpost.com/ja/watch/mia/</loc><lastmod>2026-12-20</lastmod>
+  <xhtml:link rel="alternate" hreflang="en" href="https://trywonderpost.com/watch/mia/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://trywonderpost.com/es/watch/mia/"/>
+  <xhtml:link rel="alternate" hreflang="de" href="https://trywonderpost.com/de/watch/mia/"/>
+  <xhtml:link rel="alternate" hreflang="ja" href="https://trywonderpost.com/ja/watch/mia/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://trywonderpost.com/watch/mia/"/>
+  <video:video>
+    <video:thumbnail_loc>https://trywonderpost.com/ja/watch/mia/poster.jpg</video:thumbnail_loc>
+    <video:title>ミアへ、サンタさんからお手伝いのお礼</video:title>
+    <video:description>おうちでお手伝いをしたミアに、サンタさんがお礼を伝えます。日本語音声と字幕付きの35秒の動画を、登録なしで最後まで無料で見られます。</video:description>
+    <video:content_loc>https://trywonderpost.com/ja/gift/samples/mia-help.mp4</video:content_loc>
+    <video:duration>35</video:duration>
+    <video:publication_date>2026-12-20T06:23:08+08:00</video:publication_date>
+    <video:family_friendly>yes</video:family_friendly>
+    <video:requires_subscription>no</video:requires_subscription>
+  </video:video>
+</url>
+<url><loc>https://trywonderpost.com/watch/avery/</loc><lastmod>2026-12-20</lastmod>
+  <xhtml:link rel="alternate" hreflang="en" href="https://trywonderpost.com/watch/avery/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://trywonderpost.com/es/watch/avery/"/>
+  <xhtml:link rel="alternate" hreflang="de" href="https://trywonderpost.com/de/watch/avery/"/>
+  <xhtml:link rel="alternate" hreflang="ja" href="https://trywonderpost.com/ja/watch/avery/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://trywonderpost.com/watch/avery/"/>
   <video:video>
     <video:thumbnail_loc>https://trywonderpost.com/watch/avery/poster.jpg</video:thumbnail_loc>
     <video:title>Free Santa Video for Avery – Trying Something New</video:title>
@@ -26,5 +169,83 @@
     <video:requires_subscription>no</video:requires_subscription>
   </video:video>
 </url>
-<url><loc>https://trywonderpost.com/compare/santa-calls/</loc><lastmod>2026-12-18</lastmod></url>
+<url><loc>https://trywonderpost.com/es/watch/avery/</loc><lastmod>2026-12-20</lastmod>
+  <xhtml:link rel="alternate" hreflang="en" href="https://trywonderpost.com/watch/avery/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://trywonderpost.com/es/watch/avery/"/>
+  <xhtml:link rel="alternate" hreflang="de" href="https://trywonderpost.com/de/watch/avery/"/>
+  <xhtml:link rel="alternate" hreflang="ja" href="https://trywonderpost.com/ja/watch/avery/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://trywonderpost.com/watch/avery/"/>
+  <video:video>
+    <video:thumbnail_loc>https://trywonderpost.com/es/watch/avery/poster.jpg</video:thumbnail_loc>
+    <video:title>Vídeo de Papá Noel para Avery por probar algo nuevo</video:title>
+    <video:description>Mira los 35 segundos completos en español. Papá Noel felicita a Avery por atreverse a probar algo nuevo. Gratis, con subtítulos y sin registro.</video:description>
+    <video:content_loc>https://trywonderpost.com/es/gift/samples/avery-brave.mp4</video:content_loc>
+    <video:duration>35</video:duration>
+    <video:publication_date>2026-12-20T06:23:08+08:00</video:publication_date>
+    <video:family_friendly>yes</video:family_friendly>
+    <video:requires_subscription>no</video:requires_subscription>
+  </video:video>
+</url>
+<url><loc>https://trywonderpost.com/de/watch/avery/</loc><lastmod>2026-12-20</lastmod>
+  <xhtml:link rel="alternate" hreflang="en" href="https://trywonderpost.com/watch/avery/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://trywonderpost.com/es/watch/avery/"/>
+  <xhtml:link rel="alternate" hreflang="de" href="https://trywonderpost.com/de/watch/avery/"/>
+  <xhtml:link rel="alternate" hreflang="ja" href="https://trywonderpost.com/ja/watch/avery/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://trywonderpost.com/watch/avery/"/>
+  <video:video>
+    <video:thumbnail_loc>https://trywonderpost.com/de/watch/avery/poster.jpg</video:thumbnail_loc>
+    <video:title>Weihnachtsmann-Video für Avery: Mut für Neues</video:title>
+    <video:description>Der Weihnachtsmann lobt Avery für den Mut, etwas Neues auszuprobieren. 35 Sekunden auf Deutsch mit Untertiteln, kostenlos und ohne Anmeldung.</video:description>
+    <video:content_loc>https://trywonderpost.com/de/gift/samples/avery-brave.mp4</video:content_loc>
+    <video:duration>35</video:duration>
+    <video:publication_date>2026-12-20T06:23:08+08:00</video:publication_date>
+    <video:family_friendly>yes</video:family_friendly>
+    <video:requires_subscription>no</video:requires_subscription>
+  </video:video>
+</url>
+<url><loc>https://trywonderpost.com/ja/watch/avery/</loc><lastmod>2026-12-20</lastmod>
+  <xhtml:link rel="alternate" hreflang="en" href="https://trywonderpost.com/watch/avery/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://trywonderpost.com/es/watch/avery/"/>
+  <xhtml:link rel="alternate" hreflang="de" href="https://trywonderpost.com/de/watch/avery/"/>
+  <xhtml:link rel="alternate" hreflang="ja" href="https://trywonderpost.com/ja/watch/avery/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://trywonderpost.com/watch/avery/"/>
+  <video:video>
+    <video:thumbnail_loc>https://trywonderpost.com/ja/watch/avery/poster.jpg</video:thumbnail_loc>
+    <video:title>エイブリーへ、新しいことに挑戦した勇気をたたえて</video:title>
+    <video:description>新しいことに挑戦したエイブリーに、サンタさんが勇気をたたえるメッセージを贈ります。日本語の音声と字幕付き。35秒の動画を登録なしで無料視聴できます。</video:description>
+    <video:content_loc>https://trywonderpost.com/ja/gift/samples/avery-brave.mp4</video:content_loc>
+    <video:duration>35</video:duration>
+    <video:publication_date>2026-12-20T06:23:08+08:00</video:publication_date>
+    <video:family_friendly>yes</video:family_friendly>
+    <video:requires_subscription>no</video:requires_subscription>
+  </video:video>
+</url>
+<url><loc>https://trywonderpost.com/compare/santa-calls/</loc><lastmod>2026-12-20</lastmod>
+  <xhtml:link rel="alternate" hreflang="en" href="https://trywonderpost.com/compare/santa-calls/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://trywonderpost.com/es/compare/santa-calls/"/>
+  <xhtml:link rel="alternate" hreflang="de" href="https://trywonderpost.com/de/compare/santa-calls/"/>
+  <xhtml:link rel="alternate" hreflang="ja" href="https://trywonderpost.com/ja/compare/santa-calls/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://trywonderpost.com/compare/santa-calls/"/>
+</url>
+<url><loc>https://trywonderpost.com/es/compare/santa-calls/</loc><lastmod>2026-12-20</lastmod>
+  <xhtml:link rel="alternate" hreflang="en" href="https://trywonderpost.com/compare/santa-calls/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://trywonderpost.com/es/compare/santa-calls/"/>
+  <xhtml:link rel="alternate" hreflang="de" href="https://trywonderpost.com/de/compare/santa-calls/"/>
+  <xhtml:link rel="alternate" hreflang="ja" href="https://trywonderpost.com/ja/compare/santa-calls/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://trywonderpost.com/compare/santa-calls/"/>
+</url>
+<url><loc>https://trywonderpost.com/de/compare/santa-calls/</loc><lastmod>2026-12-20</lastmod>
+  <xhtml:link rel="alternate" hreflang="en" href="https://trywonderpost.com/compare/santa-calls/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://trywonderpost.com/es/compare/santa-calls/"/>
+  <xhtml:link rel="alternate" hreflang="de" href="https://trywonderpost.com/de/compare/santa-calls/"/>
+  <xhtml:link rel="alternate" hreflang="ja" href="https://trywonderpost.com/ja/compare/santa-calls/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://trywonderpost.com/compare/santa-calls/"/>
+</url>
+<url><loc>https://trywonderpost.com/ja/compare/santa-calls/</loc><lastmod>2026-12-20</lastmod>
+  <xhtml:link rel="alternate" hreflang="en" href="https://trywonderpost.com/compare/santa-calls/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://trywonderpost.com/es/compare/santa-calls/"/>
+  <xhtml:link rel="alternate" hreflang="de" href="https://trywonderpost.com/de/compare/santa-calls/"/>
+  <xhtml:link rel="alternate" hreflang="ja" href="https://trywonderpost.com/ja/compare/santa-calls/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://trywonderpost.com/compare/santa-calls/"/>
+</url>
 </urlset>

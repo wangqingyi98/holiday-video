@@ -12,6 +12,16 @@ const visit=(path,ref='',state=new Map(),privacy=false)=>{
   fetch:async(_,options)=>{events.push(options.body)}})
  return [window.wpVisit,events]
 }
+for(const lang of ['es','de','ja']){
+  for(const [route,entry] of Object.entries({'/':'home','/call/':'call','/nice-list-certificate/':'certificate',
+                                              '/watch/mia/':'mia','/watch/avery/':'avery','/compare/santa-calls/':'compare'})){
+    const p='/'+lang+route, state=new Map()
+    assert.equal(visit(p,'https://chatgpt.com/',state)[1][0],'view_'+entry+'|'+entry+'|chatgpt')
+    assert.equal(visit('/'+lang+'/',origin+p,state)[1][0],'view_home|'+entry+'|chatgpt')
+    assert.equal(visit(p,'https://google.com/',state,true)[1].length,0)
+    assert.equal(visit(p,'https://bing.com/')[1][0],'view_'+entry+'|'+entry+'|bing')
+  }
+}
 for(const [domain,k] of Object.entries({'chatgpt.com':'chatgpt','perplexity.ai':'perplexity','claude.ai':'claude','copilot.microsoft.com':'copilot','gemini.google.com':'gemini','google.com':'google','bing.com':'bing','t.co':'x','chatgpt.com.example.org':'other'})){
  const state=new Map()
  assert.equal(visit('/watch/mia/','https://'+domain,state)[1][0],'view_mia|mia|'+k)
