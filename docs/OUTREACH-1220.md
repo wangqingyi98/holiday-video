@@ -1,12 +1,31 @@
-# Wonderpost · 亲子媒体的选题与来源评估
+# Wonderpost · 12 月 20 日投递记录
 
-12 月 20 日更新。以下五个候选仅供研究，未提交、未联系。Reddit 继续暂停。核对已发记录后再决定是否联系。未发送的稿件和私有回执留在店主本机。
+2026 年 12 月 20 日，北京时间。**今天 7 家各投一次，6 家邮件服务器已接收，1 家表单已受理。** 19:31 再查客服邮箱，未见这七家编辑的人工回信。19:13 抽查下表的 7 篇文章，均未发现 Wonderpost 链接。没有确认刊登或引荐。记录不含收件地址、邮件正文、私有回执和订单资料。
 
-## 已投渠道的查重清单
+## 今日逐家记录
 
-已有投递记录的 14 家为 Kids Search、Free-Printables、OFree、FreebiesCentral、FreeClaimHub、Free Homeschool Deals、The Easy Homestead、Mama’s Learning Corner、Vibe Parenting、Find a Free Printable、Freemeans、Mommy Wants Freebies、The Freebie Guy 和 SwagGrabber。另有 The Baby Perks 的表单结果未确认。以上均不重复投递。记录投递不代表确认刊登。
+点击媒体名可查看当时选题对应的文章。这些链接便于复查，不能当作已经获得的外链。
 
-## 备选媒体与合适的读者场景
+| 时间 | 媒体及核查页面 | 选题 | 渠道及最后证据 |
+| --- | --- | --- | --- |
+| 13:58 | [The Freebie Guy](https://thefreebieguy.com/free-call-from-santa-santa-letters-trackers-and-more-christmas-freebies/) | 英语 · 可打印的免费圣诞证书 | 品牌投稿邮箱，Delivered |
+| 13:58 | [SwagGrabber](https://swaggrabber.com/free-christmas-stuff/) | 英语 · 免费模拟来电，固定两个示例名 | 编辑邮箱，Delivered |
+| 15:39 | [babyco](https://babyco.co.jp/download-santaletter-template/) | 日语 · 圣诞信纸配一张表扬证书 | 官网表单，成功页和自动受理邮件 |
+| 15:41 | [Sapos y Princesas](https://saposyprincesas.elmundo.es/ocio-en-casa/apps-videojuegos/webs-hablar-con-reyes-magos-y-papa-noel) | 西语 · 不留手机号的模拟来电 | 内容编辑邮箱，Delivered |
+| 15:41 | [Consumer Queen](https://consumerqueen.com/saving-money-2/freebies-from-santa) | 英语 · 家长在浏览器体验免费来电 | 编辑邮箱，Delivered |
+| 15:41 | [Mommy Poppins](https://mommypoppins.com/christmashanukkah/call-santa-how-to-call-santa-claus-for-free) | 英语 · 英语和西语双语家庭共用一部手机 | 选题邮箱，Delivered |
+| 15:41 | [familie.de](https://www.familie.de/feiern/mama-wie-schafft-das-christkind-das-in-einer-nacht-13-kinderfragen-zu-weihnachten-erklaert--01H2SYGBR8G91XTA7M113F7J3J) | 德语 · 来电后与孩子写愿望清单 | 编辑部邮箱，Delivered |
+
+Delivered 表示收件服务器接收。表单回执只证明系统受理。后续把人工回复、公开文章、可点击链接、可辨别的引荐和成交分别记录，不能从前一项推断后一项。
+
+## 去重与分工
+
+- 今天两轮都先查了项目记录和发件记录。15:37，Cyrene 确认第二轮 5 家无重复。15:42 已将 7 家全部同步到去重记录。Sapos y Princesas 的两个域名 `saposyprincesas.com`、`saposyprincesas.elmundo.es` 只计一家。
+- 此前 12 家为 Kids Search、Free-Printables、OFree、FreebiesCentral、FreeClaimHub、Free Homeschool Deals、The Easy Homestead、Mama’s Learning Corner、Vibe Parenting、Find a Free Printable、Freemeans、Mommy Wants Freebies。OFree 已婉拒打印下载类资源。加上今天共 **19 家有投递记录**。
+- The Baby Perks 表单是否成功仍不确定，单列 1 家。上述渠道均不换地址、不另投、不自动追信。Reddit 继续暂停。
+- 17:26 收到 Website Launches 自动建档通知。[公开记录](https://websitelaunches.com/site/trywonderpost.com)与本轮投递分开统计。详情见[搜索与外链复查](SEARCH-1220.md)。明天从[交接清单](NEXT-SHIFT.md)开始。
+
+## 第二轮选题依据
 
 **Sapos y Princesas，西班牙语**
 
@@ -18,7 +37,7 @@
 
 **Mommy Poppins，英语**
 
-[免费致电圣诞老人指南](https://mommypoppins.com/christmashanukkah/call-santa-how-to-call-santa-claus-for-free)同时涉及电话、短信和应用，文章较早。建议聚焦跨语言家庭，让编者直接对比英文和西语界面。[媒体帮助页](https://mommypoppins.com/help-center)介绍其家庭活动读者群，无单篇流量佐证。
+[免费致电圣诞老人指南](https://mommypoppins.com/christmashanukkah/call-santa-how-to-call-santa-claus-for-free)同时涉及电话、短信和应用，文章较早。这次向编辑提供了英文和西语的直接体验链接。[媒体帮助页](https://mommypoppins.com/help-center)介绍其家庭活动读者群，无单篇流量佐证。
 
 **familie.de，德语**
 
@@ -26,14 +45,9 @@
 
 **Babyco，日语**
 
-[家长和孩子双向使用的圣诞信纸模板](https://babyco.co.jp/download-santaletter-template/)包含可以手写或编辑的圣诞老人回信。推荐家长写一句自己观察到的小事，生成一张可以留存的奖状。原文较早，适合下一次更新或另做亲子活动。
+[家长和孩子双向使用的圣诞信纸模板](https://babyco.co.jp/download-santaletter-template/)包含可以手写或编辑的圣诞老人回信。推荐家长写一句自己观察到的小事，生成一张可以留存的奖状。原文较早，已作为更新或亲子活动选题投递。
 
-## 如何判断这些尝试是否有用
-
-1. 先确认家长能打开同语言的免费页面，再按编辑部规则提供选题。发送前要和 Cyrene 核对当天已发件和表单回执。未记录的表单仍可能遗漏。
-2. 首选西班牙的 Sapos y Princesas 和美国的 Consumer Queen，各有与免费来电直接相关的既有文章。一封邮件只说一个区别，提供无需真实小孩信息的家长试用步骤，注明付费边界。不要买链接、要求固定锚文本、假装家长或交换好评。广告邀约另行判断。
-3. 在联络记录分开登记发出、回信、见刊、实际访问、完成体验和购买。见刊要留原文链接和日期。只看到邮件送达就只记送达。同一个品牌的多篇转载不重复记独立来源。
-4. 对方刊登后查看引荐来源与相应落地页变化。当前[统计代码](../cloudflare-site/public/funnel.js)对未列入的媒体来源通常归入 `other`，缺失引荐信息时可能归入 `direct` 或沿用之前的访问来源。随手拼一个 UTM 不能在当前报表单列这家媒体，不能把总访问的变化算成它的功劳。
+## 如何评估渠道
 
 [Ahrefs 的 DR 定义](https://ahrefs.com/seo/glossary/domain-rating)衡量链接表现，无法说明某篇文章有多少家长在看。排序依据是文章和读者需要，DR 仅作参考。
 
