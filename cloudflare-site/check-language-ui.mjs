@@ -11,7 +11,6 @@ const stories=['help','tidy','brave','effort','eve','turns']
 const failures=[],issues=[]
 const controls=['en','es','de','ja']
 let count=0
-const actual=origin==='https://trywonderpost.com'
 const statusOnly='9'.repeat(32)
 async function scenario(lang,task,work){
  const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,
@@ -164,7 +163,12 @@ const tasks={
    await page.waitForFunction(()=>document.querySelector('#movie').currentTime>.24)
    const info=await page.locator('#movie').evaluate(m=>[new URL(m.currentSrc).pathname,m.duration,m.textTracks[0].language])
    assert.deepEqual(info,['/'+lang+'/'+name+'.mp4',20,lang])
-   await page.locator('#movie').evaluate(v=>v.currentTime=19.65)
+   const movie=page.locator('#movie')
+   // The local fixture supports byte ranges. Real CDN responses may be
+   // non-seekable, so verify natural playback all the way through on the web.
+   if(origin===local)await movie.evaluate(v=>v.currentTime=19.65)
+   await page.locator('#gift').waitFor({state:'visible',timeout:origin===local?14000:55000})
+   assert(await movie.evaluate(v=>v.ended&&v.currentTime>=19.9&&!v.error),'playback must finish')
    await click('#gift')
    await page.locator('#card').waitFor({state:'visible'})
    await click('#closeCard')
