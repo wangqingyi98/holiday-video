@@ -2,9 +2,17 @@
 
 正式发布使用 [四语言页面保护与 IndexNow 流程](../docs/SEO-PROTECTED-PAGES.md)。直接运行 Wrangler 不会触发保护或通知。
 
+## 2026-12-20 · Current production handoff
+
+Pages deployment `d7aef58a` serves the four-language storefront. The private dispatcher automatically handles new, verified standard orders created after 15:08:47 in Shanghai on December 20. Custom requests and exceptions still need staff review. Check [delivery status and the first real order](../docs/DELIVERY-1220.md) before any manual action. The payment ledger and delivery log serve different purposes. Keep the existing payment and attribution bindings intact.
+
 ## 2026-12-20 · Spanish, German and Japanese
 
-Each language has six search pages and four policy pages. Keep localized videos and subtitles paired by name and language. The public directory contains the free calls, short name previews and two full samples for each language. Paid inventory stays private. Run `node check-localized.mjs` and `node check-language-ui.mjs` with the release checks. The browser tests intercept checkout and analytics requests. See [manual order handling](../docs/ORDERS-LIVE.md) for language suffixes.
+Each language has six search pages and four policy pages. Keep localized videos and subtitles paired by name and language. The public directory contains the free calls, short name previews and two full samples for each language. Paid inventory stays private. Run `node check-localized.mjs` and `node check-language-ui.mjs` with the release checks. The browser tests intercept checkout and analytics requests. See [order handling](../docs/ORDERS-LIVE.md) for language suffixes.
+
+---
+
+The entries below describe earlier deployments. Use the current handoff above for fulfillment and sitemap counts.
 
 ## 2026-12-18 · Canonical Wonderpost homepage
 

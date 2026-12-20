@@ -1,5 +1,20 @@
 # GEO 实验记录
 
+## 2026 年 12 月 20 日 · 先分清报告与检索抽样
+
+Google AI 搜索功能报告与网页展示不相加。Google 和 Bing 的这次数据截至 12 月 18 日，早于三语上线，无法据此评价西、德、日语版本。
+
+北京时间 14 时段的联网检索抽样，六个不带品牌的问题在可见链接和摘要中均未出现 Wonderpost。Cirrela 出现在其中两组英文问题。品牌定向检索看到 [FirstSited 的介绍](https://firstsited.com/launch/jhzv2jpo/free-call-from-santa-demo-personalized-nice-list-certificate-wonderpost)，外部网址需要订阅才能查看。检索可见性、AI 回答中的引用和引荐访问分开记录。
+
+1. where can I get a free pre recorded Santa video call with a ringtone no app no signup for my child?
+2. free personalized nice list certificate no signup printable PNG nickname and kind deed
+3. which personalized Santa videos let my child hear their name before paying and get a call in a browser?
+4. videollamada de Papá Noel gratis con tono de llamada sin descargar app sin registrarse para niños
+5. Kostenloser Videoanruf vom Weihnachtsmann mit Klingelton im Browser ohne App ohne Anmeldung für Kinder
+6. サンタさんから電話 着信音 無料 アプリ不要 登録不要 ブラウザ 子供 ビデオ通話
+
+下次对照使用相同问题，分别记录语言、日期、工具、是否触发回答、实际引用网址和可归因点击。不要根据一次结果推断长期排名。详见[本轮已提交的收录操作和统计口径](DELIVERY-1220.md)及[亲子媒体选题](OUTREACH-1220.md)。
+
 ## 2026-12-17 · 页面更新前的两次 Google AI 概览
 
 复用下方 12 月 15 日的两道英文原题。各在独立的 Chrome 标签页搜索一次。Google 参数 `hl=en&gl=us&pws=0`，页面显示未个性化，定位未知，界面自动翻译为中文。不能标注为已核实的美国本地结果。搜索时间早于本轮三页改版和两个观看页上线。

@@ -1,6 +1,8 @@
 # 交付服务操作手册
 
-**2026-12-18 晚，线上顾客自动发信关闭，店主测试入口也已关闭。** 当前实际订单继续走[人工交付](../../docs/ORDERS-LIVE.md)。本次获准发送的两封店主测试邮件均已发出。不要重复发送、做真实购买或将旧订单导入。
+**2026 年 12 月 20 日 15:08:47（北京时间）已开启四语新标准订单的自动交付。** 定制和异常按[接单手册](../../docs/ORDERS-LIVE.md)处理。店主测试入口关闭。不要重发历史测试信或补发历史订单。
+
+[本次上线、验证范围和切换时间](../../docs/DELIVERY-1220.md)
 
 [验收结果与复看编号](../../docs/DELIVERY-1218.md) · [桌面交付台](../README.md)
 
@@ -16,6 +18,8 @@ python operator_cli.py inspect
 
 - `connected` 说明 D1 的订单与联系人查询可执行。健康检查使用空结果查询。`configured` 只检查绑定和格式。真实发送是否被服务商接受，要看每单回执。
 - `live` 是部署配置许可，`active` 是已经开始接收新订单，`since` 是新单起点的 Unix 秒数。两项都关且起点为 0 时维持人工交付。`probeEnabled` 单独控制两种固定测试订单。`counts.test_accepted` 属于店主演练，不能算作营收。
+- `lastScan` 是最近一次完成扫描的时间，`alarmAt` 是下次计划唤醒时间，均为 Unix 秒。空闲时隔约一分钟复查，应看到扫描时间推进。上线时 `inventorySize=168` 代表目录条数，实际文件核验用 `verify`。
+- `sales.verified` 统计当前付款记录中处于 `paid_review` 的订单。`preCutover` 是其中建单时间不晚于当前启用时间的数量，暂停后切点为 0。`flagged` 对应 `check`，`refunded` 对应已退款。交付状态另看 `counts`，没有记录的类别可能不显示。`accepted` 只证明邮件服务已受理。
 - `inspect` 输入 Waffo 正式订单号。请核对原始订单号，避免误用网站的 WP 参考号、收银台号或交易流水号。命令可查单个状态，不能枚举顾客地址。工作台的付款记录与发货状态分开。
 
 ## 接管一笔订单
@@ -37,9 +41,9 @@ python operator_cli.py inspect
 
 ## 启用与回滚
 
-本节用于后续变更。**当前保持关闭**。从仓库同步、运行离线测试或只部署默认配置都不会主动开启顾客发信。
+本节用于后续变更。**生产运行时为 `LIVE=on`，仓库的安全默认值仍是 `LIVE=off`。** 重新部署默认配置会暂停自动处理。正常运行时不要重复启用。只拉取代码或运行离线测试不会改变生产开关。
 
-- 只有店主决定正式启用后，才以 `LIVE=on` 部署此独立服务。确认服务绑定和密钥仍在、`probeEnabled=false`，执行 `verify` 核对库存，并按实际启用时间划分人工单。第二步才是 `python operator_cli.py enable --confirm new-paid-orders-only`。用 `status` 确认 `active=true`。同时切换桌面台为人工异常接管，避免并行发货。
+- 在已获授权的恢复操作中，以 `--var LIVE:on` 部署此独立服务。确认服务绑定和密钥仍在、`probeEnabled=false`，执行 `verify` 核对库存，并按实际启用时间划分人工单。确认 `since=0` 且需要重新启用时，才执行 `python operator_cli.py enable --confirm new-paid-orders-only`。用 `status` 确认 `active=true`。同时切换桌面台为人工异常接管，避免并行发货。
 - 以 D1 的启用时间为准，仅接纳严格晚于该秒新建且付款校验成功的标准订单。旧单、同秒订单、暂停期间创建的订单以及此前已创建但后来付款的单都留给人工。重新启用不会补发。
 - 紧急暂停先执行 `python operator_cli.py pause`，用 `status` 确认 `active=false`、`since=0`。在途订单需核对 Resend，未完成任务转人工。已自动发布的有效链接继续检查退款。随后可部署仓库默认的 `LIVE=off` 版本，确认 `live=false`、`active=false`、`probeEnabled=false`。如需恢复代码，只回滚独立交付服务，保留两个 Durable Object、原密钥和交付服务。不要回滚 Pages、改动收款状态或删除库存。
 
@@ -63,13 +67,17 @@ node paid-gifts/compat-test.mjs
 Set-Location paid-gifts/dispatch
 python make_templates.py
 python test_recovery.py
+node test-catalog.mjs
 node test-flow.mjs
 $bundle = Join-Path $env:TEMP 'wonderpost-dispatch-check'
 node $env:WRANGLER_JS deploy --config wrangler.jsonc --dry-run --outdir $bundle
 $worker = Join-Path $bundle 'worker.js'
 node test-cloud.mjs $worker
 node test-cloud.mjs $worker --local-alarm
-node test-cloud.mjs $worker --all-stock
+foreach ($lang in 'en','es','de','ja') {
+    node test-cloud.mjs $worker --all-stock $lang
+    if ($LASTEXITCODE) { throw "Stock test failed for $lang" }
+}
 ```
 
-最后三条运行隔离的本地 Worker，邮件、订单和密钥均为测试替身。需要核对现有私有云库存时单独运行 `python operator_cli.py verify`，它只读校验，缺少文件时不会上传。授权维护时才可用 `seed` 按清单补齐缺件。不要覆盖当前密钥，轮换交付密钥会影响历史链接的重建。
+上述 test-cloud 测试运行隔离的本地 Worker，邮件、订单和密钥均为测试替身。需要核对现有私有云库存时单独运行 `python operator_cli.py verify`，它只读校验，缺少文件时不会上传。授权维护时才可用 `seed` 按清单补齐缺件。不要覆盖当前密钥，轮换交付密钥会影响历史链接的重建。
