@@ -8,7 +8,7 @@ export default async function Receipt({searchParams}: {searchParams: Promise<{ch
   const paid = preview && await verifyPayment(preview).catch(() => false);
   return <main><section className="sample"><p className="eyebrow">Wonderpost · Test checkout</p>
     <h1>{paid ? "Payment confirmed" : "Payment unconfirmed"}</h1>
-    {paid ? <><h2>Santa’s message for {preview.name}</h2><p>{preview.message}</p><p>US$4.99 · One-time test payment</p><p>When your keepsake is ready, its download links will arrive in the local test inbox.</p></> :
+    {paid ? <><h2>Santa’s message for {preview.name}</h2><p>{preview.message}</p><p>US$4.99 · One-time test payment</p><p>You can close this page. Your video and certificate will go to the configured test inbox when ready.</p></> :
       preview ? <PendingReceipt/> : <p>No matching test checkout was found.</p>}
     <a className="secondary" href="/">Back to Wonderpost</a></section></main>;
 }

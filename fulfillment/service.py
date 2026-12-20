@@ -6,27 +6,33 @@ import secrets
 import shutil
 import smtplib
 import sqlite3
-import sys
-import tempfile
 import threading
 import time
 from contextlib import closing
 from email.message import EmailMessage
+from functools import cache
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, urlopen
 
+from review import approved
+from resend_delivery import send_keepsake
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / ".wonderpost"
-sys.path.insert(0, str(DATA / "deps"))
-from render import render
-
 PORT = 3186
 FILES = {"video.mp4": "video/mp4", "certificate.pdf": "application/pdf"}
-CONFIG = dict(line.split("=", 1) for line in (ROOT/".env.local").read_text().splitlines() if "=" in line)
-if not CONFIG["CREEM_API_KEY"].startswith("creem_test_"):
-    raise RuntimeError("Test key required")
+
+
+@cache
+def load_test_config():
+    # Offline tests can import the service without access to local credentials.
+    lines = (ROOT / ".env.local").read_text(encoding="utf-8-sig").splitlines()
+    config = dict(line.split("=", 1) for line in lines if "=" in line)
+    if not config.get("CREEM_API_KEY", "").startswith("creem_test_"):
+        raise RuntimeError("Test key required")
+    return config
 
 
 def connect():
@@ -70,16 +76,17 @@ class Download(BaseHTTPRequestHandler):
 
 
 def fulfill(db, preview):
+    config = load_test_config()
     checkout_id = preview["checkout"]
     query = urlencode({"checkout_id": checkout_id})
     req = Request("https://test-api.creem.io/v1/checkouts?" + query,
-                  headers={"x-api-key": CONFIG["CREEM_API_KEY"], "User-Agent": "Wonderpost-test/1"})
+                  headers={"x-api-key": config["CREEM_API_KEY"], "User-Agent": "Wonderpost-test/1"})
     with urlopen(req, timeout=20) as response:
         checkout = json.load(response)
     order = checkout.get("order") or {}
     if checkout["status"] != "completed":
         return
-    product = CONFIG["CREEM_PRODUCT_ID"]
+    product = config["CREEM_PRODUCT_ID"]
     pid = preview["id"]
     if not (checkout["mode"] == "test" and checkout["id"] == checkout_id and
             checkout.get("request_id") == pid and checkout.get("metadata", {}).get("preview_id") == pid and
@@ -94,14 +101,15 @@ def fulfill(db, preview):
                    (pid, secrets.token_urlsafe(32), int(time.time()) + 7*86400))
     row = db.execute("SELECT * FROM delivery WHERE preview=?", (pid,)).fetchone()
     dest = DATA/"files"/pid
-    if not row["ready"]:
-        dest.mkdir(parents=True, exist_ok=True)
-        with tempfile.TemporaryDirectory(dir=dest.parent) as temp:
-            render(preview["name"], preview["message"], Path(temp))
-            for filename in FILES:
-                (Path(temp)/filename).replace(dest/filename)
+    if not approved(row, dest):
+        return
+    test_email = config.get("WONDERPOST_TEST_EMAIL", "").strip()
+    if test_email:
+        key = (DATA / "resend.key").read_text().strip()
+        email_id = send_keepsake(dest, order["id"], test_email, key)
         with db:
-            db.execute("UPDATE delivery SET ready=1 WHERE preview=?", (pid,))
+            db.execute("UPDATE delivery SET sent=1, resend_id=? WHERE preview=?", (email_id, pid))
+        return
     base = f"http://localhost:{PORT}/download/{row['token']}/"
     msg = EmailMessage()
     msg["Message-ID"] = f"<{order['id']}@wonderpost.test>"
@@ -127,7 +135,7 @@ def poll():
         try:
             with closing(connect()) as db:
                 rows = db.execute("""SELECT p.* FROM previews p LEFT JOIN delivery d ON d.preview=p.id
-                                    WHERE p.checkout IS NOT NULL AND COALESCE(d.sent,0)=0""").fetchall()
+                                    WHERE p.checkout IS NOT NULL AND COALESCE(d.sent,0)=0 AND (d.preview IS NULL OR d.ready=1)""").fetchall()
                 for row in rows:
                     if retry.get(row["id"], 0) > time.monotonic():
                         continue
@@ -142,10 +150,16 @@ def poll():
 
 
 if __name__ == "__main__":
+    load_test_config()
     server = ThreadingHTTPServer(("127.0.0.1", PORT), Download)
     with closing(connect()) as db:
         db.execute("""CREATE TABLE IF NOT EXISTS delivery(preview TEXT PRIMARY KEY, token TEXT UNIQUE NOT NULL,
                    expires INTEGER NOT NULL, ready INTEGER DEFAULT 0, sent INTEGER DEFAULT 0)""")
+        if "resend_id" not in {column["name"] for column in db.execute("PRAGMA table_info(delivery)")}:
+            db.execute("ALTER TABLE delivery ADD COLUMN resend_id TEXT")
+        if "review_hash" not in {column["name"] for column in db.execute("PRAGMA table_info(delivery)")}:
+            db.execute("ALTER TABLE delivery ADD COLUMN review_hash TEXT")
+            db.execute("UPDATE delivery SET ready=0 WHERE sent=0")
         db.commit()
     threading.Thread(target=poll, daemon=True).start()
     server.serve_forever()

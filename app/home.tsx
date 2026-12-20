@@ -102,7 +102,7 @@ export default function Home() {
         <h3>Whose voice will I hear?</h3>
         <p>The preview reads your message aloud using a local English voice on your device. If your browser has no suitable voice, you can still read the text.</p></div>
       <form id="preview-form" aria-label="Create your free preview" onSubmit={e => {e.preventDefault();stop();setPreviewId(crypto.randomUUID());setDraft(makeMessage(name.trim(),praise.trim()));requestAnimationFrame(() => result.current?.focus());}}>
-        <p className="note">Local test checkout · Use fictional details. Download links go to the test inbox.</p>
+        <p className="note">Local test checkout · Use fictional details. Files go to the configured test inbox only.</p>
         <label htmlFor="name">Child’s first name or nickname</label>
         <input id="name" disabled={buying} required maxLength={40} pattern=".*\S.*" value={name} onChange={e => {edit();setName(e.target.value);}} placeholder="e.g. Mia"/>
         <label htmlFor="praise">What would you like Santa to praise?</label>
