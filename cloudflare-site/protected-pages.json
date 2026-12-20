@@ -3,7 +3,7 @@
     "title": "Wonderpost | Personalized Santa Videos &amp; Free Santa Calls",
     "desc": "Try a free simulated Santa call with Wonderpost. Watch two full samples, print a free letter or get a personalized 35-second Santa video from $4.99. No app needed.",
     "h1": "Wonderpost Santa videos",
-    "words": 1904,
+    "words": 1928,
     "faq": [
       "What is Wonderpost?",
       "Can I try a Santa video call for free?",
@@ -54,13 +54,13 @@
       "/watch/avery/",
       "/watch/mia/"
     ],
-    "schema": "e652c733f98131ab3b57544bca29e8f957bdc77cc66606f164396c97bef9f5a7"
+    "schema": "2b051c29b8ad46e3bce700e3d2e77f7058374546046e98a8982077e9bea88122"
   },
   "/es/": {
     "title": "Vídeos de Papá Noel con nombre y llamada gratis | Wonderpost",
     "desc": "Escucha a Papá Noel decir uno de siete nombres en español. Prueba la llamada o imprime una carta gratis. Vídeo de 35 segundos y tarjeta en PDF desde 4,99 USD.",
     "h1": "Wonderpost Vídeos de Papá Noel",
-    "words": 1763,
+    "words": 1792,
     "faq": [
       "¿Qué es Wonderpost?",
       "¿Puedo probar una videollamada gratis?",
@@ -111,13 +111,13 @@
       "/languages.css?v=20261220-l1",
       "/localized.css?v=20261220-l1"
     ],
-    "schema": "fa573cadb800d9d433f3ac752faf8360294a00c8865d6fda7ce6e4c4070bd2d3"
+    "schema": "42feebd1cda317d8b3e9be46bf15da470afd8f8aaceae7fb9fd2c9ad7aa2c08b"
   },
   "/de/": {
     "title": "Weihnachtsmann-Videos mit Namen und Gratis-Anruf | Wonderpost",
     "desc": "Hör dir sieben Namen auf Deutsch an. Probiere den Anruf aus oder drucke gratis einen Brief. 35 Sekunden Weihnachtsvideo mit PDF-Karte ab 4,99 USD.",
     "h1": "Wonderpost Videos vom Weihnachtsmann",
-    "words": 1603,
+    "words": 1618,
     "faq": [
       "Was ist Wonderpost?",
       "Kann ich einen Videoanruf kostenlos ausprobieren?",
@@ -168,7 +168,7 @@
       "/languages.css?v=20261220-l1",
       "/localized.css?v=20261220-l1"
     ],
-    "schema": "b4119207041b21f4c42f3215b6edfd95a9223e5f363ba1d84723d1ceb0238ee2"
+    "schema": "2df6a4eb8a2d1f31874864f9b2f1c0305f4fabc357e5684c964c52c76ef63723"
   },
   "/ja/": {
     "title": "サンタさんが名前を呼ぶ動画と無料の着信体験 | Wonderpost",
@@ -225,13 +225,13 @@
       "/languages.css?v=20261220-l1",
       "/localized.css?v=20261220-l1"
     ],
-    "schema": "859f84445920b571af49564dffd55c15e2171ab8558bdf1b412b3fff31c2e75a"
+    "schema": "1c7d5ec928cdabd5fa405c089f50d2534308fee78742ff141f16f6f8bd2bb63f"
   },
   "/call/": {
     "title": "Free Simulated Santa Video Call (No App) | Wonderpost",
     "desc": "Simulate a free call from Santa in your browser. Choose a 20-second prerecorded video for Mia or Avery and set a ring delay. No app or phone number needed.",
     "h1": "Santa’s calling for Mia",
-    "words": 461,
+    "words": 470,
     "faq": [
       "How does the Santa call work?"
     ],
@@ -259,7 +259,7 @@
     "title": "Llamada gratis de Papá Noel sin instalar una app | Wonderpost",
     "desc": "Elige a Mia o Avery, activa el sonido y contesta una llamada simulada de Papá Noel en español. Dura 20 segundos. No necesitas app, registro ni teléfono.",
     "h1": "Llamada de Papá Noel para Mia",
-    "words": 426,
+    "words": 445,
     "faq": [
       "¿Cómo funciona la llamada?"
     ],
@@ -287,7 +287,7 @@
     "title": "Kostenloser Anruf vom Weihnachtsmann ohne App | Wonderpost",
     "desc": "Der Weihnachtsmann ruft Mia oder Avery im Browser an. Ton an und abheben. Eine kostenlose Aufnahme auf Deutsch, 20 Sekunden, ohne App und ohne Anmeldung.",
     "h1": "Anruf vom Weihnachtsmann für Mia",
-    "words": 389,
+    "words": 400,
     "faq": [
       "Wie funktioniert der Anruf?"
     ],

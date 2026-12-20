@@ -1,5 +1,5 @@
 'use strict';
-const t={"receipt":"Comprueba tu recibo de Waffo","done":"Pago confirmado","selection":"Tu selección","delivery":"Revisaremos tus archivos y enviaremos al correo de la persona adulta que hizo el pago los enlaces de la llamada, el vídeo y la tarjeta. La entrega no es inmediata.","refunded":"Reembolso registrado","checkReceipt":"Consulta tu recibo de Waffo para ver los detalles.","manual":"Necesitamos revisar el pago","pending":"Esperando la confirmación del pago","duplicate":"Conserva el recibo de Waffo. Si ya pagaste, no vuelvas a pagar."};
+const t={"receipt":"Comprueba tu recibo de Waffo","done":"Pago confirmado","selection":"Tu selección","delivery":"Al verificar los archivos, enviaremos automáticamente los enlaces de la llamada, el vídeo y la tarjeta al correo del adulto que pagó. Si hace falta otra revisión, el envío puede tardar. Revisa también el correo no deseado.","refunded":"Reembolso registrado","checkReceipt":"Consulta tu recibo de Waffo para ver los detalles.","manual":"Necesitamos revisar el pago","pending":"Esperando la confirmación del pago","duplicate":"Conserva el recibo de Waffo. Si ya pagaste, no vuelvas a pagar."};
 const title=document.getElementById('title'),info=document.getElementById('status'),retry=document.getElementById('retry');
 const suffix='-'+document.documentElement.lang.toUpperCase();
 let order,attempt=0;

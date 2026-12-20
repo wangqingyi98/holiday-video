@@ -206,7 +206,7 @@ function orderRequest(list){
   const body='Hello Wonderpost,\r\n\r\nI would like the '+plans[plan][0]+' gift ('+plans[plan][1]+' USD), selection '+code+'. Please confirm the selection, delivery time and payment link.\r\n\r\nThank you!'
   const box=add($('body'),'div','','orderRequest')
   add(box,'strong','Your selection · '+code).id='choiceCode'
-  add(box,'p','Use an adult’s email at checkout. We check and email '+(plan==='single'?'one 35-second video and one PDF card':'two 35-second videos and two PDF cards')+' by hand. Delivery is not instant. Need it by a specific time? Ask us first.')
+  add(box,'p','Use an adult’s email at checkout. After verification, we automatically email a private call link per child and downloads for '+(plan==='single'?'one 35-second video and one PDF card':'two 35-second videos and two PDF cards')+'. Some orders need extra checks. Need it by a specific time? Ask us first.')
   const submit=add(box,'button','Pay '+plans[plan][1]+' with Waffo','cta')
   submit.id='payNow'
   submit.type='button'

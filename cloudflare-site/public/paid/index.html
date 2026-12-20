@@ -27,7 +27,7 @@ async function check(){
   const {state}=await res.json()
   if(state==='paid_review'){
    title.textContent='Payment confirmed'
-   info.textContent='Your selection: '+order.codes.join(' + ')+'. We’ll check your files by hand and email the call, video and card links to the adult email used at checkout. Delivery is not instant.'
+   info.textContent='Your selection: '+order.codes.join(' + ')+'. We’ll automatically email the private call, video and card links to the adult email used at checkout once the files match. If we need to check anything, delivery may take longer. Please check your spam folder before contacting support.'
    return
   }
   if(state==='refunded'){title.textContent='Refund recorded';info.textContent='Please check your Waffo receipt for details.';return}

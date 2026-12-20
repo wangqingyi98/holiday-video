@@ -1,5 +1,5 @@
 'use strict';
-const t={"receipt":"Waffoの領収書をご確認ください","done":"お支払いを確認しました","selection":"お選びの内容","delivery":"ファイルを確認し、決済時に入力された保護者の方のメールアドレスに着信体験、動画、カードのリンクをお送りします。即時のお届けではありません。","refunded":"返金を受け付けました","checkReceipt":"詳しくはWaffoの領収書をご確認ください。","manual":"お支払いの確認が必要です","pending":"お支払いの確認を待っています","duplicate":"Waffoの領収書を保管してください。お支払い済みの場合は、再度支払わないでください。"};
+const t={"receipt":"Waffoの領収書をご確認ください","done":"お支払いを確認しました","selection":"お選びの内容","delivery":"ファイルの確認後、決済時に入力された保護者の方のメールアドレスに着信体験、動画、カードのリンクを自動送信します。追加確認に時間がかかる場合があります。迷惑メールフォルダもご確認ください。","refunded":"返金を受け付けました","checkReceipt":"詳しくはWaffoの領収書をご確認ください。","manual":"お支払いの確認が必要です","pending":"お支払いの確認を待っています","duplicate":"Waffoの領収書を保管してください。お支払い済みの場合は、再度支払わないでください。"};
 const title=document.getElementById('title'),info=document.getElementById('status'),retry=document.getElementById('retry');
 const suffix='-'+document.documentElement.lang.toUpperCase();
 let order,attempt=0;
