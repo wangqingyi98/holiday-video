@@ -12,6 +12,30 @@ sys.path.insert(0, str(HERE))
 
 @unittest.skipUnless(os.name == "nt", "The Wonderpost desktop app is distributed on Windows.")
 class DeskSelection(unittest.TestCase):
+    def test_reserve_standard(self):
+        from types import SimpleNamespace
+        from dispatch.operator_cli import request
+        self.assertTrue(callable(request))
+        ui = runpy.run_path(str(HERE / "desk.pyw"))
+        idle = dict(stage="manual", wait=0, receipt=False, issued=False, revoked=False)
+        calls = []
+        def run(state, code=200):
+            def fake(route, payload, timeout):
+                calls.append((route, payload))
+                return SimpleNamespace(status_code=code, json=lambda:state)
+            ui["reserve_standard"]("test-order", fake)
+        run(idle)
+        self.assertEqual(calls,[("/hold", {"order":"test-order","onlyUntracked":True})])
+        for change in (dict(stage="queued"), dict(stage="retry"), dict(stage="sending"),
+                       dict(stage="accepted"), dict(wait=1), dict(receipt=True), dict(issued=True),
+                       dict(revoked=True), dict(reason="refund"), dict(stage="revoking"),
+                       dict(stage="revoked"), dict(stage="untracked")):
+            with self.assertRaises(ui["ManualHold"]):
+                run({**idle, **change})
+        for body,code in (({},200),(dict(stage="manual"),200),(idle,503),(None,200)):
+            with self.assertRaises(ui["ManualHold"]):
+                run(body,code)
+
     def test_catalog_and_confirmation(self):
         # Construct widgets without opening a window. The confirmation always declines.
         ui = runpy.run_path(str(HERE / "desk.pyw"))

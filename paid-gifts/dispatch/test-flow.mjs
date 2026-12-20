@@ -125,7 +125,8 @@ env.DELIVERY={fetch:async (url,opts)=>{
   const hash=await digest(token)
   const item=spec.items.find(i=>i.hash===hash)
   if(!item)return new Response(null,{status:404})
-  if(path.endsWith('/details'))return Response.json({name:item.name,scene:item.scene,expiresAt:spec.expiresAt})
+  if(path.endsWith('/details'))return Response.json({name:item.name,scene:item.scene,
+    expiresAt:spec.expiresAt,lang:item.lang,cues:item.cues})
   return new Response(null,{headers:{'Content-Type':path.endsWith('pdf')?'application/pdf':'video/mp4','Content-Length':'67'}})
 }}
 const old=await checkout(),pending=await checkout()
@@ -140,6 +141,7 @@ clock=dbClock+10 // force a fast Worker clock while payments arrive in the same 
 await webhook(pending)
 await e.tick()
 assert(!e.job(id(old))&&!e.job(id(pending)))
+assert.deepEqual({...((await e.status()).sales)},{verified:2,preCutover:2,flagged:0,refunded:0})
 async function submit(codes,edit){
   const order=await checkout(codes)
   if(edit)edit(order.data)
@@ -161,6 +163,7 @@ dbClock+=2
 await e.tick()
 assert.equal(e.inspect(id(one)).stage,'accepted')
 assert.equal(e.inspect(id(one)).slots,2)
+assert.deepEqual({...((await e.status()).sales)},{verified:3,preCutover:2,flagged:0,refunded:0})
 await Promise.all([processOrder(one),processOrder(one)])
 await webhook(one)
 await e.tick()
@@ -308,6 +311,50 @@ let pages=0
 while(await e.scan())assert(++pages<12)
 assert.equal(e.one("SELECT count(*) n FROM jobs WHERE ord LIKE 'BULK_%' AND stage='manual'").n,215)
 assert.equal(sent.size,5)
+dbClock+=3
+clock=dbClock
+for(const lang of ['en','es','de','ja']){
+  const suffix=lang==='en'?'':'-'+lang.toUpperCase()
+  for(const base of [['WB-11'],['WB-23','WB-76']]){
+    const codes=base.map(c=>c+suffix)
+    const paid=await submit(codes)
+    const metrics=await totals(),previous=sent.size
+    await webhook(paid)
+    const success=await processOrder(paid)
+    assert.equal(success.stage,'accepted')
+    assert.equal(success.slots,2*codes.length)
+    const body=JSON.parse([...sent.values()].at(-1).body)
+    assert.equal(body.to[0],paid.data.buyerEmail)
+    assert(body.html.includes('<html lang="'+lang+'">'))
+    const actions=[...body.html.matchAll(/href="([^"]+)"/g)].map(m=>m[1])
+    assert.equal(new Set(actions).size,3*codes.length)
+    for(const [i,code] of codes.entries()){
+      assert(body.text.includes(catalog[code].name))
+      assert.equal(new URL(actions[i*3]).hash,lang==='en'?'':'#'+lang)
+      assert(actions.slice(i*3,i*3+3).every(s=>body.text.includes(s)))
+    }
+    await processOrder(paid)
+    assert.equal(sent.size,previous+1)
+    assert.equal(await totals(),metrics)
+    await refund(paid)
+    await e.admit(await e.read(id(paid)))
+    await e.cancel(id(paid))
+    assert.equal(e.inspect(id(paid)).revoked,true)
+  }
+}
+for(const codes of [['WB-11-JA','WB-23-ES'],['WB-11','WB-23-DE'],['WB-11-ES','WB-12-ES'],['WB-11-FR']]){
+  assert.throws(()=>checked({...sample,codes:codes.join(','),plan:codes.length===2?'family':'single',
+    ref:'WP-'+codes.map(c=>c.slice(3)).join('-')+'-'+'f'.repeat(32)}))
+}
+const mismatch=await submit(['WB-11-ES'])
+onPublish=()=>{[...published.values()].at(-1).items[0].lang='de'}
+assert.equal((await processOrder(mismatch)).reason,'link-mismatch')
+const wrongCues=await submit(['WB-11-JA','WB-23-JA'])
+onPublish=()=>{[...published.values()].at(-1).items[1].cues=[]}
+assert.equal((await processOrder(wrongCues)).reason,'link-mismatch')
+onPublish=null
+assert.equal(sent.size,13)
 e.pause()
+console.log('All four languages, single + family from checkout through signed payment, links, refunds and attribution passed. Wrong language and missing cues held.')
 console.log('Read-only manual recovery and 215 equal-timestamp exceptions passed.')
 console.log('Signed storefront → private dispatcher passed. Price, tax, contact, product and state guards, legacy exclusion, duplicates, partial family + restart, lost receipt, refund races, pause and attribution.')

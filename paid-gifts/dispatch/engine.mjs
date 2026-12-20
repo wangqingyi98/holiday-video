@@ -1,4 +1,4 @@
-import {checked,prepare,locations,digest,Hold,Retry,validAddress} from './gift.mjs'
+import {checked,prepare,locations,digest,Hold,Retry,validAddress,inventorySize} from './gift.mjs'
 import {upload,release,revoke} from './transfer.mjs'
 import {message,send,outcome} from './mail.mjs'
 
@@ -24,6 +24,7 @@ export class Engine{
     this.env=env
     this.now=now
     this.transport=transport
+    this.run('CREATE TABLE IF NOT EXISTS heartbeat(id INTEGER PRIMARY KEY,lastScan INTEGER)')
     this.run('CREATE TABLE IF NOT EXISTS switch(id INTEGER PRIMARY KEY,since INTEGER,cursor INTEGER,lastref TEXT)')
     this.run("INSERT OR IGNORE INTO switch VALUES (1,0,0,'')")
     this.run(`CREATE TABLE IF NOT EXISTS jobs(
@@ -40,13 +41,22 @@ export class Engine{
   async status(){
     await this.env.FUNNEL.prepare(sale+'WHERE 0').all()
     const cfg=this.flag()
+    // The payment ledger never doubles as the dispatch ledger. Return counts
+    // only, so the owner can detect payments spanning the activation boundary.
+    const sales=await this.env.FUNNEL.prepare(
+      "SELECT COUNT(CASE WHEN state='paid_review' THEN 1 END) AS verified,"+
+      " COUNT(CASE WHEN state='paid_review' AND created<=? THEN 1 END) AS preCutover,"+
+      " COUNT(CASE WHEN state='check' THEN 1 END) AS flagged,"+
+      " COUNT(CASE WHEN state='refunded' THEN 1 END) AS refunded FROM wp_sales"+
+      " WHERE state IN ('paid_review','check','refunded')").bind(cfg.since).first()
     const counts={},reasons={}
     for(const r of this.run("SELECT probe,stage,count(*) n FROM jobs GROUP BY probe,stage"))
       counts[(r.probe?'test_':'')+r.stage]=r.n
     for(const r of this.run("SELECT reason,count(*) n FROM jobs WHERE reason<>'' GROUP BY reason"))
       reasons[r.reason]=r.n
-    return {connected:true,configured:configured(this.env),probeEnabled:probeEnabled(this.env),
-      live:!!enabled(this.env),active:!!(enabled(this.env)&&cfg.since),since:cfg.since,counts,reasons}
+    return {connected:true,inventorySize,lastScan:this.one('SELECT lastScan FROM heartbeat WHERE id=1')?.lastScan||0,
+      configured:configured(this.env),probeEnabled:probeEnabled(this.env),
+      live:!!enabled(this.env),active:!!(enabled(this.env)&&cfg.since),since:cfg.since,counts,reasons,sales}
   }
   inspect(id){
     const job=this.job(id)
@@ -126,6 +136,7 @@ export class Engine{
       await this.admit(r)
       this.run('UPDATE switch SET cursor=?,lastref=?',r.changed,r.ref)
     }
+    this.run('INSERT OR REPLACE INTO heartbeat VALUES(1,?)',this.now())
     return results.length===30
   }
   withdraw(id,reason){

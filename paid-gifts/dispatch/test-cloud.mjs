@@ -10,7 +10,9 @@ const {Miniflare,convertV4MiniflareOptions}=createRequire(import.meta.url)(
   process.env.MINIFLARE_MODULE||'../../.wonderpost/cf-tools/node_modules/miniflare')
 const allStock=process.argv[3]==='--all-stock'
 const armed=allStock||process.argv[3]==='--local-alarm'
-const SKUs=allStock?Object.keys(catalog):['WB-11','WB-23','WB-76']
+const language=process.argv[4]??'en'
+assert(['en','es','de','ja'].includes(language))
+const SKUs=allStock?Object.keys(catalog).filter(c=>(catalog[c].lang||'en')===language):['WB-11','WB-23','WB-76']
 const operator=randomBytes(32).toString('base64url'),secret='q'.repeat(43)
 const owner='fixture@example.org'
 const testMail=new Map()
@@ -56,12 +58,15 @@ try{
   assert.equal((await call('/handoff',{order:'LocalFixtureA1',contactHash:await digest(owner)})).status,409)
   const status=await (await call('/status')).json()
   assert(status.connected && !status.active && status.live===armed && status.probeEnabled===!armed)
+  assert.deepEqual(status.sales,{verified:0,preCutover:0,flagged:0,refunded:0})
   for(const code of SKUs){
-    const {name,scene}=catalog[code]
+    const {name,scene,lang}=catalog[code]
     for(const [kind,file] of [['video','video.mp4'],['card','certificate.pdf']]){
       stage='seed '+code+' '+kind
       const u='https://local.example/stock/'+code+'/'+kind
-      const data=readFileSync('../../.wonderpost/stock/v2/review/'+name+'-'+scene+'/'+file)
+      const folder=lang?'i18n-v2/review/'+lang+'/'+code.slice(0,5):'v2/review/'+name+'-'+scene
+      const data=readFileSync('../../.wonderpost/stock/'+folder+'/'+file)
+      assert.equal(await digest(data),catalog[code][kind])
       assert.equal((await mf.dispatchFetch(u,{method:'PUT',body:data.slice(0,100),headers:auth})).status,422)
       assert.equal((await mf.dispatchFetch(u,{method:'PUT',body:data,headers:auth})).status,204)
       assert.equal((await mf.dispatchFetch(u,{method:'HEAD',headers:auth})).headers.get('X-File-SHA256'),catalog[code][kind])
@@ -77,19 +82,20 @@ try{
     const delivery=await mf.getWorker('delivery')
     assert.equal((await call('/enable',{confirm:'new-paid-orders-only'})).status,200)
     await new Promise(resolve=>setTimeout(resolve,1200))
-    for(let i=0;i<21;i++){
-      const codes=[SKUs[i],SKUs[i+21]]
-      const order='LocalFamily_'+i
+    const cases=[...Array.from({length:21},(_,i)=>[SKUs[i],SKUs[i+21]]),[SKUs[0]]]
+    for(const [i,codes] of cases.entries()){
+      const plan=codes.length===2?'family':'single'
+      const order='LocalOrder_'+language+i
       const ref='WP-'+codes.map(c=>c.slice(3)).join('-')+'-'+i.toString(16).padStart(32,'0')
       const addr='fixture+'+i+'@example.org'
       pairs.set(addr,{order,codes})
       await d1.prepare("INSERT INTO wp_delivery_contact VALUES(?,?,?)").bind(ref,order,addr).run()
-      await d1.prepare("INSERT INTO wp_sales VALUES(?,'paid_review','family',?,unixepoch(),unixepoch(),?,?,?)")
-        .bind(ref,codes.join(','),order,'TestEvent_'+i,'TestPayment_'+i).run()
+      await d1.prepare("INSERT INTO wp_sales VALUES(?,'paid_review',?,?,unixepoch(),unixepoch(),?,?,?)")
+        .bind(ref,plan,codes.join(','),order,'TestEvent_'+i,'TestPayment_'+i).run()
     }
     const seen=new Set()
     const until=Date.now()+360000
-    while(seen.size<21){
+    while(seen.size<cases.length){
       stage='waiting for local alarms'
       assert(Date.now()<until,'timeout')
       await new Promise(resolve=>setTimeout(resolve,1000))
@@ -99,17 +105,24 @@ try{
         assert.equal(payload.to.length,1)
         const addr=payload.to[0],{order,codes}=pairs.get(addr)
         if(seen.has(order))continue
-        stage='family '+codes.join(' ')
+        stage='delivery '+codes.join(' ')
+        assert(payload.html.includes('<html lang="'+language+'">'))
+        assert(!payload.text.includes('{{')&&!payload.html.includes('{{')&&!payload.subject.includes('[Test]'))
         const state=await (await call('/inspect',{order})).json()
         if(state.stage==='sending')continue
-        assert(state.receipt&&state.stage==='accepted'&&state.attempts===1&&state.slots===4)
+        assert(state.receipt&&state.stage==='accepted'&&state.attempts===1&&state.slots===codes.length*2)
         const links=Array.from(payload.html.matchAll(/href="([^"]+)"/g),m=>m[1])
-        assert.equal(new Set(links).size,6)
+        assert.equal(new Set(links).size,3*codes.length)
         assert(links.every(h=>payload.text.includes(h)))
         for(const [i,code] of codes.entries()){
-          const {name,scene,video,card}=catalog[code]
-          const [url,vid,pdf]=links.slice(i*3,i*3+3)
+          const {name,scene,video,card,lang,cues}=catalog[code]
+          const [action,vid,pdf]=links.slice(i*3,i*3+3)
+          const [url,fragment]=action.split('#')
+          assert.equal(fragment,lang)
+          assert(payload.html.includes(name)&&payload.text.includes(name))
           const detail=await (await delivery.fetch(url+'details')).json()
+          assert.equal(detail.lang,lang)
+          assert.deepEqual(detail.cues,cues)
           assert(detail.name===name&&detail.scene===scene&&Date.parse(detail.expiresAt)===state.expires*1000)
           assert(vid===url+'download.mp4'&&pdf===url+'card.pdf')
           for(const [link,sha] of [[vid,video],[pdf,card],[url+'video.mp4',video]]){
@@ -122,10 +135,10 @@ try{
       }
     }
     assert.equal((await (await call('/pause')).json()).active,false)
-    assert.equal(testMail.size,21)
+    assert.equal(testMail.size,cases.length)
     assert.equal(external,0)
-    assert.equal((await d1.prepare("SELECT count(*) n FROM wp_sales WHERE state='paid_review'").first()).n,21)
-    console.log('42/42 via local D1 alarms, 21 family messages intercepted, 126 call/download actions, zero external requests.')
+    assert.equal((await d1.prepare("SELECT count(*) n FROM wp_sales WHERE state='paid_review'").first()).n,cases.length)
+    console.log(language,'42/42 via local D1 alarms, 21 family and 1 single intercepted, 129 call/download actions, zero external requests.')
   }else if(armed){
     // Disposable database only. Exercise the actual timer path with no direct call to process().
     const insert=async (order,offset,code='11')=>d1.prepare(
@@ -153,6 +166,11 @@ try{
     stage='timed delivery'
     await waitForStage('accepted')
     assert.equal((await (await call('/inspect',{order:'LocalFixtureA1'})).json()).stage,'untracked')
+    const after=await (await call('/status')).json()
+    assert.deepEqual(after.sales,{verified:2,preCutover:1,flagged:0,refunded:0})
+    assert(after.lastScan>=after.since && after.alarmAt>after.since)
+    assert.equal((await (await call('/hold',{order,onlyUntracked:true})).json()).stage,'accepted')
+    assert.equal((await (await call('/hold',{order:'LocalFixtureA1',onlyUntracked:true})).json()).stage,'manual')
     assert.equal(testMail.size,1)
     assert((await d1.prepare('SELECT state FROM wp_sales WHERE ord=?').bind(order).first()).state==='paid_review')
     stage='pause and refund'

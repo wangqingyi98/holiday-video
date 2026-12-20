@@ -41,6 +41,12 @@ class RecoveryTest(unittest.TestCase):
                 suffix = url[len(gift['url']):]
                 if suffix == 'details':
                     details = dict(name=name, scene=scene, expiresAt=gift['expiresAt'])
+                    if 'lang' in files:
+                        details.update(lang=files['lang'], cues=files['cues'])
+                    if self.mode == 'language':
+                        details['lang'] = 'en'
+                    if self.mode == 'captions':
+                        details['cues'] = []
                     if self.mode == 'wrong':
                         details['name'] = 'Unknown'
                     return SimpleNamespace(status_code=200, json=lambda: details)
@@ -66,6 +72,21 @@ class RecoveryTest(unittest.TestCase):
         for gift in self.gifts:
             self.assertIn(gift['url'], mail.get_body(('plain',)).get_content())
         self.assertEqual(file, self.recover())
+
+    def test_localized_drafts(self):
+        for lang in ['es', 'de', 'ja']:
+            self.state['codes'] = ['WB-23-' + lang.upper(), 'WB-76-' + lang.upper()]
+            self.rows = deliver.files_for(self.state['codes'], None)
+            _, self.gifts, _ = deliver.prepare(self.order, self.rows, self.secret, self.state['expires'])
+            self.mode = 'ok'
+            mail = BytesParser(policy=policy.default).parsebytes(self.recover().read_bytes())
+            html = mail.get_body(('html',)).get_content()
+            self.assertIn(f'<html lang="{lang}">', html)
+            for gift in self.gifts:
+                self.assertIn(gift['url'] + '#' + lang, html)
+            for self.mode in ['language', 'captions']:
+                with self.assertRaises(ValueError):
+                    self.recover()
 
     def test_fail_closed(self):
         with self.assertRaises(ValueError):

@@ -43,6 +43,7 @@ def prepare_draft(order, recipient, request, *, checked=False):
             details = fetch('details').json()
             require(details.get('expiresAt') == gift['expiresAt'])
             require(details.get('name') == item['name'] and details.get('scene') == item['scene'])
+            require(details.get('lang') == item.get('lang') and details.get('cues') == item.get('cues'))
             for suffix, kind in [('download.mp4', 'video'), ('card.pdf', 'card')]:
                 require(deliver.sha(fetch(suffix).content) == item[kind])
     require(confirm() == state)

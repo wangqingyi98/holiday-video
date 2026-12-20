@@ -1,10 +1,14 @@
-import templates from './templates.json' with {type:'json'}
+import bundle from './templates.json' with {type:'json'}
 import {Hold,Retry,validAddress,giftHost} from './gift.mjs'
 
 export function message(email,gift,probe){
   const {links,manifest:{items,expiresAt}}=gift
-  if(!validAddress(email)||items.length!==links.length||!templates[items.length-1])throw new Hold('contact')
-  const values={expiry:expiresAt.replace('T',' at ').replace('Z',' UTC')}
+  if(!validAddress(email)||items.length!==links.length||!items.length||items.length>2)throw new Hold('contact')
+  const lang=items[0].lang??'en'
+  if(!Object.hasOwn(bundle.mail,lang)||items.some(item=>item.lang!==items[0].lang)||
+     new Set(links).size!==links.length)throw new Hold('template')
+  const templates=bundle.mail[lang]
+  const values={expiry:expiresAt.replace('T',lang==='en'?' at ':' ').replace('Z',' UTC')}
   for(let i=0;i<items.length;i++){
     if(!/^[A-Za-z]+$/.test(items[i].name)||!links[i].startsWith(giftHost+'/g/')||
       !/^[A-Za-z0-9_-]{43}\/$/.test(links[i].slice(giftHost.length+3)))throw new Hold('template')

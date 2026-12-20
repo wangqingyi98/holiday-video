@@ -2,7 +2,7 @@ import {DurableObject} from 'cloudflare:workers'
 import {catalog,digest} from './gift.mjs'
 
 const chunk=512*1024
-export const stockPath=/^\/stock\/(WB-[1-7][1-6])\/(video|card)$/
+export const stockPath=/^\/stock\/(WB-[1-7][1-6](?:-(?:ES|DE|JA))?)\/(video|card)$/
 const http=(status,body=null,headers={})=>new Response(body,{status,headers:{'Cache-Control':'no-store',...headers}})
 
 // One private object per SKU. Only the internal binding can read bytes.

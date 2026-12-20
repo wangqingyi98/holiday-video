@@ -57,6 +57,38 @@ def read_draft(path, expected=None):
     return recipient, body
 
 
+class ManualHold(Exception):
+    """Only fixed operator messages may reach the GUI."""
+
+
+def reserve_standard(order, api=None):
+    """Reserve untracked orders on explicit confirmation. Never steal a queued job."""
+    unavailable = "云端状态未确认，已停止上传。请先检查网络和交付台账。"
+    try:
+        if api is None:
+            from dispatch.operator_cli import request as api
+        # Claim and inspect in a single serialized Durable Object operation.
+        response = api("/hold", payload={"order": order, "onlyUntracked": True}, timeout=20)
+        if response.status_code != 200:
+            raise ValueError
+        state = response.json()
+        if not isinstance(state, dict):
+            raise ValueError
+    except (Exception, SystemExit) as exc:
+        raise ManualHold(unavailable) from exc
+    if state.get("receipt") or state.get("stage") == "accepted":
+        raise ManualHold("此单已有发信回执。请核对 Resend 投递状态，不要重复发信。")
+    if state.get("revoked") or state.get("stage") in ("revoking", "revoked") or state.get("reason") == "refund":
+        raise ManualHold("此单已撤销、正在撤销或已退款，禁止重新交付。")
+    if state.get("stage") in ("queued", "sending", "retry") or state.get("wait"):
+        raise ManualHold("云端仍在处理或等待确认。请稍后查单，避免重复交付。")
+    if state.get("issued"):
+        raise ManualHold("云端已尝试发布。核对已寄记录后按手册恢复原草稿，不要重新上传。")
+    if (state.get("stage") != "manual" or state.get("wait") != 0 or
+            any(state.get(key) is not False for key in ("receipt", "revoked", "issued"))):
+        raise ManualHold(unavailable)
+
+
 def execute(action, order, results, request=None):
     """Worker thread. Only pass validated results or fixed error text back to Tk."""
     try:
@@ -66,6 +98,8 @@ def execute(action, order, results, request=None):
             return
         if action == "issue":
             recipient, codes, custom = request
+            if custom is None:
+                reserve_standard(order)
             path = deliver.issue(order, recipient, codes, custom=custom, confirmed=True)
         elif action == "lookup":
             recipient = None
@@ -74,6 +108,8 @@ def execute(action, order, results, request=None):
             raise ValueError
         actual, _ = read_draft(path, recipient)
         results.put((action, path, actual, None))
+    except ManualHold as exc:
+        results.put((action, None, None, str(exc)))
     except (Exception, SystemExit):
         results.put((action, None, None, ERRORS.get(action, "操作失败。")))
 
@@ -123,9 +159,9 @@ class Desk:
         main.columnconfigure(1, weight=1)
         ttk.Label(main, text="Wonderpost  ·  礼物交付", style="Head.TLabel").grid(
             row=0, column=0, columnspan=2, sticky="w")
-        ttk.Label(main, text="手动审核   /   Manual delivery", style="Hint.TLabel").grid(
+        ttk.Label(main, text="人工接管   /   Manual delivery", style="Hint.TLabel").grid(
             row=0, column=2, columnspan=2, sticky="e")
-        ttk.Label(main, text="请先在 Waffo 正式后台核款。查找和撤销只需订单号，均不会发信。",
+        ttk.Label(main, text="新标准单由云端自动发信。仅在已核款且确认未寄时处理定制、旧单或异常。",
                   style="Hint.TLabel").grid(row=1, column=0, columnspan=4, sticky="w", pady=(4, 12))
         self.entry(main, self.order, "正式订单号  ID", 2).focus_set()
         self.button(main, "查找草稿", self.lookup).grid(row=2, column=2, padx=(8, 4))
@@ -289,8 +325,10 @@ class Desk:
                 self.status.set("家庭套装的两个名字必须不同。")
                 return
             detail = "\n".join(f"{c}   {LABELS[c]}" for c in codes)
+        guard = ("仅处理已确认未寄的旧单或异常单。未进入云端队列的此单将锁定为人工处理。\n"
+                 if custom is None else "")
         if messagebox.askyesno("确认上传", f"{order}\n{recipient}\n{PLANS[plan]} USD\n{detail}\n\n"
-                               "确认上传这些文件并生成本地草稿？不会发送邮件。",
+                               f"{guard}确认上传这些文件并生成本地草稿？不会发送邮件。",
                                parent=self.root, default="no"):
             self.start("issue", order, (recipient, codes, custom))
 

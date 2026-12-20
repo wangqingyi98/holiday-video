@@ -9,6 +9,7 @@ import re
 import secrets
 import subprocess
 import sys
+from threading import Lock
 import time
 
 import requests
@@ -18,10 +19,15 @@ ROOT = HERE.parents[1]
 sys.path[:0] = [str(HERE.parent), str(ROOT/'fulfillment')]
 import credential
 import gift_pick
+if __package__:
+    from . import dispatch_stock
+else:
+    import dispatch_stock
 
 ORIGIN = 'https://wonderpost-dispatch.reeeevw0722.workers.dev'
 OP = credential.STATE / 'dispatch.key.dpapi'
 CONFIG = HERE / 'wrangler.jsonc'
+PROGRESS_LOCK = Lock()
 
 
 def owner():
@@ -70,13 +76,16 @@ def request(path, method='POST', payload=None, timeout=120):
     with requests.Session() as client:
         client.trust_env = False
         return client.request(method, ORIGIN+path, data=payload, headers=headers,
-                              timeout=(15,timeout), allow_redirects=False)
+                              # requests applies the connect timeout to writes too.
+                              timeout=(240 if method == 'PUT' else 15, timeout), allow_redirects=False)
 
 
 def seed(code, manifest, verify):
-    name, scene = gift_pick.CHOICES[code]
-    pair = gift_pick.verified_pair(code, manifest)
+    name, scene = gift_pick.CHOICES[code[:5]]
+    pair = dispatch_stock.pair(code, manifest)
     for path, expected in pair.items():
+        if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+            raise ValueError('Unverified local file')
         suffix = 'video' if path.name == 'video.mp4' else 'card'
         route = '/stock/'+code+'/'+suffix
         error = None
@@ -97,13 +106,15 @@ def seed(code, manifest, verify):
                 error = 'HTTP ' + str(r.status_code)
                 if 400 <= r.status_code < 500 and r.status_code not in (408,429):
                     break
-            except requests.RequestException:
-                error = 'transport'
+            except requests.RequestException as exc:
+                error = 'transport ' + type(exc).__name__
             time.sleep(2**attempt)
         if error:
-            print('HOLD', code, suffix, error, flush=True)
+            with PROGRESS_LOCK:
+                print('HOLD', code, suffix, error, flush=True)
             return False
-    print('VERIFIED', code, name, scene, flush=True)
+    with PROGRESS_LOCK:
+        print('VERIFIED', code, name, scene, flush=True)
     return True
 
 
@@ -111,11 +122,12 @@ def action(command, args):
     if command == 'install':
         return install(args.stage)
     if command in ('seed', 'verify'):
-        manifest = json.loads(gift_pick.MANIFEST.read_text(encoding='utf-8'))
-        pinned = hashlib.sha256(json.dumps(manifest, sort_keys=True, separators=(',',':')).encode()).hexdigest()
-        if pinned != '0aa368226d61c51b8b0937ed62fca98b91252a579fbf2ad9b720ad7cb42d92d3':
-            raise ValueError('Inventory changed. Re-run full acceptance first.')
-        codes = args.codes or list(gift_pick.CHOICES)
+        manifest = dispatch_stock.indexes()
+        dispatch_stock.checked_captions()
+        allowed = [*gift_pick.CHOICES, *manifest[1]]
+        codes = args.codes or allowed
+        if len(set(codes)) != len(codes) or any(code not in allowed for code in codes):
+            raise ValueError('Invalid SKU')
         with ThreadPoolExecutor(3) as pool:
             results = list(pool.map(lambda code: seed(code, manifest, command == 'verify'), codes))
         print('Verified', sum(results), 'of', len(codes))
@@ -145,7 +157,7 @@ def action(command, args):
     data = result.json()
     # These endpoints only return aggregate counts / a finite set of phase and reason codes.
     print(json.dumps({k:v for k,v in data.items() if k in (
-        'connected','live','active','configured','stage','outcome','counts','reasons',
+        'connected','live','active','configured','inventorySize','lastScan','alarmAt','stage','outcome','counts','reasons','sales',
         'reason','expires','receipt','attempts','revoked','issued','wait','slots','since','probeEnabled')},
         ensure_ascii=True, sort_keys=True))
 

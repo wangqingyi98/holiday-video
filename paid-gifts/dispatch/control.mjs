@@ -33,7 +33,8 @@ export class Dispatch extends DurableObject {
       else if(['/inspect','/hold','/revoke','/handoff'].includes(path)){
         if(typeof body.order!=='string'||!/^[A-Za-z0-9][A-Za-z0-9_-]{5,79}$/.test(body.order))return reply({},400)
         if(path==='/handoff')return reply(await e.handoff(body.order,body.contactHash))
-        if(path==='/hold')e.hold(body.order,'operator')
+        // A desk reservation cannot interrupt a queued or in-flight send.
+        if(path==='/hold'&&(!body.onlyUntracked||!e.job(body.order)))e.hold(body.order,'operator')
         if(path==='/revoke'){
           e.withdraw(body.order,'operator')
           await e.cancel(body.order)
@@ -41,7 +42,7 @@ export class Dispatch extends DurableObject {
         if(path==='/inspect')await e.checkReceipt(body.order)
         return reply(e.inspect(body.order))
       }else if(path!=='/status')return reply({},404)
-      return reply(await e.status())
+      return reply({...await e.status(),alarmAt:Math.floor((await this.ctx.storage.getAlarm()||0)/1000)})
     }catch(err){return reply({},err instanceof Hold?409:503)}
   }
 }

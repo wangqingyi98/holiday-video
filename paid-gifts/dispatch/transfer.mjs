@@ -46,7 +46,8 @@ export async function release(env,gift){
     if(!res.ok)throw new Retry('link-readback')
     const data=await res.json()
     const item=gift.manifest.items[index]
-    if(data.name!==item.name || data.scene!==item.scene ||
+    if(data.name!==item.name || data.scene!==item.scene || data.lang!==item.lang ||
+       JSON.stringify(data.cues)!==JSON.stringify(item.cues) ||
        data.expiresAt!==gift.manifest.expiresAt)throw new Hold('link-mismatch')
     for(const path of ['video.mp4','download.mp4','card.pdf']){
       const r=await env.DELIVERY.fetch(link+path,{method:'HEAD',redirect:'manual'})
