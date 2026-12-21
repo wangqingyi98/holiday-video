@@ -1,6 +1,13 @@
 # Wonderpost · 换电脑从这里继续
 
-## 明天从这里开始 · 2026 年 12 月 21 日
+## 12 月 21 日下午 · 复盘进行中
+
+先看[当日核查与晚间交接](NEXT-SHIFT.md)。本轮只更新记录。网站、支付和派送保持原状，Reddit 暂停，外链由 Cyrene 维护。若有新付款提醒，先按[首单核对](ORDERS-LIVE.md)查回执，避免重复发送。
+
+- [当天脱敏对话](https://github.com/wangqingyi98/holiday-video-notes/blob/main/2026-12-21.md)更新到北京时间 16:50:52。[复盘](https://github.com/wangqingyi98/holiday-video-notes/blob/main/REVIEW-2026-12-21.md)已整理立项初衷、获客假设、选词讨论和 AI 分工。[协作提示词草案](https://github.com/wangqingyi98/holiday-video-notes/blob/main/AI-COLLABORATION.md)供下次选用。
+- 下次先让店主回忆第一笔订单预期从哪里来，再讨论怎样用一条样片验证需求。一次只问一个问题，陌生缩写先解释。Sophia 开场验证暂缓，等本人回家验收。
+
+## 12 月 21 日早间计划（历史）
 
 **先读[任务、分工和验收标准](NEXT-SHIFT.md)。** 如果有新订单，先按[首单核对](ORDERS-LIVE.md)确认自动交付和回执。无订单提醒时先留存真实访问数据，再看回信、刊登和搜索收录。
 
