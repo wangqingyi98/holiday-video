@@ -16,7 +16,7 @@ const urlList=pages.filter(u=>!changes||changes.has('public'+u.pathname+'index.h
 const key=read('indexnow.txt').trim(),keyLocation=origin+'/indexnow.txt'
 assert(/^[a-f0-9]{32}$/.test(key))
 delete process.env.WATCH_ORIGIN
-for(const test of ['protect.mjs','check-seo.mjs','check-localized.mjs','check-watch.mjs','check-payments.mjs','check-attribution.mjs'])run(test)
+for(const test of ['protect.mjs','check-seo.mjs','check-localized.mjs','check-watch.mjs','check-payments.mjs','check-attribution.mjs','check-journeys.mjs'])run(test)
 if(mode!=='--notify'){
  delete process.env.ONLY_READY_VOICES
  delete process.env.UI_CASES

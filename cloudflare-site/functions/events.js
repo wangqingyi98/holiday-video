@@ -1,3 +1,4 @@
+import {listVisits} from '../journeys.mjs'
 import {entries,validVisit,orderMetrics} from '../attribution.mjs'
 const events = new Set([...entries.map(k=>'view_'+k),'certificate_created','certificate_downloaded','call_answered','call_completed','gift_cta_clicked','name_preview_played','order_inquiry_started'])
 export async function onRequest({request,env}) {
@@ -26,6 +27,10 @@ async function readTotals(request,env){
   if(!/^Bearer [a-f0-9]{64}$/.test(value))return deny()
   const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value.slice(7)))
   if(Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('')!==readerHash)return deny()
+  if(new URL(request.url).search==='?report=visits'){
+    try{return Response.json(await listVisits(env.FUNNEL),{headers})}
+    catch{return new Response(null,{status:503,headers})}
+  }
   const {results}=await env.FUNNEL.prepare(
     "SELECT day,entry,source,event,hits FROM funnel WHERE scope='production' AND day BETWEEN date('now','-29 days') AND date('now') ORDER BY day DESC"
   ).all()

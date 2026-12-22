@@ -39,6 +39,7 @@ async function scenario(lang,task,work){
     if(!['static.cloudflareinsights.com','challenges.cloudflare.com'].includes(u.hostname))network.push('unexpected origin '+u.hostname)
     return route.abort()
   }
+  if(key==='/journey')return route.fulfill({status:204})
   if(key==='/events'){
     events.push(req.postData())
     return route.fulfill({status:204})

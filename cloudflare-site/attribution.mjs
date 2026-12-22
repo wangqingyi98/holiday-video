@@ -1,5 +1,5 @@
 export const entries=['call','certificate','home','mia','avery','compare']
-const sources=['pinterest','search','social','other','direct','google','bing','chatgpt','claude',
+const sources=['pinterest','search','social','other','direct','google','googleapp','gmail','yahoo','bing','chatgpt','claude',
   'copilot','perplexity','gemini','x','pin1','pin2','pin3','pin4','pin5','pin6']
 export const validVisit=v=>entries.includes(v?.entry)&&sources.includes(v?.source)
 const ensure=db=>db.prepare('CREATE TABLE IF NOT EXISTS wp_visit(ref TEXT PRIMARY KEY,entry TEXT NOT NULL,source TEXT NOT NULL,created INTEGER NOT NULL)').run()

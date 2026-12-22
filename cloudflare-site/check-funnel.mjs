@@ -9,6 +9,7 @@ try{
   p.setDefaultTimeout(45000)
   const errors=[],events=[]
   p.on('pageerror',e=>errors.push(e.message))
+  if(!preview)await p.route(origin+'/journey',r=>r.fulfill({status:204}))
   if(!preview)await p.route(origin+'/events',r=>r.fulfill({status:204}))
   p.on('request',q=>{
     if(q.url()!==origin+'/events')return

@@ -111,7 +111,7 @@ async function checkBrowser(origin){
     await page.route('**/*',async route=>{
       const u=new URL(route.request().url())
       // Never inflate production attribution with browser checks.
-      if(u.pathname==='/events')return route.fulfill({status:204})
+      if(['/events','/journey'].includes(u.pathname))return route.fulfill({status:204})
       if(!['GET','HEAD'].includes(route.request().method())||u.pathname.startsWith('/api/'))return route.abort()
       if(u.origin===origin)return route.continue()
       if(u.origin!==canonical)return route.abort()
