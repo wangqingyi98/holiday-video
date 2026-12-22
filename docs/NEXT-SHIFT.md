@@ -1,5 +1,12 @@
 # Wonderpost · 今晚回家与下次到公司的交接
 
+## 12 月 22 日 · 访客分析上线交接
+
+- 在原订单工作台中打开「访客路径」，支持按时间、来源、国家或地区和进度组合筛选。展开访问可见各步动作及估算活跃时间。历史汇总和 Cloudflare 引荐不能补出上线前的单次访问。
+- 下次先看近 24 小时的美国访问，分开 Google 网页、Google App 和 Gmail。保留直接或未知，不能由来源标签断定自然搜索点击。一次访问不等于独立访客。样本少时不从个案判断排名或定价。
+- 先排除仍在观察、点击付款或咨询、只完成免费体验和路径缺失的记录，再看疑似流失前的最后一步。重点看「免费来电 → 礼物首页 → 名字试听 → 核对礼物 → 点击付款」在哪一步停下。实际订单与交付继续查正式回执，访问记录没有订单关联。
+- [使用说明与核验范围](VISITOR-JOURNEYS-1222.md)记录部署和隐私边界。不要把访客路径、邮箱、令牌或后台截图贴入公开仓库。
+
 ## 12 月 21 日下午交接 · 北京时间
 
 [当天复盘与接续问题](https://github.com/wangqingyi98/holiday-video-notes/blob/main/REVIEW-2026-12-21.md) · [脱敏对话](https://github.com/wangqingyi98/holiday-video-notes/blob/main/2026-12-21.md) · [AI 协作提示词草案](https://github.com/wangqingyi98/holiday-video-notes/blob/main/AI-COLLABORATION.md)
