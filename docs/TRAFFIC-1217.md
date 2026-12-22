@@ -2,6 +2,10 @@
 
 [12 月 20 日七家投递及后续核查](OUTREACH-1220.md) · [12 月 21 日分工](NEXT-SHIFT.md)
 
+## 12 月 23 日 · Wellness Mom Hub 已回信
+
+[查看时间线、适配位置与核查办法](OUTREACH-1222.md#wellness-mom-hub)。已回复编辑部提出的问题，等编辑决定。截至北京时间 00:57，尚未确认刊登。本次回复不新增投递对象或外链。下方的 Freemeans 已有公开页面，两家的引荐访问均待核实。
+
 <a id="freemeans"></a>
 
 ## 12 月 22 日 · Freemeans 已公开刊登

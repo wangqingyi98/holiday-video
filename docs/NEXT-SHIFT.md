@@ -1,5 +1,9 @@
 # Wonderpost · 今晚回家与下次到公司的交接
 
+## 12 月 23 日凌晨 · 外链跟进
+
+[Wellness Mom Hub 已回信，00:52 已答复](OUTREACH-1222.md#wellness-mom-hub)。等待编辑决定，尚未确认刊登，不重复投递。下次先看对方的计划表页和实际来信，再核对引荐访问。
+
 ## 12 月 22 日晚 · 获客跟进
 
 [Freemeans 已公开刊登](TRAFFIC-1217.md#freemeans)，计 1 个来源域。引荐访问尚未核实，无需重投。
