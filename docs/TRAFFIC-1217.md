@@ -2,6 +2,15 @@
 
 [12 月 20 日七家投递及后续核查](OUTREACH-1220.md) · [12 月 21 日分工](NEXT-SHIFT.md)
 
+<a id="freemeans"></a>
+
+## 12 月 22 日 · Freemeans 已公开刊登
+
+北京时间 20:21 复核。12 月 18 日提交表单并收到回执，20 日查目录时尚未找到，22 日已能从[工具目录](https://freemeans.com/tools/)打开 [Wonderpost 详情页](https://freemeans.com/tools/wonderpost/)。页面标注的 12 月 20 日是对方核查产品信息的日期，首次刊登时间未知。
+
+- **外链**　详情页有两处文字链接直达 [Wonderpost 首页](https://trywonderpost.com/)，均标注 `rel="nofollow noopener"`。另有一个经 Freemeans 跳转的访问按钮。按 **1 个来源域、1 个刊登页** 记，同一页的多个入口不重复计数。
+- **引荐访问**　未核实，不能记为零。后续可在[经营总览](VISITOR-JOURNEYS-1222.md#先看经营总览)核对 `freemeans.com` 及其子域的引荐记录，排除自测。保留原投递记录，无需重投。
+
 ## 12 月 20 日第二批 · 五家亲子媒体
 
 **以下五家各投一次，请勿重投。** 四封邮件已由收件服务器接收。babyco 显示提交成功，并发来自动回执。已完成查重和登记。saposyprincesas.elmundo.es 与 saposyprincesas.com 计为同一家。
@@ -16,7 +25,7 @@
 
 ## 2026 年 12 月 20 日下午 · 邮件、表单与交接合并查重
 
-下表优先于 12 月 19 日候选稿。已交叉核对已发邮件、交接记录、此前表单和公开目录。20 日之前已投 12 家（含 1 家婉拒），另 1 家提交结果不明。加上今天的 6 封邮件和 1 份表单，累计有 19 家投递记录，尚未确认其中任何一家公开刊登。下列渠道均勿重投。Reddit 继续暂停。
+下表优先于 12 月 19 日候选稿。已交叉核对已发邮件、交接记录、此前表单和公开目录。20 日之前已投 12 家（含 1 家婉拒），另 1 家提交结果不明。加上 12 月 20 日的 6 封邮件和 1 份表单，累计有 19 家投递记录。当时尚未确认公开刊登，12 月 22 日复查时已确认 [Freemeans 收录了 Wonderpost](#freemeans)。下列渠道均勿重投。Reddit 继续暂停。
 
 | 日期 | 渠道 | 方式 | 核对结果 |
 | --- | --- | --- | --- |
@@ -31,7 +40,7 @@
 | 12/18 | [Mama’s Learning Corner](https://www.mamaslearningcorner.com/category/holiday/christmas/) | 邮件 | 未见回复。品牌搜索、圣诞分类中未找到本站。 |
 | 12/18 | Vibe Parenting | 邮件 | 未见回复。已确认发出。没能可靠定位对方的项目目录，无法核实目录内是否刊登。 |
 | 12/18 | [Find a Free Printable](https://findafreeprintable.com/?s=wonderpost) | 表单 | 未见刊登。交接记录有回执。按品牌站内搜索无匹配。 |
-| 12/18 | [Freemeans](https://freemeans.com/tools/) | 表单 | 未见刊登。交接记录有回执。工具目录及站点地图中未见本站。 |
+| 12/18 | [Freemeans](https://freemeans.com/tools/wonderpost/) | 表单 | 有回执。**12/22 已确认公开刊登**，引荐访问未核实。[外链核对记录](#freemeans) |
 | 12/19 | [Mommy Wants Freebies](https://mommywantsfreebies.com/posts/free-video-from-santa/) | 邮件 | 未见回复。已发信。圣诞视频指南与相关资源页未见本站。 |
 
 未见回信或公开链接时，保持待核实状态。OFree 婉拒的是打印下载类证书。Mommy Wants Freebies 已有发件记录。
