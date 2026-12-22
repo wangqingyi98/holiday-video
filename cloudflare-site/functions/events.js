@@ -1,4 +1,4 @@
-import {listVisits} from '../journeys.mjs'
+import {listVisits,skipMeasurement} from '../journeys.mjs'
 import {entries,validVisit,orderMetrics} from '../attribution.mjs'
 const events = new Set([...entries.map(k=>'view_'+k),'certificate_created','certificate_downloaded','call_answered','call_completed','gift_cta_clicked','name_preview_played','order_inquiry_started'])
 export async function onRequest({request,env}) {
@@ -8,6 +8,7 @@ export async function onRequest({request,env}) {
   if(request.method!=='POST') return reply(405)
   if(request.headers.get('Origin')!==url.origin || url.search) return reply(403)
   if(!(Number(request.headers.get('Content-Length') || Infinity)<=90)) return reply(413)
+  if(skipMeasurement(request)) return reply(204)
   const fields=(await request.text()).split('|')
   const [event,entry,source]=fields
   if(fields.length!==3 || !events.has(event) || !validVisit({entry,source})) return reply(400)

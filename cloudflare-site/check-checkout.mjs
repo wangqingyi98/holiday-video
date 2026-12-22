@@ -7,7 +7,7 @@ const b=await chromium.launch({headless:true,executablePath:process.env.CHROME})
 const origin='https://trywonderpost.com'
 try{
  const p=await b.newPage({viewport:{width:360,height:740},serviceWorkers:'block'})
- const errors=[],orders=[],visits=[]
+ const errors=[],orders=[],visits=[],counts=[]
  p.on('pageerror',e=>errors.push(e.message))
  p.setDefaultTimeout(6000)
  await p.route('**/*',async r=>{
@@ -23,7 +23,7 @@ try{
      visits.push(r.request().postDataJSON())
      return r.fulfill({status:204})
    }
-   if(u.pathname==='/events')return r.fulfill({status:204})
+   if(u.pathname==='/events'){counts.push(r.request().postData());return r.fulfill({status:204})}
    const file='public'+u.pathname+(u.pathname.endsWith('/')?'index.html':'')
    const data=await readFile(file).catch(()=>null)
    return data?r.fulfill({body:data,contentType:({html:'text/html; charset=utf-8',css:'text/css',js:'text/javascript'})[file.split('.').pop()]||'application/octet-stream'}):r.abort()
@@ -52,6 +52,40 @@ try{
  assert(visits.some(v=>v.events.some(([a])=>a==='checkout_clicked')))
  assert(visits.every(v=>v.page==='home'&&!JSON.stringify(v).includes('WB-')))
  for(const order of orders)assert.deepEqual(Object.keys(order.visit).sort(),['entry','source'])
+ const settings=origin+'/internal-test/'
+ await p.goto(settings+'?test=1#enable')
+ assert.match(await p.innerText('#state'),/未开启/)
+ assert.equal((await p.context().cookies(origin)).length,0)
+ assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+ await p.click('#toggle')
+ assert.match(await p.innerText('#state'),/已开启/)
+ const marker=(await p.context().cookies(origin)).find(c=>c.name==='__Host-wp_selftest')
+ assert(marker&&marker.secure&&marker.value==='1'&&marker.sameSite==='Lax'&&marker.path==='/')
+ assert(marker.expires-Date.now()/1000>604700&&marker.expires-Date.now()/1000<=604805)
+ const before=[visits.length,counts.length]
+ for(const prefix of ['','/de','/es','/ja']){
+   for(const path of ['/','/call/','/nice-list-certificate/','/watch/mia/','/watch/avery/','/compare/santa-calls/']){
+     await p.goto(origin+prefix+path)
+     assert.equal(await p.evaluate(()=>typeof window.wpTrack),'function')
+     assert.equal(await p.evaluate(()=>window.wpVisit),undefined)
+   }
+ }
+ await p.goto(origin+'/')
+ await p.click('[data-plan="single"]')
+ await p.click('#review')
+ await p.click('#payNow')
+ await p.waitForURL('https://pancake.waffo.ai/store/mock')
+ assert.equal(orders.length,3)
+ assert.equal(orders[2].visit,undefined)
+ assert.deepEqual(orders[2].codes,['WB-11'])
+ assert.deepEqual([visits.length,counts.length],before)
+ await p.goto(settings)
+ await p.click('#toggle')
+ assert.match(await p.innerText('#state'),/未开启/)
+ await p.goto(origin+'/call/')
+ assert.equal(visits.length,before[0]+1)
+ assert.equal(counts.length,before[1]+1)
+ console.log('OK: explicit per-browser switch, 24 pages, local-only checkout and resuming measurement')
  assert.deepEqual(errors,[])
  console.log('OK: mobile single/family checkout, codes only, return checks and custom separation')
 }finally{await b.close()}

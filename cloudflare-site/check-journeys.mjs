@@ -14,10 +14,10 @@ const db={
   },
   batch(list){return list.map(x=>x.run())}
 }
-const post=(data,{site=origin,from=site,country='US',headers={},path='/journey'}={})=>{
+const post=(data,{site=origin,from=site,country='US',headers={},path='/journey',verifiedBot=false}={})=>{
   const body=JSON.stringify(data)
   const req=new Request(site+path,{method:'POST',headers:{Origin:from,'Content-Type':'application/json','Content-Length':String(Buffer.byteLength(body)),...headers},body})
-  Object.defineProperty(req,'cf',{value:{country}})
+  Object.defineProperty(req,'cf',{value:{country,botManagement:{verifiedBot}}})
   return observe(req,db).then(r=>r.status)
 }
 const read=async()=>await listVisits(db)
@@ -34,6 +34,32 @@ for(const [options,code] of [[{from:'https://other.invalid'},403],[{path:'/journ
   [{headers:{'User-Agent':'Googlebot'}},204],[{headers:{DNT:'1'}},204],
   [{site:'https://test.trywonderpost.pages.dev'},204]])assert.equal(await post(sample,options),code)
 assert.deepEqual((await read()).visits,[])
+// Bot flags and privacy signals must also bypass conversion writes. A short direct visit is valid.
+const writes=[]
+async function count(headers={},verifiedBot=false,site=origin){
+  const body='view_home|home|direct'
+  const request=new Request(site+'/events',{method:'POST',headers:{Origin:site,'Content-Length':String(body.length),...headers},body})
+  Object.defineProperty(request,'cf',{value:{botManagement:{verifiedBot}}})
+  const FUNNEL={prepare(){return {bind(...args){return {run(){writes.push(args)}}}}}}
+  assert.equal((await onRequest({request,env:{FUNNEL}})).status,204)
+}
+for(const [headers,verifiedBot] of [
+  ...['Googlebot/2.1','Google-InspectionTool/1.0','AhrefsSiteAudit','HeadlessChrome/144.0','Lighthouse','Slackbot-LinkExpanding 1.0','ChatGPT-User/1.0','LinkPreview/1.0','meta-externalagent/1.1'].map(ua=>[{'User-Agent':ua},false]),
+  [{'User-Agent':'Mozilla/5.0'},true],[{'Sec-GPC':'1'},false],[{DNT:'1'},false]
+]){
+  await count(headers,verifiedBot)
+  assert.equal(await post(sample,{headers,verifiedBot}),204)
+}
+assert.deepEqual(writes,[])
+assert.deepEqual((await read()).visits,[])
+await count({'User-Agent':'Mozilla/5.0 Chrome/143.0'},false,'https://test.trywonderpost.pages.dev')
+await count({'User-Agent':'Mozilla/5.0 GSA/300.0'})
+await count({'User-Agent':'Mozilla/5.0 (Linux; Android 11; CUBOT X50) Chrome/130.0'})
+await count({'User-Agent':'Mozilla/5.0 Safari Technology Preview/214'})
+assert.deepEqual(writes.map(x=>x[0]),['preview','production','production','production'])
+assert.equal(await post({...sample,seconds:1,source:'direct'},{country:'JP'}),204)
+assert.equal((await read()).visits[0].seconds,1)
+sql.exec('DELETE FROM wp_journey')
 for(const bad of [{name:'not allowed'},{email:'test@example.invalid'},{page:'/gift/private/'},
   {tab:'nonrandom'},{source:'https://mail.google.com/'},{lang:'ru'},{rev:0},{seconds:-1},{step:101},
   {events:[['paid',0]]},{events:[['checkout',0]]},{events:[['order_inquiry_started',1]]},
@@ -120,4 +146,18 @@ for(const flags of [{gpc:true},{dnt:true}]){
   assert.equal(p.window.wpVisit,undefined)
   assert.equal(storage.size,0)
 }
-console.log('Visit privacy, scopes, replay ordering, expiry, timing, return navigation and read guards OK')
+// A second window may enable exclusion without a visibility or focus event in the first.
+for(const action of ['tick','click']){
+  const page=run('/call/','')
+  page.document.cookie='other=foo; __Host-wp_selftest=10'
+  now+=15000;page.signals.tick()
+  assert.equal(page.requests.length,2)
+  page.document.cookie='other=foo; __Host-wp_selftest=1; another=1'
+  now+=15000
+  if(action==='tick')page.signals.tick()
+  else page.window.wpTrack('call_answered')
+  assert.equal(page.requests.length,2)
+  assert.equal(page.window.wpVisit,undefined)
+  assert.equal(storage.size,0)
+}
+console.log('Visit privacy, scopes, replay ordering, expiry, timing, return navigation, exclusion and read guards OK')

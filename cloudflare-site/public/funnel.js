@@ -16,7 +16,23 @@ window.wpTrack = (() => {
     pinterest:['pinterest.com','pin.it'],bing:['bing.com'],yahoo:['search.yahoo.com','search.yahoo.co.jp','yahoo.co.jp','yahoo.com'],
     x:['x.com','t.co','twitter.com'],social:['reddit.com','facebook.com','threads.com','bsky.app','instagram.com']}
   const pins=['01-nice-list','02-kind-deed','03-christmas-eve','04-free-call','05-santa-letter','06-video-gift']
-  const optedOut=()=>navigator.globalPrivacyControl||navigator.doNotTrack==='1'
+  // Opt-in browser switch, never set from a shared link. Analytics POSTs still omit cookies.
+  const selfTest=()=>{
+    try{return /(?:^|;\s*)__Host-wp_selftest=1(?:;|$)/.test(document.cookie)}catch{return false}
+  }
+  let excluded=selfTest()
+  // Recheck upon returning to an open tab. Once excluded, reload to resume in a fresh visit.
+  const recheck=()=>{
+    if(!excluded&&selfTest()){
+      excluded=true
+      delete window.wpVisit
+      try{sessionStorage.removeItem('wpVisit');sessionStorage.removeItem('wpJourney')}catch{}
+    }
+  }
+  window.addEventListener?.('pageshow',recheck,true)
+  window.addEventListener?.('focus',recheck)
+  document.addEventListener?.('visibilitychange',recheck,true)
+  const optedOut=()=>excluded||navigator.globalPrivacyControl||navigator.doNotTrack==='1'
   const disabled=optedOut()
   const internal=ref===location.hostname
   const keys=Object.keys(hosts)
@@ -66,6 +82,7 @@ window.wpTrack = (() => {
     action=observe()
   }catch{}
   function track(event){
+    recheck()
     if(optedOut())return
     send('/events',[event,entry,source].join('|'))
     if(!event.startsWith('view_'))action(event)
@@ -100,6 +117,7 @@ window.wpTrack = (() => {
       return now
     }
     function flush(event){
+      recheck()
       if(ended||optedOut())return
       const now=sample(),seconds=Math.min(14400,Math.floor(ms/1000))
       if(event){

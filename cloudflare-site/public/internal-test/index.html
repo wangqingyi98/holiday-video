@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>浏览器自测设置 · Wonderpost</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#fffaf1;color:#11392f;font:16px/1.65 system-ui,sans-serif}
+    main{margin:clamp(24px,10vh,90px) auto;max-width:38rem;padding:0 22px}
+    h1{font-size:clamp(1.5rem,5vw,2rem);line-height:1.25;margin:14px 0 22px}
+    header{font:bold 22px Georgia,serif}section{padding:20px;border-radius:14px;background:white;border:1px solid #d9d8c8}
+    #state{font-weight:bold;margin:0 0 14px}
+    button{display:block;width:100%;font:inherit;font-weight:700;min-height:48px;border:0;border-radius:9px;background:#104837;color:white;padding:10px;cursor:pointer}
+    button:disabled{background:#586661;cursor:default}a{color:#194e40;text-underline-offset:4px}
+    a:focus-visible,button:focus-visible{outline:3px solid #ad660f;outline-offset:4px}
+    strong{color:#922238}small{font-size:.9rem;color:#465b53}
+    #state[data-on="yes"]{color:#146141}
+    nav:not([hidden]){display:flex;gap:18px;flex-wrap:wrap;margin-top:1rem}nav a{display:inline-block;padding:.5rem 0}
+  </style>
+</head>
+<body>
+<main>
+  <header>Wonderpost</header>
+  <h1>排除本浏览器的自测访问</h1>
+  <section>
+    <p id="state" role="status" aria-live="polite">需要启用 JavaScript 才能检查自测状态。</p>
+    <button id="toggle" type="button" disabled>检查中</button>
+  </section>
+  <p id="guide">只对当前浏览器和当前域名生效。手机、电脑或其他浏览器需要分别开启。</p>
+  <p><strong>正式站仍会真实扣款和发货。</strong> 开关只影响统计，验收时请勿付款。</p>
+  <p><small>仅在你开启时保存一个有效期 7 天的本地 Cookie，值固定为 1，不含身份信息。关闭后请重新打开网页。历史记录不受影响。</small></p>
+  <nav aria-label="开始验收" id="links" hidden><a href="/">礼物首页</a><a href="/call/">免费来电</a><a href="/nice-list-certificate/">免费证书</a></nav>
+</main>
+<script>
+  const state=document.getElementById('state'), toggle=document.getElementById('toggle')
+  function active(){return /(?:^|;\s*)__Host-wp_selftest=1(?:;|$)/.test(document.cookie)}
+  function update(failed=false){
+    let enabled
+    try{enabled=active()}catch{failed=true}
+    const valid=window.top===window.self&&location.protocol==='https:'
+    state.textContent=!valid?'请在安全的独立窗口中打开此页。':
+      failed?'未能保存设置。请检查浏览器的 Cookie 权限，或改用预览站。':
+      enabled?'已开启自测排除，最长 7 天':'未开启自测排除'
+    toggle.textContent=enabled?'关闭自测排除':'开启自测排除'
+    toggle.disabled=!valid||enabled===undefined
+    state.dataset.on=enabled?'yes':'no'
+    document.getElementById('links').hidden=!valid||failed||!enabled
+    document.getElementById('guide').textContent=enabled&&!failed?
+      '请先关闭旧的测试页面，再从下方进入。'+(location.hostname==='trywonderpost.com'?'此浏览器的新访问将跳过 Cloudflare 全站访问、访客路径和转化统计。':'这里是预览站，设置不会同步到正式域名。'):
+      '只对当前浏览器和当前域名生效。手机、电脑或其他浏览器需要分别开启。切换后请重新打开要测试的页面。'
+  }
+  toggle.addEventListener('click',()=>{
+    if(window.top!==window.self||location.protocol!=='https:')return
+    try{
+      const next=!active()
+      document.cookie='__Host-wp_selftest=1; Path=/; Secure; SameSite=Lax; Max-Age='+(next?604800:0)
+      if(active()!==next)return update(true)
+      try{sessionStorage.removeItem('wpVisit');sessionStorage.removeItem('wpJourney')}catch{}
+      update()
+    }catch{update(true)}
+  })
+  window.addEventListener('pageshow',()=>update())
+  window.addEventListener('focus',()=>update())
+  update()
+</script>
+</body>
+</html>

@@ -31,6 +31,15 @@ async function ensure(db){
   prepared.set(db,at)
 }
 
+// Apply the same exclusions to both analytics feeds. Never use this for orders or access control.
+export function skipMeasurement(request){
+  const h=request.headers
+  if(h.get('Sec-GPC')==='1'||h.get('DNT')==='1'||request.cf?.botManagement?.verifiedBot)return true
+  // CUBOT is a phone manufacturer. A browser's Technology Preview build is not a link previewer.
+  const ua=(h.get('User-Agent')||'').replace(/\bCUBOT\b/gi,'')
+  return /bot\b|crawler|spider|headlesschrome|lighthouse|prerender|slurp|facebookexternalhit|(?:link|url|social|skypeuri)[- _]?preview|\b(?:Google-InspectionTool|GoogleOther|AhrefsSiteAudit|ChatGPT-User|Claude-User|Perplexity-User|Meta-ExternalAgent|Meta-ExternalFetcher|Bytespider|Google-Read-Aloud)\b/i.test(ua)
+}
+
 export async function observe(request,db){
   const reply=status=>new Response(null,{status,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}})
   if(request.method!=='POST')return reply(405)
@@ -38,8 +47,7 @@ export async function observe(request,db){
   if(h.get('Origin')!==url.origin||url.search||(h.has('Sec-Fetch-Site')&&h.get('Sec-Fetch-Site')!=='same-origin'))return reply(403)
   if(h.get('Content-Type')!=='application/json')return reply(415)
   if(!(Number(h.get('Content-Length')||Infinity)<=1400))return reply(413)
-  if(h.get('Sec-GPC')==='1'||h.get('DNT')==='1'||request.cf?.botManagement?.verifiedBot||
-    /bot\b|crawler|spider|headlesschrome|lighthouse|prerender|preview|slurp|facebookexternalhit/i.test(h.get('User-Agent')||''))return reply(204)
+  if(skipMeasurement(request))return reply(204)
   let v
   try{v=await request.json()}catch{return reply(400)}
   if(!good(v))return reply(400)
