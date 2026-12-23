@@ -84,9 +84,11 @@ window.wpTrack = (() => {
   function track(event,playback){
     recheck()
     if(optedOut())return
+    // English full videos were never counted as name clips in the funnel.
+    if(page==='home'&&event==='sample_started')return action(playback==='call'?'call_answered':'sample_started')
     send('/events',[event,entry,source].join('|'))
-    // Preserve aggregate preview counts. Use only existing, fixed journey labels for ES media.
-    if(page==='home'&&prefix==='/es'&&event==='name_preview_played'){
+    // Classify the playback using existing journey labels without sending names or extra events.
+    if(page==='home'&&event==='name_preview_played'){
       if(playback==='call')return action('call_answered')
       if(playback==='sample')return action('sample_started')
     }

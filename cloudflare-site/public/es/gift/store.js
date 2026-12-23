@@ -5,24 +5,14 @@ const N=wp.keys, M=wp.scenes, showName=n=>audio.names[N.indexOf(n)]||n;
 const apply=(pattern,n)=>pattern.replace('@',()=>showName(n)), title=n=>apply(S.letter,n);
 const makeKid=(name,moment)=>({name,moment,note:'',ok:false});
 const kids=[makeKid('Mia','help'),makeKid('Avery','brave'),makeKid('','help')];
-let plan='single', which=0, cue=null, demo=null, serial=0;
-const hear=$('hear'), heard=$('heard'), listenHint=heard.textContent;
-let cueTimer, frameTimer;
+let plan='single', which=0, serial=0;
+const previews=createGiftPreview(N,showName);
 function active(){return kids[plan==='custom'?2:which]}
-function stopCue(message=listenHint){
- clearTimeout(cueTimer);
- const previous=cue;cue=null;
- if(previous){previous.pause();previous.removeAttribute('src');previous.load()}
- hear.removeAttribute('aria-busy');hear.removeAttribute('aria-disabled');
- hear.removeAttribute('data-playing');hear.style.removeProperty('--played');
- hear.textContent=apply(S.hear,active().name);
- heard.removeAttribute('data-error');heard.textContent=message;
-}
 function showPlan(p,idx=0){
- stopCue();plan=p;which=idx;
+ plan=p;which=idx;
  for(const button of document.querySelectorAll('[data-plan]'))button.setAttribute('aria-pressed',String(button.dataset.plan===p));
  $('tabs').hidden=p!=='family';
- for(let id of ['stock','stockLabel','missing','hearRow','nameHelp'])$(id).hidden=p==='custom';
+ for(let id of ['stock','stockLabel','missing'])$(id).hidden=p==='custom';
  $('special').hidden=p!=='custom';
  const label={single:62,family:65,custom:69}[p];
  $('totalLabel').textContent=text[label]+(p==='custom'?'':' · '+S.one);
@@ -35,7 +25,8 @@ function loadKid(){
  if(plan!=='custom')$('stock').value=k.name;
  $('first').setAttribute('aria-pressed',String(which===0));$('second').setAttribute('aria-pressed',String(which===1));
  $('moment').value=k.moment;$('note').value=k.note;$('eve').checked=k.ok;
- $('problem').textContent='';heard.textContent=listenHint;paint();
+ previews.choose(plan==='custom'?null:k.name);
+ $('problem').textContent='';paint();
 }
 function splitLines(t,max=5){
  const ctx=document.createElement('canvas').getContext('2d');
@@ -78,13 +69,12 @@ function fit(svg){
 function paint(){
  const k=active();$('confirmEve').hidden=k.moment!=='eve'||plan==='custom';
  $('voice').textContent=plan==='custom'?S.custom:story(k);
- if(!cue)hear.textContent=apply(S.hear,k.name);
  $('trial').textContent=plan==='custom'?S.trialLetter:text[56];
- $('trialHint').textContent=plan==='custom'?S.custom:(wp.full[k.name]===k.moment?'Elige cuándo sonará la llamada. '+S.full+' y carta gratis.':S.trial);
+ $('trialHint').textContent=plan==='custom'?S.custom:(wp.full[k.name]===k.moment?S.trialFull:S.trial);
  $('problem').textContent='';paper($('mini'),k)
 }
 function change(){
- stopCue();let k=active();k.name=plan==='custom'?$('personal').value.trim():$('stock').value;
+ let k=active();k.name=plan==='custom'?$('personal').value.trim():$('stock').value;
  k.moment=$('moment').value;k.ok=false;k.note='';loadKid()
 }
 $('stock').onchange=$('moment').onchange=change;
@@ -97,47 +87,12 @@ for(const button of document.querySelectorAll('button[data-plan]'))button.onclic
  if(plan!=='single')$('personalize').scrollIntoView({block:'start'})
 };
 $('missing').onclick=()=>{const n=active().name;showPlan('custom');if(!$('personal').value&&n&&n!=='Mia'&&n!=='Avery'){$('personal').placeholder=showName(n)}$('personal').focus()};
-hear.onclick=()=>{
- // Ignore a second tap while the first play request is still pending.
- if(cue){if(!hear.hasAttribute('aria-busy'))stopCue();return}
- const k=active();if(!N.includes(k.name)||plan==='custom')return;
- const name=k.name, el=new Audio('gift/clips/'+name.toLowerCase()+'.m4a');
- cue=el;
- let counted=false;
- function failed(){
-  if(cue!==el)return;
-  stopCue('No se pudo reproducir el saludo. Toca de nuevo para reintentarlo.');
-  heard.setAttribute('data-error','');
- }
- function loading(){
-  if(cue!==el||hear.hasAttribute('aria-busy'))return;
-  hear.setAttribute('aria-busy','true');hear.setAttribute('aria-disabled','true');
-  hear.removeAttribute('data-playing');hear.textContent='Cargando el saludo…';
-  heard.removeAttribute('data-error');heard.textContent='Preparando el audio para '+showName(name)+'…';
-  cueTimer=setTimeout(failed,12000);
- }
- el.onwaiting=loading;
- el.onplaying=()=>{
-  if(cue!==el)return;
-  clearTimeout(cueTimer);
-  hear.removeAttribute('aria-busy');hear.removeAttribute('aria-disabled');
-  hear.setAttribute('data-playing','');hear.textContent=S.stop;
-  heard.textContent=apply(S.greet,name)+' · 10 s';
-  if(!counted){counted=true;window.wpTrack?.('name_preview_played')}
- };
- el.ontimeupdate=()=>{
-  if(cue===el&&el.duration)hear.style.setProperty('--played',100*el.currentTime/el.duration+'%')
- };
- el.onended=()=>{if(cue===el)stopCue('Puedes volver a escuchar el saludo.')};
- el.onerror=failed;
- loading();el.play().catch(failed)
-};
 function add(tag,content,cls='',cb=null,parent=$('body')){
  let a=document.createElement(tag);a.className=cls;if(content)a.textContent=content;
  if(cb)a.onclick=cb;parent.append(a);return a
 }
 function openPanel(label){
- stopCue();$('body').replaceChildren();add('h2',label).id='title';
+ previews.stop();$('body').replaceChildren();add('h2',label).id='title';
  if(!$('panel').open)$('panel').showModal();$('panel').scrollTop=0
 }
 $('close').onclick=()=>$('panel').close();
@@ -172,33 +127,12 @@ function review(){
  offer(list);add('button',S.back,'link',()=>$('panel').close())
 }
 $('review').onclick=review;
-function theater(k){
- if($('theater').open)return;
- stopCue();demo={name:k.name,sample:k.name,moment:k.moment,content:write(k),trial:true};
- const frame=document.createElement('iframe');frame.title=S.dial;frame.src='gift/player?v=20261223-1';frame.allow='autoplay; fullscreen';
- $('preparing').textContent='Preparando la llamada…';$('preparing').hidden=false;
- frameTimer=setTimeout(()=>{$('preparing').textContent='La llamada tarda en cargar. Cierra esta ventana y vuelve a intentarlo.'},12000);
- $('theater').append(frame);$('theater').showModal()
-}
-$('trial').onclick=()=>{if(!good(active()))return;plan==='custom'?showLetter(active()):theater(active())};
-function clearPlayer(){
- clearTimeout(frameTimer);$('preparing').hidden=true;
- $('theater').querySelector('iframe')?.remove();demo=null
-}
-function closePlayer(){$('theater').close();clearPlayer()}
-$('exit').onclick=closePlayer;
-$('theater').onclose=()=>{if(!$('theater').open)clearPlayer()};
-window.addEventListener('message',e=>{
- const f=$('theater').querySelector('iframe');if(!f||e.source!==f.contentWindow||e.origin!==location.origin)return;
- if(e.data==='played'||e.data==='answered'){
-  window.wpTrack?.('name_preview_played',e.data==='answered'?'call':'sample');return
- }
- if(e.data==='ready'){
-  clearTimeout(frameTimer);$('preparing').hidden=true;
-  e.source.postMessage({type:'proof',...demo},location.origin)
- }
- else if(e.data==='close-sample'||e.data==='continue-gift'){closePlayer();if(e.data==='continue-gift')$('build').scrollIntoView({block:'start'})}
-});
+$('trial').onclick=()=>{
+ const k=active();if(!good(k))return;
+ if(plan==='custom'){showLetter(k);return}
+ previews.open({name:k.name,sample:k.name,moment:k.moment,content:write(k),trial:true},
+  ()=>$('build').scrollIntoView({block:'start'}))
+};
 function watch(n){
  const id=n.toLowerCase();openPanel(apply(S.greet,n));
  const video=add('video','','whole');video.playsInline=true;video.controls=true;video.poster='watch/'+id+'/poster.jpg';video.src='gift/samples/'+id+'-'+wp.full[n]+'.mp4';video.setAttribute('aria-label',apply(S.full,n));
@@ -288,7 +222,5 @@ try{
 }catch{}
 showPlan('single');
 if(['#picker','#personalize','#build'].includes(location.hash))$(location.hash.slice(1))?.scrollIntoView();
-window.addEventListener('pagehide',()=>stopCue());
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&cue)stopCue()});
 window.addEventListener('pageshow',e=>{if(e.persisted&&$('panel').open&&$('choiceCode'))review()});
 document.querySelectorAll('.wp-langs a').forEach(a=>a.addEventListener('click',e=>{if((kids.some(k=>k.note.trim())||['personal','pronunciation','script'].some(id=>$(id)?.value.trim()))&&!window.confirm("Al cambiar de idioma se borrará el borrador que no hayas guardado."))e.preventDefault()}));

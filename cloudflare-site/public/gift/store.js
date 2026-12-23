@@ -7,6 +7,12 @@ function resolveHomeBookmark(){
 resolveHomeBookmark()
 window.addEventListener('hashchange',resolveHomeBookmark)
 const clipNames=giftNames
+const previews=createGiftPreview(clipNames,undefined,name=>{
+  const k=active()
+  if(sampleFor(k)!==name)return false
+  k.confirmed=true
+  return true
+})
 const fullSamples=[
   {name:'Mia',moment:'help',src:'/gift/samples/mia-help.mp4',caption:'Helping at home'},
   {name:'Avery',moment:'brave',src:'/gift/samples/avery-brave.mp4',caption:'Trying something new'}
@@ -57,16 +63,11 @@ function refresh(){
   $('voice').textContent=previewText(k)
   const clip=sampleFor(k)
   $('sample').hidden=false
-  $('hear').hidden=!clip
-  $('noAudio').hidden=!!clip||isCustom()
-  $('noAudio').textContent='No recording for this name yet. You can preview the letter.'
   $('ear').hidden=!clip||isCustom()
-  $('heard').textContent=k.confirmed===true?'You confirmed how Santa says '+k.name+'.':'Check the pronunciation with sound on.'
-  $('hear').textContent=clip?'Check how Santa says '+clip+' · 10s':''
   const full=clip&&fullFor(k)
-  $('trial').textContent=full?'Play full call & letter · 35s':clip?'Try the name preview · 10s':'Preview the letter free'
-  $('try').textContent=clip?'Try a free call & letter':'Try a free letter'
-  $('trialHint').textContent=full?'Full sample for '+clip+'. Your note appears only in the letter.':clip?'A short name check for '+clip+'. Watch a full 35-second example for Mia or Avery above.':'Custom previews show the letter only. Your draft stays in this tab.'
+  $('trial').textContent=clip?'Set up the call & letter':'Preview the letter free'
+  $('try').textContent=clip?'Choose a name to try free':'Try a free letter'
+  $('trialHint').textContent=full?'Choose when the phone rings. Watch the full 35-second video and open your free letter.':clip?'Choose when the phone rings. Try the 10-second greeting and letter free. The full gift includes the story.':'Custom previews show the letter only. Your draft stays in this tab.'
   $('problem').textContent=''
   $('mini').replaceChildren()
   try{
@@ -91,6 +92,7 @@ function select(p,i=0){
   $('stock').hidden=$('stockLabel').hidden=$('missing').hidden=isCustom()
   $('special').hidden=!isCustom()
   $('heading').textContent=isCustom()?'Your custom request':p==='family'?'Gift '+(i+1)+' of 2':'Make a call for your child'
+  previews.choose(sampleFor(k),k.confirmed===true)
   $('stock').value=k.name
   $('personal').value=custom.name
   $('pronunciation').value=custom.pronunciation||''
@@ -152,6 +154,7 @@ function add(parent,tag,text,cls='',onClick){
   return n
 }
 function modal(title){
+  previews.stop()
   $('body').replaceChildren()
   add($('body'),'h2',title).id='title'
   if(!$('panel').open)$('panel').showModal()
@@ -281,73 +284,18 @@ $('review').onclick=()=>{
   summary()
 }
 const sampleFor=k=>k===custom||k.pronunciation?undefined:clipNames.find(name=>name===k.name)
-$('hear').onclick=()=>{
-  const k=active(),name=sampleFor(k)
-  if(!name)return
-  modal('Hear Santa say '+name)
-  const video=add($('body'),'video','')
-  video.setAttribute('playsinline','')
-  video.controls=true
-  video.addEventListener('playing',()=>window.wpTrack?.('name_preview_played'),{once:true})
-  video.src='/gift/clips/'+name.toLowerCase()+'.mp4'
-  const ok=add($('body'),'button','Yes, that sounds right','cta',()=>{
-    if(k!==active()||sampleFor(k)!==name||video.error||ok.disabled)return
-    k.confirmed=true
-    $('panel').close()
-    refresh()
-  })
-  ok.id='confirmSound'
-  ok.disabled=true
-  const hint=add($('body'),'p','Play the clip with sound on, then confirm the name.','hint')
-  hint.id='listenHelp'
-  ok.setAttribute('aria-describedby',hint.id)
-  video.ontimeupdate=()=>{
-    if(!video.error&&video.played.length&&video.played.start(0)<.25&&video.played.end(0)>=1.5&&!video.muted&&video.volume>0)
-      ok.disabled=false
-  }
-  video.onerror=()=>{ok.disabled=true;hint.textContent='This clip is unavailable. Please try again later.'}
-  add($('body'),'button','It sounds different · Try custom','link',()=>requestSound(k)).id='wrongSound'
-  video.play().catch(()=>{})
-  add($('body'),'button','Back to gift','cta',closePanel)
-}
 $('panel').addEventListener('close',()=>{
   const video=$('body').querySelector('video')
   if(video){video.pause();video.remove()}
 })
-let demo
 $('trial').onclick=()=>{
-  const clip=sampleFor(active())
-  if(clip)playSample(active(),clip,true)
-  else showLetter(active(),null)
-}
-function playSample(k,sample,trial=false){
-  if(!sample||sample!==sampleFor(k))return
-  demo={name:k.name,sample,moment:k.moment,content:model(k),trial}
-  const f=document.createElement('iframe')
-  f.title='Recorded sample for '+sample
-  f.src='/gift/player.html?v=20261216b'
-  f.addEventListener('load',()=>{
-    const movie=f.contentDocument?.getElementById('movie')
-    movie?.addEventListener('playing',()=>{
-      if(movie.currentSrc.includes('/clips/'))window.wpTrack?.('name_preview_played')
-    },{once:true})
-  })
-  $('theater').append(f)
-  $('theater').showModal()
-}
-window.addEventListener('message',e=>{
-  const frame=$('theater').querySelector('iframe')
-  if(!frame||e.origin!==location.origin||e.source!==frame.contentWindow)return
-  if(e.data==='ready')e.source.postMessage({type:'proof',...demo},location.origin)
-  else if(e.data==='continue-gift'&&demo?.trial){
-    $('theater').close()
+  const k=active(),sample=sampleFor(k)
+  if(!sample){showLetter(k,null);return}
+  previews.open({name:k.name,sample,moment:k.moment,content:model(k),trial:true},()=>{
     $('review').scrollIntoView({block:'center'})
     $('review').focus({preventScroll:true})
-  }
-  else if(e.data==='close-sample')$('theater').close()
-})
-$('theater').onclose=()=>{$('theater').querySelector('iframe')?.remove();demo=null}
-$('exit').onclick=()=>$('theater').close()
+  },!!fullFor(k))
+}
 function watchFull(index){
   back=null
   const demo=fullSamples[index]
@@ -355,6 +303,7 @@ function watchFull(index){
   const video=add($('body'),'video','')
   video.controls=true
   video.playsInline=true
+  video.addEventListener('playing',()=>window.wpTrack?.('sample_started','sample'),{once:true})
   video.src=demo.src
   video.setAttribute('aria-label',demo.name+'’s full 35-second video')
   video.onerror=()=>add($('body'),'p','We couldn’t load the sample. Please close this window and try again.')

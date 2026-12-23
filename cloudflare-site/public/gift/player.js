@@ -39,6 +39,7 @@ function bell(){
 const choices=document.querySelectorAll('[data-s]')
 choices.forEach(b=>b.onclick=()=>{
   delay=Number(b.dataset.s)
+  $('start').textContent=b.dataset.action
   choices.forEach(c=>c.setAttribute('aria-pressed',c===b))
 })
 $('start').onclick=()=>{
@@ -142,6 +143,7 @@ function setup(event){
   const full=name==='Mia'&&moment==='help'?'samples/mia-help.mp4':
     name==='Avery'&&moment==='brave'?'samples/avery-brave.mp4':null
   $('recordingLength').textContent=full?'35-second full video':'10-second name preview'
+  movie.addEventListener('playing',()=>parent.postMessage(previewOnly?'played':'answered',location.origin),{once:true})
   movie.src=full||'clips/'+name.toLowerCase()+'.mp4'
   $('loading').hidden=true
   page('home')

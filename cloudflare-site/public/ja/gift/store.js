@@ -5,17 +5,14 @@ const N=wp.keys, M=wp.scenes, showName=n=>audio.names[N.indexOf(n)]||n;
 const apply=(pattern,n)=>pattern.replace('@',()=>showName(n)), title=n=>apply(S.letter,n);
 const makeKid=(name,moment)=>({name,moment,note:'',ok:false});
 const kids=[makeKid('Mia','help'),makeKid('Avery','brave'),makeKid('','help')];
-let plan='single', which=0, cue=null, demo=null, serial=0;
+let plan='single', which=0, serial=0;
+const previews=createGiftPreview(N,showName);
 function active(){return kids[plan==='custom'?2:which]}
-function stopCue(){
- if(cue){cue.pause();cue.removeAttribute('src');cue.load();cue=null}
- $('hear').textContent=apply(S.hear,active().name);
-}
 function showPlan(p,idx=0){
- stopCue();plan=p;which=idx;
+ plan=p;which=idx;
  for(const button of document.querySelectorAll('[data-plan]'))button.setAttribute('aria-pressed',String(button.dataset.plan===p));
  $('tabs').hidden=p!=='family';
- for(let id of ['stock','stockLabel','missing','hearRow','nameHelp'])$(id).hidden=p==='custom';
+ for(let id of ['stock','stockLabel','missing'])$(id).hidden=p==='custom';
  $('special').hidden=p!=='custom';
  const label={single:62,family:65,custom:69}[p];
  $('totalLabel').textContent=text[label]+(p==='custom'?'':' · '+S.one);
@@ -28,7 +25,8 @@ function loadKid(){
  if(plan!=='custom')$('stock').value=k.name;
  $('first').setAttribute('aria-pressed',String(which===0));$('second').setAttribute('aria-pressed',String(which===1));
  $('moment').value=k.moment;$('note').value=k.note;$('eve').checked=k.ok;
- $('problem').textContent='';$('ear').hidden=true;$('heard').textContent='';paint();
+ previews.choose(plan==='custom'?null:k.name);
+ $('problem').textContent='';paint();
 }
 function splitLines(t,max=5){
  const ctx=document.createElement('canvas').getContext('2d');
@@ -71,12 +69,12 @@ function fit(svg){
 function paint(){
  const k=active();$('confirmEve').hidden=k.moment!=='eve'||plan==='custom';
  $('voice').textContent=plan==='custom'?S.custom:story(k);
- $('hear').textContent=apply(S.hear,k.name);$('trial').textContent=plan==='custom'?S.trialLetter:text[56];
- $('trialHint').textContent=plan==='custom'?S.custom:(wp.full[k.name]===k.moment?S.full:S.trial);
+ $('trial').textContent=plan==='custom'?S.trialLetter:text[56];
+ $('trialHint').textContent=plan==='custom'?S.custom:(wp.full[k.name]===k.moment?S.trialFull:S.trial);
  $('problem').textContent='';paper($('mini'),k)
 }
 function change(){
- stopCue();let k=active();k.name=plan==='custom'?$('personal').value.trim():$('stock').value;
+ let k=active();k.name=plan==='custom'?$('personal').value.trim():$('stock').value;
  k.moment=$('moment').value;k.ok=false;k.note='';loadKid()
 }
 $('stock').onchange=$('moment').onchange=change;
@@ -88,21 +86,13 @@ for(const button of document.querySelectorAll('button[data-plan]'))button.onclic
  showPlan(button.dataset.plan);
  if(plan!=='single')$('personalize').scrollIntoView({block:'start'})
 };
-$('missing').onclick=$('soundWrong').onclick=()=>{const n=active().name;showPlan('custom');if(!$('personal').value&&n&&n!=='Mia'&&n!=='Avery'){$('personal').placeholder=showName(n)}$('personal').focus()};
-$('hear').onclick=()=>{
- if(cue){stopCue();return}
- const k=active();if(!N.includes(k.name)||plan==='custom')return;
- const el=new Audio('gift/clips/'+k.name.toLowerCase()+'.mp4');cue=el;$('hear').textContent=S.stop;
- $('ear').hidden=false;$('heard').textContent=apply(S.greet,k.name);
- el.addEventListener('playing',()=>window.wpTrack?.('name_preview_played'),{once:true});el.onended=()=>{if(cue===el)stopCue()};
- el.play().catch(()=>{if(cue===el){stopCue();$('heard').textContent=wp.call.failed}})
-};
+$('missing').onclick=()=>{const n=active().name;showPlan('custom');if(!$('personal').value&&n&&n!=='Mia'&&n!=='Avery'){$('personal').placeholder=showName(n)}$('personal').focus()};
 function add(tag,content,cls='',cb=null,parent=$('body')){
  let a=document.createElement(tag);a.className=cls;if(content)a.textContent=content;
  if(cb)a.onclick=cb;parent.append(a);return a
 }
 function openPanel(label){
- stopCue();$('body').replaceChildren();add('h2',label).id='title';
+ previews.stop();$('body').replaceChildren();add('h2',label).id='title';
  if(!$('panel').open)$('panel').showModal();$('panel').scrollTop=0
 }
 $('close').onclick=()=>$('panel').close();
@@ -137,24 +127,16 @@ function review(){
  offer(list);add('button',S.back,'link',()=>$('panel').close())
 }
 $('review').onclick=review;
-function theater(k){
- stopCue();demo={name:k.name,sample:k.name,moment:k.moment,content:write(k),trial:true};
- const frame=document.createElement('iframe');frame.title=S.dial;frame.src='gift/player';frame.allow='autoplay; fullscreen';$('theater').append(frame);$('theater').showModal()
-}
-$('trial').onclick=()=>{if(!good(active()))return;plan==='custom'?showLetter(active()):theater(active())};
-function closePlayer(){$('theater').close();$('theater').querySelector('iframe')?.remove();demo=null}
-$('exit').onclick=closePlayer;
-$('theater').onclose=()=>{$('theater').querySelector('iframe')?.remove();demo=null};
-window.addEventListener('message',e=>{
- const f=$('theater').querySelector('iframe');if(!f||e.source!==f.contentWindow||e.origin!==location.origin)return;
- if(e.data==='played'){window.wpTrack?.('name_preview_played');return}
- if(e.data==='ready')e.source.postMessage({type:'proof',...demo},location.origin);
- else if(e.data==='close-sample'||e.data==='continue-gift'){closePlayer();if(e.data==='continue-gift')$('build').scrollIntoView({block:'start'})}
-});
+$('trial').onclick=()=>{
+ const k=active();if(!good(k))return;
+ if(plan==='custom'){showLetter(k);return}
+ previews.open({name:k.name,sample:k.name,moment:k.moment,content:write(k),trial:true},
+  ()=>$('build').scrollIntoView({block:'start'}))
+};
 function watch(n){
  const id=n.toLowerCase();openPanel(apply(S.greet,n));
  const video=add('video','','whole');video.playsInline=true;video.controls=true;video.poster='watch/'+id+'/poster.jpg';video.src='gift/samples/'+id+'-'+wp.full[n]+'.mp4';video.setAttribute('aria-label',apply(S.full,n));
- video.addEventListener('playing',()=>window.wpTrack?.('name_preview_played'),{once:true});attachCues(video,'full-'+id);video.play().catch(()=>{});
+ video.addEventListener('playing',()=>window.wpTrack?.('name_preview_played','sample'),{once:true});attachCues(video,'full-'+id);video.play().catch(()=>{});
  add('p',S.language);const a=add('a',wp.go[id],'link');a.href='watch/'+id+'/'
 }
 $('sample').onclick=()=>watch('Mia');$('averySample').onclick=()=>watch('Avery');
@@ -240,6 +222,5 @@ try{
 }catch{}
 showPlan('single');
 if(['#picker','#personalize','#build'].includes(location.hash))$(location.hash.slice(1))?.scrollIntoView();
-window.addEventListener('pagehide',stopCue);
 window.addEventListener('pageshow',e=>{if(e.persisted&&$('panel').open&&$('choiceCode'))review()});
 document.querySelectorAll('.wp-langs a').forEach(a=>a.addEventListener('click',e=>{if((kids.some(k=>k.note.trim())||['personal','pronunciation','script'].some(id=>$(id)?.value.trim()))&&!window.confirm("言語を切り替えると、保存していない下書きは消えます。"))e.preventDefault()}));

@@ -12,7 +12,7 @@ const server=createServer((req,res)=>{
  if(['/events','/journey'].includes(url.pathname)&&req.method==='POST'){res.writeHead(204).end();return}
  const f=new URL('.'+url.pathname+(url.pathname.endsWith('/')?'index.html':''),site)
  if(!f.href.startsWith(site.href)||!existsSync(f)){res.writeHead(404).end();return}
- const buf=readFileSync(f),type={html:'text/html; charset=utf-8',mp4:'video/mp4',css:'text/css',js:'text/javascript',webp:'image/webp',svg:'image/svg+xml'}[f.href.split('.').pop()]
+ const buf=readFileSync(f),type={html:'text/html; charset=utf-8',mp4:'video/mp4',m4a:'audio/mp4',css:'text/css',js:'text/javascript',webp:'image/webp',svg:'image/svg+xml'}[f.href.split('.').pop()]
  const start=Number(req.headers.range?.match(/^bytes=(\d+)-/)?.[1]||0)
  res.writeHead(req.headers.range?206:200,{'Content-Type':type||'text/plain','Content-Length':buf.length-start,'Accept-Ranges':'bytes',
    ...(req.headers.range?{'Content-Range':'bytes '+start+'-'+(buf.length-1)+'/'+buf.length}:{})}).end(buf.subarray(start))
@@ -114,6 +114,9 @@ try{
  await p.selectOption('#stock','Oliver')
  await p.fill('#note','Oliver helped me fold the laundry.')
  await p.click('#hear')
+ await p.waitForFunction(()=>document.querySelector('#hearRow audio')?.currentTime>0)
+ assert((await p.locator('#hearRow audio').getAttribute('src')).endsWith('oliver.m4a'))
+ assert(!await p.isVisible('#panel'))
  await p.waitForFunction(()=>document.querySelector('#confirmSound')?.disabled===false)
  await p.click('#confirmSound')
  await p.click('#trial')
@@ -169,8 +172,8 @@ try{
  assert.equal(letterPdf.toString('latin1').match(/\/Type\s*\/Page\b/g)?.length,1)
  p.off('request',trackGift)
  assert(requests.every(r=>r.method()==='GET' && (!new URL(r.url()).search ||
-    /\/gift\/player\.(js|html)\?v=20261216b$/.test(r.url())) &&
-    /^\/gift\/(clips\/oliver\.mp4|player\.html|player\.js|letter\.js|catalog\.js)$/.test(new URL(r.url()).pathname)))
+    /\/gift\/player\.(js|html)\?v=20261223-2$/.test(r.url())) &&
+    /^\/gift\/(clips\/oliver\.(mp4|m4a)|player\.html|player\.js|letter\.js|catalog\.js)$/.test(new URL(r.url()).pathname)))
  console.log('42 scripts and email codes, Oliver recording and letter, pronunciation, custom, family, printing and privacy passed')
  await goto('/#certificate')
  await p.waitForURL(origin+'/nice-list-certificate/')

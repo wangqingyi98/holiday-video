@@ -84,11 +84,9 @@ async function scenario(lang,task,work){
 const tasks={
  async store({lang,page,open,click,visible,events,calls,suffix,step}){
   await open('');await visible('#stock')
-  if(lang==='es'){
-   await click('header .badge')
-   assert.equal(new URL(page.url()).hash,'#personalize')
-   assert(await page.locator('#hear').evaluate(b=>b.getBoundingClientRect().bottom<=innerHeight))
-  }
+  await click('header .badge')
+  assert.equal(new URL(page.url()).hash,'#personalize')
+  assert(await page.locator('#hear').evaluate(b=>b.getBoundingClientRect().bottom<=innerHeight))
   assert.deepEqual(await page.locator('#stock option').evaluateAll(x=>x.map(o=>o.value)),names)
   assert.deepEqual(await page.locator('#moment option').evaluateAll(x=>x.map(o=>o.value)),stories)
   for(const [i,name] of names.entries()){
@@ -97,35 +95,31 @@ const tasks={
    await page.selectOption('#stock',name)
    await page.selectOption('#moment','effort')
    await click('#hear')
-   await page.waitForFunction(()=>cue?.currentTime>.05)
-   const audio=await page.evaluate(()=>[new URL(cue.currentSrc).pathname,cue.duration])
+   await page.waitForFunction(()=>document.querySelector('#hearRow audio')?.currentTime>.05)
+   const audio=await page.locator('#hearRow audio').evaluate(a=>[new URL(a.currentSrc).pathname,a.duration])
    const clip='/'+lang+'/gift/clips/'+name.toLowerCase()
-   assert.equal(audio[0],clip+(lang==='es'?'.m4a':'.mp4'))
+   assert.equal(audio[0],clip+'.m4a')
    assert(Math.abs(audio[1]-10)<.15)
-   if(lang==='es'){
-    assert.equal(await page.textContent('#hear'),'Detener el saludo')
-    assert((await page.textContent('#heard')).includes(name))
-    await page.fill('#note','SecretPhrase')
-    assert.equal(await page.textContent('#hear'),'Detener el saludo')
-    await page.fill('#note','')
-   }
+   const display=(await page.textContent('#stock option:checked')).split(' · ')[0]
+   const stop={es:'Detener el saludo',de:'Gruß stoppen',ja:'再生を停止'}[lang]
+   assert.equal(await page.textContent('#hear'),stop)
+   assert((await page.textContent('#heard')).includes(display))
+   await page.fill('#note','SecretPhrase')
+   assert.equal(await page.textContent('#hear'),stop)
+   await page.fill('#note','')
    await click('#trial')
    const frame=page.frameLocator('#theater iframe')
-   if(lang==='es'){
-    assert(await page.evaluate(()=>cue===null))
-    await frame.locator('[data-s="30"]').click()
-    assert.equal(await frame.locator('#start').textContent(),'Simular llamada en 30 s')
-    await frame.locator('[data-s="0"]').click()
-    assert.equal(await frame.locator('#start').textContent(),'Simular llamada ahora')
-   }
+   assert.equal(await page.locator('#hearRow audio').count(),0)
+   await frame.locator('[data-s="30"]').click()
+   assert.match(await frame.locator('#start').textContent(),/30/)
+   await frame.locator('[data-s="0"]').click()
+   assert.equal(await frame.locator('#start').textContent(),{es:'Simular llamada ahora',de:'Jetzt klingeln lassen',ja:'今すぐ着信音を鳴らす'}[lang])
    await frame.locator('#preview').click()
    const m=frame.locator('#movie')
-   if(lang==='es')await frame.getByText(/Papá Noel\s+00:0[1-9]/).waitFor({state:'visible'})
-   else await m.evaluate(v=>v.play())
+   await frame.getByText(/00:0[1-9]/).waitFor({state:'visible'})
    const [uri,sec]=await m.evaluate(v=>[new URL(v.currentSrc).pathname,v.duration])
    assert.equal(uri,clip+'.mp4')
-   if(lang==='es')assert(Math.abs(sec-audio[1])<.15)
-   else assert.equal(sec,audio[1])
+   assert(Math.abs(sec-audio[1])<.15)
    await click('#exit')
    await page.waitForFunction(()=>!document.querySelector('#theater iframe'))
    for(const [j,k] of stories.entries()){

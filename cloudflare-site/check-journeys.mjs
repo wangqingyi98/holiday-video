@@ -161,18 +161,26 @@ for(const action of ['tick','click']){
   assert.equal(page.window.wpVisit,undefined)
   assert.equal(storage.size,0)
 }
-// The same aggregate preview count has three distinct sources on the Spanish home page.
-const es=run('/es/','')
-es.signals.change({target:{id:'stock',value:'SecretPhrase'}})
-for(let i=0;i<2;i++)es.signals.click({target:{closest:()=>({matches:s=>s==='#trial'})}})
-for(const type of [undefined,'sample','call'])es.window.wpTrack('name_preview_played',type)
-assert.deepEqual(es.last().events.map(([event])=>event),[
-  'name_selected','trial_started','trial_started','name_preview_played','sample_started','call_answered'
-])
-assert.deepEqual(es.totals.slice(1),Array(3).fill('name_preview_played|home|direct'))
-assert(!JSON.stringify([es.requests,es.totals,...storage]).includes('SecretPhrase'))
-es.document.cookie='__Host-wp_selftest=1'
-const before=[es.requests.length,es.totals.length]
-for(const type of [undefined,'sample','call'])es.window.wpTrack('name_preview_played',type)
-assert.deepEqual([es.requests.length,es.totals.length],before)
-console.log('Visit privacy, scopes, replay ordering, expiry, timing, return navigation, ES media, exclusion and read guards OK')
+// Classify the three preview routes without changing historical aggregate definitions.
+for(const home of ['/','/es/','/de/','/ja/']){
+  storage.clear()
+  const tab=run(home,'')
+  tab.signals.change({target:{id:'stock',value:'SecretPhrase'}})
+  for(let i=0;i<2;i++)tab.signals.click({target:{closest:()=>({matches:s=>s==='#trial'})}})
+  for(const type of [undefined,'sample','call'])tab.window.wpTrack('name_preview_played',type)
+  assert.deepEqual(tab.last().events.map(([event])=>event),[
+    'name_selected','trial_started','trial_started','name_preview_played','sample_started','call_answered'
+  ])
+  if(home==='/'){
+    for(const type of ['sample','call'])tab.window.wpTrack('sample_started',type)
+    assert.deepEqual(tab.last().events.slice(-2).map(([tag])=>tag),['sample_started','call_answered'])
+  }
+  assert.deepEqual(tab.totals.slice(1),Array(3).fill('name_preview_played|home|direct'))
+  assert(!JSON.stringify([tab.requests,tab.totals,...storage]).includes('SecretPhrase'))
+  tab.document.cookie='__Host-wp_selftest=1'
+  const before=[tab.requests.length,tab.totals.length]
+  for(const type of [undefined,'sample','call'])tab.window.wpTrack('name_preview_played',type)
+  tab.window.wpTrack('sample_started','sample')
+  assert.deepEqual([tab.requests.length,tab.totals.length],before)
+}
+console.log('Visit privacy, scopes, replay ordering, expiry, timing, return navigation, four-language previews, exclusion and read guards OK')

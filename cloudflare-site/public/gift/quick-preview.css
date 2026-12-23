@@ -22,11 +22,20 @@
 #hear[data-playing]::before{clip-path:none;height:14px;border-radius:2px}
 #hearRow #nameHelp{text-align:center;text-wrap:balance}
 #heard[data-error]{color:var(--red);font-weight:600}
+#confirmSound{
+  width:100%;min-height:44px;border:1px solid var(--green);border-radius:28px;
+  margin-top:10px;padding:8px 12px;font-weight:650;color:var(--green);
+}
+#confirmSound:enabled:hover{background:#e9f1e7}
+#ear #soundWrong{min-height:44px}
+#ear:not([hidden])+#missing{padding-top:6px}
 #missing{min-height:44px;padding-block:10px;text-align:left}
 @media(max-width:365px){
   #try{font-size:14px;padding-inline:12px;min-height:44px}
   #hear{gap:7px;font-size:14px;padding-inline:8px}
 }
+html[lang=de] #hear{gap:7px;padding-inline:9px}
+html[lang=ja] #hear{letter-spacing:0}
 #theater #preparing{
   position:absolute;inset:0;z-index:2;display:grid;place-items:center;margin:0;padding:24px;
   color:#fff4d9;background:var(--green);text-align:center;pointer-events:none;
