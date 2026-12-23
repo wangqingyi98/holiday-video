@@ -84,6 +84,11 @@ async function scenario(lang,task,work){
 const tasks={
  async store({lang,page,open,click,visible,events,calls,suffix,step}){
   await open('');await visible('#stock')
+  if(lang==='es'){
+   await click('header .badge')
+   assert.equal(new URL(page.url()).hash,'#personalize')
+   assert(await page.locator('#hear').evaluate(b=>b.getBoundingClientRect().bottom<=innerHeight))
+  }
   assert.deepEqual(await page.locator('#stock option').evaluateAll(x=>x.map(o=>o.value)),names)
   assert.deepEqual(await page.locator('#moment option').evaluateAll(x=>x.map(o=>o.value)),stories)
   for(const [i,name] of names.entries()){
@@ -94,15 +99,33 @@ const tasks={
    await click('#hear')
    await page.waitForFunction(()=>cue?.currentTime>.05)
    const audio=await page.evaluate(()=>[new URL(cue.currentSrc).pathname,cue.duration])
-   assert.equal(audio[0],'/'+lang+'/gift/clips/'+name.toLowerCase()+'.mp4')
+   const clip='/'+lang+'/gift/clips/'+name.toLowerCase()
+   assert.equal(audio[0],clip+(lang==='es'?'.m4a':'.mp4'))
    assert(Math.abs(audio[1]-10)<.15)
+   if(lang==='es'){
+    assert.equal(await page.textContent('#hear'),'Detener el saludo')
+    assert((await page.textContent('#heard')).includes(name))
+    await page.fill('#note','SecretPhrase')
+    assert.equal(await page.textContent('#hear'),'Detener el saludo')
+    await page.fill('#note','')
+   }
    await click('#trial')
    const frame=page.frameLocator('#theater iframe')
+   if(lang==='es'){
+    assert(await page.evaluate(()=>cue===null))
+    await frame.locator('[data-s="30"]').click()
+    assert.equal(await frame.locator('#start').textContent(),'Simular llamada en 30 s')
+    await frame.locator('[data-s="0"]').click()
+    assert.equal(await frame.locator('#start').textContent(),'Simular llamada ahora')
+   }
    await frame.locator('#preview').click()
    const m=frame.locator('#movie')
-   await m.evaluate(v=>v.play())
+   if(lang==='es')await frame.getByText(/Papá Noel\s+00:0[1-9]/).waitFor({state:'visible'})
+   else await m.evaluate(v=>v.play())
    const [uri,sec]=await m.evaluate(v=>[new URL(v.currentSrc).pathname,v.duration])
-   assert.equal(uri,audio[0]);assert.equal(sec,audio[1])
+   assert.equal(uri,clip+'.mp4')
+   if(lang==='es')assert(Math.abs(sec-audio[1])<.15)
+   else assert.equal(sec,audio[1])
    await click('#exit')
    await page.waitForFunction(()=>!document.querySelector('#theater iframe'))
    for(const [j,k] of stories.entries()){
@@ -136,6 +159,7 @@ const tasks={
  async custom({page,lang,open,click,visible,calls,step}){
   await open('');await visible('#stock')
   await click('[data-plan=custom]')
+  assert(!await page.isVisible('#hear'))
   await click('#review')
   assert(await page.innerText('#problem'))
   await page.fill('#personal',lang==='ja'?'さくら':'Sofía')

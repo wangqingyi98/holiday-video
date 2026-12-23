@@ -6,10 +6,17 @@ const apply=(pattern,n)=>pattern.replace('@',()=>showName(n)), title=n=>apply(S.
 const makeKid=(name,moment)=>({name,moment,note:'',ok:false});
 const kids=[makeKid('Mia','help'),makeKid('Avery','brave'),makeKid('','help')];
 let plan='single', which=0, cue=null, demo=null, serial=0;
+const hear=$('hear'), heard=$('heard'), listenHint=heard.textContent;
+let cueTimer, frameTimer;
 function active(){return kids[plan==='custom'?2:which]}
-function stopCue(){
- if(cue){cue.pause();cue.removeAttribute('src');cue.load();cue=null}
- $('hear').textContent=apply(S.hear,active().name);
+function stopCue(message=listenHint){
+ clearTimeout(cueTimer);
+ const previous=cue;cue=null;
+ if(previous){previous.pause();previous.removeAttribute('src');previous.load()}
+ hear.removeAttribute('aria-busy');hear.removeAttribute('aria-disabled');
+ hear.removeAttribute('data-playing');hear.style.removeProperty('--played');
+ hear.textContent=apply(S.hear,active().name);
+ heard.removeAttribute('data-error');heard.textContent=message;
 }
 function showPlan(p,idx=0){
  stopCue();plan=p;which=idx;
@@ -28,7 +35,7 @@ function loadKid(){
  if(plan!=='custom')$('stock').value=k.name;
  $('first').setAttribute('aria-pressed',String(which===0));$('second').setAttribute('aria-pressed',String(which===1));
  $('moment').value=k.moment;$('note').value=k.note;$('eve').checked=k.ok;
- $('problem').textContent='';$('ear').hidden=true;$('heard').textContent='';paint();
+ $('problem').textContent='';heard.textContent=listenHint;paint();
 }
 function splitLines(t,max=5){
  const ctx=document.createElement('canvas').getContext('2d');
@@ -71,8 +78,9 @@ function fit(svg){
 function paint(){
  const k=active();$('confirmEve').hidden=k.moment!=='eve'||plan==='custom';
  $('voice').textContent=plan==='custom'?S.custom:story(k);
- $('hear').textContent=apply(S.hear,k.name);$('trial').textContent=plan==='custom'?S.trialLetter:text[56];
- $('trialHint').textContent=plan==='custom'?S.custom:(wp.full[k.name]===k.moment?S.full:S.trial);
+ if(!cue)hear.textContent=apply(S.hear,k.name);
+ $('trial').textContent=plan==='custom'?S.trialLetter:text[56];
+ $('trialHint').textContent=plan==='custom'?S.custom:(wp.full[k.name]===k.moment?'Elige cuándo sonará la llamada. '+S.full+' y carta gratis.':S.trial);
  $('problem').textContent='';paper($('mini'),k)
 }
 function change(){
@@ -88,14 +96,41 @@ for(const button of document.querySelectorAll('button[data-plan]'))button.onclic
  showPlan(button.dataset.plan);
  if(plan!=='single')$('personalize').scrollIntoView({block:'start'})
 };
-$('missing').onclick=$('soundWrong').onclick=()=>{const n=active().name;showPlan('custom');if(!$('personal').value&&n&&n!=='Mia'&&n!=='Avery'){$('personal').placeholder=showName(n)}$('personal').focus()};
-$('hear').onclick=()=>{
- if(cue){stopCue();return}
+$('missing').onclick=()=>{const n=active().name;showPlan('custom');if(!$('personal').value&&n&&n!=='Mia'&&n!=='Avery'){$('personal').placeholder=showName(n)}$('personal').focus()};
+hear.onclick=()=>{
+ // Ignore a second tap while the first play request is still pending.
+ if(cue){if(!hear.hasAttribute('aria-busy'))stopCue();return}
  const k=active();if(!N.includes(k.name)||plan==='custom')return;
- const el=new Audio('gift/clips/'+k.name.toLowerCase()+'.mp4');cue=el;$('hear').textContent=S.stop;
- $('ear').hidden=false;$('heard').textContent=apply(S.greet,k.name);
- el.addEventListener('playing',()=>window.wpTrack?.('name_preview_played'),{once:true});el.onended=()=>{if(cue===el)stopCue()};
- el.play().catch(()=>{if(cue===el){stopCue();$('heard').textContent=wp.call.failed}})
+ const name=k.name, el=new Audio('gift/clips/'+name.toLowerCase()+'.m4a');
+ cue=el;
+ let counted=false;
+ function failed(){
+  if(cue!==el)return;
+  stopCue('No se pudo reproducir el saludo. Toca de nuevo para reintentarlo.');
+  heard.setAttribute('data-error','');
+ }
+ function loading(){
+  if(cue!==el||hear.hasAttribute('aria-busy'))return;
+  hear.setAttribute('aria-busy','true');hear.setAttribute('aria-disabled','true');
+  hear.removeAttribute('data-playing');hear.textContent='Cargando el saludo…';
+  heard.removeAttribute('data-error');heard.textContent='Preparando el audio para '+showName(name)+'…';
+  cueTimer=setTimeout(failed,12000);
+ }
+ el.onwaiting=loading;
+ el.onplaying=()=>{
+  if(cue!==el)return;
+  clearTimeout(cueTimer);
+  hear.removeAttribute('aria-busy');hear.removeAttribute('aria-disabled');
+  hear.setAttribute('data-playing','');hear.textContent=S.stop;
+  heard.textContent=apply(S.greet,name)+' · 10 s';
+  if(!counted){counted=true;window.wpTrack?.('name_preview_played')}
+ };
+ el.ontimeupdate=()=>{
+  if(cue===el&&el.duration)hear.style.setProperty('--played',100*el.currentTime/el.duration+'%')
+ };
+ el.onended=()=>{if(cue===el)stopCue('Puedes volver a escuchar el saludo.')};
+ el.onerror=failed;
+ loading();el.play().catch(failed)
 };
 function add(tag,content,cls='',cb=null,parent=$('body')){
  let a=document.createElement(tag);a.className=cls;if(content)a.textContent=content;
@@ -138,23 +173,36 @@ function review(){
 }
 $('review').onclick=review;
 function theater(k){
+ if($('theater').open)return;
  stopCue();demo={name:k.name,sample:k.name,moment:k.moment,content:write(k),trial:true};
- const frame=document.createElement('iframe');frame.title=S.dial;frame.src='gift/player';frame.allow='autoplay; fullscreen';$('theater').append(frame);$('theater').showModal()
+ const frame=document.createElement('iframe');frame.title=S.dial;frame.src='gift/player?v=20261223-1';frame.allow='autoplay; fullscreen';
+ $('preparing').textContent='Preparando la llamada…';$('preparing').hidden=false;
+ frameTimer=setTimeout(()=>{$('preparing').textContent='La llamada tarda en cargar. Cierra esta ventana y vuelve a intentarlo.'},12000);
+ $('theater').append(frame);$('theater').showModal()
 }
 $('trial').onclick=()=>{if(!good(active()))return;plan==='custom'?showLetter(active()):theater(active())};
-function closePlayer(){$('theater').close();$('theater').querySelector('iframe')?.remove();demo=null}
+function clearPlayer(){
+ clearTimeout(frameTimer);$('preparing').hidden=true;
+ $('theater').querySelector('iframe')?.remove();demo=null
+}
+function closePlayer(){$('theater').close();clearPlayer()}
 $('exit').onclick=closePlayer;
-$('theater').onclose=()=>{$('theater').querySelector('iframe')?.remove();demo=null};
+$('theater').onclose=()=>{if(!$('theater').open)clearPlayer()};
 window.addEventListener('message',e=>{
  const f=$('theater').querySelector('iframe');if(!f||e.source!==f.contentWindow||e.origin!==location.origin)return;
- if(e.data==='played'){window.wpTrack?.('name_preview_played');return}
- if(e.data==='ready')e.source.postMessage({type:'proof',...demo},location.origin);
+ if(e.data==='played'||e.data==='answered'){
+  window.wpTrack?.('name_preview_played',e.data==='answered'?'call':'sample');return
+ }
+ if(e.data==='ready'){
+  clearTimeout(frameTimer);$('preparing').hidden=true;
+  e.source.postMessage({type:'proof',...demo},location.origin)
+ }
  else if(e.data==='close-sample'||e.data==='continue-gift'){closePlayer();if(e.data==='continue-gift')$('build').scrollIntoView({block:'start'})}
 });
 function watch(n){
  const id=n.toLowerCase();openPanel(apply(S.greet,n));
  const video=add('video','','whole');video.playsInline=true;video.controls=true;video.poster='watch/'+id+'/poster.jpg';video.src='gift/samples/'+id+'-'+wp.full[n]+'.mp4';video.setAttribute('aria-label',apply(S.full,n));
- video.addEventListener('playing',()=>window.wpTrack?.('name_preview_played'),{once:true});attachCues(video,'full-'+id);video.play().catch(()=>{});
+ video.addEventListener('playing',()=>window.wpTrack?.('name_preview_played','sample'),{once:true});attachCues(video,'full-'+id);video.play().catch(()=>{});
  add('p',S.language);const a=add('a',wp.go[id],'link');a.href='watch/'+id+'/'
 }
 $('sample').onclick=()=>watch('Mia');$('averySample').onclick=()=>watch('Avery');
@@ -240,6 +288,7 @@ try{
 }catch{}
 showPlan('single');
 if(['#picker','#personalize','#build'].includes(location.hash))$(location.hash.slice(1))?.scrollIntoView();
-window.addEventListener('pagehide',stopCue);
+window.addEventListener('pagehide',()=>stopCue());
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&cue)stopCue()});
 window.addEventListener('pageshow',e=>{if(e.persisted&&$('panel').open&&$('choiceCode'))review()});
 document.querySelectorAll('.wp-langs a').forEach(a=>a.addEventListener('click',e=>{if((kids.some(k=>k.note.trim())||['personal','pronunciation','script'].some(id=>$(id)?.value.trim()))&&!window.confirm("Al cambiar de idioma se borrará el borrador que no hayas guardado."))e.preventDefault()}));

@@ -41,6 +41,7 @@ const choices=document.querySelectorAll('[data-s]')
 choices.forEach(b=>b.onclick=()=>{
   delay=Number(b.dataset.s)
   choices.forEach(c=>c.setAttribute('aria-pressed',c===b))
+  $('start').textContent=delay?'Simular llamada en '+delay+' s':'Simular llamada ahora'
 })
 $('start').onclick=()=>{
   stopRinging()
@@ -144,7 +145,7 @@ function setup(event){
   const full=name==='Mia'&&moment==='help'?'samples/mia-help.mp4':
     name==='Avery'&&moment==='brave'?'samples/avery-brave.mp4':null
   $('recordingLength').textContent=full?wp.ui.full:wp.ui.partial
-  movie.addEventListener('playing',()=>parent.postMessage('played',location.origin),{once:true});
+  movie.addEventListener('playing',()=>parent.postMessage(previewOnly?'played':'answered',location.origin),{once:true});
   movie.src=full||'clips/'+name.toLowerCase()+'.mp4'
   attachCues(movie,(full?'full-':'')+name.toLowerCase());
   $('loading').hidden=true

@@ -81,10 +81,15 @@ window.wpTrack = (() => {
   if(!disabled&&typeof window.addEventListener==='function')try{
     action=observe()
   }catch{}
-  function track(event){
+  function track(event,playback){
     recheck()
     if(optedOut())return
     send('/events',[event,entry,source].join('|'))
+    // Preserve aggregate preview counts. Use only existing, fixed journey labels for ES media.
+    if(page==='home'&&prefix==='/es'&&event==='name_preview_played'){
+      if(playback==='call')return action('call_answered')
+      if(playback==='sample')return action('sample_started')
+    }
     if(!event.startsWith('view_'))action(event)
   }
   track('view_'+page)

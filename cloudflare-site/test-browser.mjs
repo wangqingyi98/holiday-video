@@ -6,10 +6,9 @@ import {fileURLToPath} from 'node:url'
 import {stat} from 'node:fs/promises'
 import {createReadStream} from 'node:fs'
 const require=createRequire(import.meta.url)
-const pw=require(process.env.PLAYWRIGHT_MODULE||'playwright-core')
 export const directory=resolve(dirname(fileURLToPath(import.meta.url)),'public')
-const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.mp4':'video/mp4','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.ico':'image/x-icon','.vtt':'text/vtt','.json':'application/json','.txt':'text/plain','.xml':'application/xml'}
-export async function setup(){
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.mp4':'video/mp4','.m4a':'audio/mp4','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.ico':'image/x-icon','.vtt':'text/vtt','.json':'application/json','.txt':'text/plain','.xml':'application/xml'}
+export async function serve(){
  const http=createServer(async(req,res)=>{
   try{
    const path=decodeURIComponent(new URL(req.url,'http://localhost').pathname)
@@ -32,6 +31,11 @@ export async function setup(){
  })
  await new Promise(done=>http.listen(0,'127.0.0.1',done))
  const local='http://127.0.0.1:'+http.address().port
+ return {http,local}
+}
+export async function setup(){
+ const pw=require(process.env.PLAYWRIGHT_MODULE||'playwright-core')
+ const {http,local}=await serve()
  let browser
  try{browser=await pw.chromium.launch({executablePath:process.env.CHROME||undefined,headless:true,args:['--disable-gpu','--disable-background-networking','--disable-extensions','--mute-audio']})}
  catch(err){http.close();throw err}

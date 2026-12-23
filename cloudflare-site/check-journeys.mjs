@@ -91,7 +91,7 @@ const code=readFileSync('public/funnel.js','utf8')
 const storage=new Map()
 let now=Date.now()
 function run(path,ref,{gpc=false,dnt=false,deny=false,offline=false}={}){
-  const signals={},requests=[]
+  const signals={},requests=[],totals=[]
   const add=(name,fn)=>{signals[name]=fn}
   const window={addEventListener:add,setInterval:fn=>add('tick',fn)}
   const document={referrer:ref,hidden:false,querySelectorAll:()=>[],addEventListener:add}
@@ -103,9 +103,10 @@ function run(path,ref,{gpc=false,dnt=false,deny=false,offline=false}={}){
       assert.equal(opts.credentials,'omit');assert.equal(opts.referrerPolicy,'no-referrer')
       assert.equal(opts.keepalive,true)
       if(url==='/journey')requests.push(JSON.parse(opts.body))
+      if(url==='/events')totals.push(opts.body)
       return Promise.resolve()
     }})
-  return {window,document,requests,signals,last:()=>requests.at(-1)}
+  return {window,document,requests,totals,signals,last:()=>requests.at(-1)}
 }
 const first=run('/call/?query=do-not-store','https://mail.google.com/mail/u/private#secret')
 assert.equal(first.last().source,'gmail')
@@ -160,4 +161,18 @@ for(const action of ['tick','click']){
   assert.equal(page.window.wpVisit,undefined)
   assert.equal(storage.size,0)
 }
-console.log('Visit privacy, scopes, replay ordering, expiry, timing, return navigation, exclusion and read guards OK')
+// The same aggregate preview count has three distinct sources on the Spanish home page.
+const es=run('/es/','')
+es.signals.change({target:{id:'stock',value:'SecretPhrase'}})
+for(let i=0;i<2;i++)es.signals.click({target:{closest:()=>({matches:s=>s==='#trial'})}})
+for(const type of [undefined,'sample','call'])es.window.wpTrack('name_preview_played',type)
+assert.deepEqual(es.last().events.map(([event])=>event),[
+  'name_selected','trial_started','trial_started','name_preview_played','sample_started','call_answered'
+])
+assert.deepEqual(es.totals.slice(1),Array(3).fill('name_preview_played|home|direct'))
+assert(!JSON.stringify([es.requests,es.totals,...storage]).includes('SecretPhrase'))
+es.document.cookie='__Host-wp_selftest=1'
+const before=[es.requests.length,es.totals.length]
+for(const type of [undefined,'sample','call'])es.window.wpTrack('name_preview_played',type)
+assert.deepEqual([es.requests.length,es.totals.length],before)
+console.log('Visit privacy, scopes, replay ordering, expiry, timing, return navigation, ES media, exclusion and read guards OK')

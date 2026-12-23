@@ -1,0 +1,33 @@
+/* The name plays in place. The separate call button opens a setup dialog. */
+.nav a.badge{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+.nav a.badge:hover{background:#ffffff14}
+#hearRow{margin-top:12px}
+#hear{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;min-height:50px;padding:12px;touch-action:manipulation;
+  background:linear-gradient(to right,#1d6552 var(--played,0%),var(--green) 0);
+}
+#hear::before{
+  content:"";flex:none;width:14px;height:16px;background:var(--gold);
+  clip-path:polygon(0 0,100% 50%,0 100%);
+}
+#hear[aria-busy=true]::before{
+  background:none;clip-path:none;width:13px;height:13px;
+  border:2px solid var(--gold);border-right-color:transparent;border-radius:50%;
+}
+@media(prefers-reduced-motion:no-preference){
+  #hear[aria-busy=true]::before{animation:loading .9s linear infinite}
+  @keyframes loading{to{transform:rotate(1turn)}}
+}
+#hear[data-playing]::before{clip-path:none;height:14px;border-radius:2px}
+#hearRow #nameHelp{text-align:center;text-wrap:balance}
+#heard[data-error]{color:var(--red);font-weight:600}
+#missing{min-height:44px;padding-block:10px;text-align:left}
+@media(max-width:365px){
+  #try{font-size:14px;padding-inline:12px;min-height:44px}
+  #hear{gap:7px;font-size:14px;padding-inline:8px}
+}
+#theater #preparing{
+  position:absolute;inset:0;z-index:2;display:grid;place-items:center;margin:0;padding:24px;
+  color:#fff4d9;background:var(--green);text-align:center;pointer-events:none;
+}
