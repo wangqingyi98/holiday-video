@@ -1,3 +1,33 @@
 /gift  /  301
 /gift/  /  301
 /gift/index.html  /  301
+
+# Keep existing audio bookmarks and cached preview scripts working.
+/gift/clips/mia.m4a  /gift/audio/mia.mp4  302
+/gift/clips/avery.m4a  /gift/audio/avery.mp4  302
+/gift/clips/oliver.m4a  /gift/audio/oliver.mp4  302
+/gift/clips/emma.m4a  /gift/audio/emma.mp4  302
+/gift/clips/noah.m4a  /gift/audio/noah.mp4  302
+/gift/clips/olivia.m4a  /gift/audio/olivia.mp4  302
+/gift/clips/liam.m4a  /gift/audio/liam.mp4  302
+/es/gift/clips/mia.m4a  /es/gift/audio/mia.mp4  302
+/es/gift/clips/avery.m4a  /es/gift/audio/avery.mp4  302
+/es/gift/clips/oliver.m4a  /es/gift/audio/oliver.mp4  302
+/es/gift/clips/emma.m4a  /es/gift/audio/emma.mp4  302
+/es/gift/clips/noah.m4a  /es/gift/audio/noah.mp4  302
+/es/gift/clips/olivia.m4a  /es/gift/audio/olivia.mp4  302
+/es/gift/clips/liam.m4a  /es/gift/audio/liam.mp4  302
+/de/gift/clips/mia.m4a  /de/gift/audio/mia.mp4  302
+/de/gift/clips/avery.m4a  /de/gift/audio/avery.mp4  302
+/de/gift/clips/oliver.m4a  /de/gift/audio/oliver.mp4  302
+/de/gift/clips/emma.m4a  /de/gift/audio/emma.mp4  302
+/de/gift/clips/noah.m4a  /de/gift/audio/noah.mp4  302
+/de/gift/clips/olivia.m4a  /de/gift/audio/olivia.mp4  302
+/de/gift/clips/liam.m4a  /de/gift/audio/liam.mp4  302
+/ja/gift/clips/mia.m4a  /ja/gift/audio/mia.mp4  302
+/ja/gift/clips/avery.m4a  /ja/gift/audio/avery.mp4  302
+/ja/gift/clips/oliver.m4a  /ja/gift/audio/oliver.mp4  302
+/ja/gift/clips/emma.m4a  /ja/gift/audio/emma.mp4  302
+/ja/gift/clips/noah.m4a  /ja/gift/audio/noah.mp4  302
+/ja/gift/clips/olivia.m4a  /ja/gift/audio/olivia.mp4  302
+/ja/gift/clips/liam.m4a  /ja/gift/audio/liam.mp4  302

@@ -98,7 +98,7 @@ const tasks={
    await page.waitForFunction(()=>document.querySelector('#hearRow audio')?.currentTime>.05)
    const audio=await page.locator('#hearRow audio').evaluate(a=>[new URL(a.currentSrc).pathname,a.duration])
    const clip='/'+lang+'/gift/clips/'+name.toLowerCase()
-   assert.equal(audio[0],clip+'.m4a')
+   assert.equal(audio[0],'/'+lang+'/gift/audio/'+name.toLowerCase()+'.mp4')
    assert(Math.abs(audio[1]-10)<.15)
    const display=(await page.textContent('#stock option:checked')).split(' · ')[0]
    const stop={es:'Detener el saludo',de:'Gruß stoppen',ja:'再生を停止'}[lang]

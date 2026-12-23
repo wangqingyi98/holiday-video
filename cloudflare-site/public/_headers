@@ -1,0 +1,13 @@
+# The .mp4 files under audio contain only the corresponding original AAC track.
+/gift/audio/*
+  Content-Type: audio/mp4
+  Cache-Control: public, max-age=3600, must-revalidate
+/es/gift/audio/*
+  Content-Type: audio/mp4
+  Cache-Control: public, max-age=3600, must-revalidate
+/de/gift/audio/*
+  Content-Type: audio/mp4
+  Cache-Control: public, max-age=3600, must-revalidate
+/ja/gift/audio/*
+  Content-Type: audio/mp4
+  Cache-Control: public, max-age=3600, must-revalidate

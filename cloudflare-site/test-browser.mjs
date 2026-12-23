@@ -17,7 +17,7 @@ export async function serve(){
    if(!file.startsWith(directory+sep)||!mime[extname(file)])throw Error()
    const stats=await stat(file)
    const size=stats.size
-   res.setHeader('Content-Type',mime[extname(file)])
+   res.setHeader('Content-Type',path.includes('/gift/audio/')&&extname(file)==='.mp4'?'audio/mp4':mime[extname(file)])
    res.setHeader('Accept-Ranges','bytes')
    const match=/^bytes=(\d+)-(\d*)$/.exec(req.headers.range||'')
    const start=match?Number(match[1]):0,end=match?.[2]?Math.min(size-1,Number(match[2])):size-1

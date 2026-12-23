@@ -102,7 +102,7 @@ function createGiftPreview(names,displayName=name=>name,onConfirm=null){
     audio.onended=()=>{if(clip===audio)stop(text.again)}
     audio.onerror=fail
     audio.hidden=true
-    audio.src='gift/clips/'+key.toLowerCase()+'.m4a'
+    audio.src='gift/audio/'+key.toLowerCase()+'.mp4'
     row.append(audio)
     loading()
     audio.play().catch(fail)
